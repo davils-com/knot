@@ -20,6 +20,7 @@ version: 1
 gradle:
   args: ["--stacktrace"]
 
+# The C++ of knot-filesystem-local is configured with CMake and Ninja on every runner and compiled with MSVC and
 # clang-tidy on Windows, in the check as well as on the native runners.
 tools:
   cmake: true
@@ -49,6 +50,7 @@ check:
       - ":knot-testing:clean"
       - ":knot-filesystem:knot-filesystem-directories:clean"
       - ":knot-filesystem:knot-filesystem-core:clean"
+      - ":knot-filesystem:knot-filesystem-local:clean"
     tasks:
       - ":knot-platform:jvmJar"
       - ":knot-environment:jvmJar"
@@ -58,6 +60,7 @@ check:
       - ":knot-testing:jvmJar"
       - ":knot-filesystem:knot-filesystem-directories:jvmJar"
       - ":knot-filesystem:knot-filesystem-core:jvmJar"
+      - ":knot-filesystem:knot-filesystem-local:jar"
     artifacts:
       - "knot-platform/build/libs/*.jar"
       - "knot-environment/build/libs/*.jar"
@@ -67,6 +70,7 @@ check:
       - "knot-testing/build/libs/*.jar"
       - "knot-filesystem/knot-filesystem-directories/build/libs/*.jar"
       - "knot-filesystem/knot-filesystem-core/build/libs/*.jar"
+      - "knot-filesystem/knot-filesystem-local/build/libs/*.jar"
 
 policy:
   # The detection of the host and the process tests of the shutdown differ between operating systems, so develop,
@@ -102,6 +106,7 @@ publish:
     - ":knot-testing:publishAllPublicationsToDavilsRepository"
     - ":knot-filesystem:knot-filesystem-directories:publishAllPublicationsToDavilsRepository"
     - ":knot-filesystem:knot-filesystem-core:publishAllPublicationsToDavilsRepository"
+    - ":knot-filesystem:knot-filesystem-local:publishAllPublicationsToDavilsRepository"
     - ":knot-bom:publishAllPublicationsToDavilsRepository"
 
 snapshot:
@@ -185,6 +190,21 @@ release:
       - path: com/davils/knot-filesystem-core
         artifact: knot-filesystem-core
         task: ":knot-filesystem:knot-filesystem-core:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/knot-filesystem-local-macos-aarch64
+        artifact: knot-filesystem-local-macos-aarch64
+        task: ":knot-filesystem:knot-filesystem-local:publishKreateNativeMacosAarch64PublicationToDavilsRepository"
+      - path: com/davils/knot-filesystem-local-macos-x86_64
+        artifact: knot-filesystem-local-macos-x86_64
+        task: ":knot-filesystem:knot-filesystem-local:publishKreateNativeMacosX86_64PublicationToDavilsRepository"
+      - path: com/davils/knot-filesystem-local-windows-x86_64
+        artifact: knot-filesystem-local-windows-x86_64
+        task: ":knot-filesystem:knot-filesystem-local:publishKreateNativeWindowsX86_64PublicationToDavilsRepository"
+      - path: com/davils/knot-filesystem-local-windows-aarch64
+        artifact: knot-filesystem-local-windows-aarch64
+        task: ":knot-filesystem:knot-filesystem-local:publishKreateNativeWindowsAarch64PublicationToDavilsRepository"
+      - path: com/davils/knot-filesystem-local
+        artifact: knot-filesystem-local
+        task: ":knot-filesystem:knot-filesystem-local:publishMavenPublicationToDavilsRepository"
       - path: com/davils/knot-bom
         artifact: knot-bom
         task: ":knot-bom:publishMavenPublicationToDavilsRepository"
@@ -206,6 +226,7 @@ release:
       - "knot-filesystem/knot-filesystem-directories/build/libs/*.klib"
       - "knot-filesystem/knot-filesystem-core/build/libs/*.jar"
       - "knot-filesystem/knot-filesystem-core/build/libs/*.klib"
+      - "knot-filesystem/knot-filesystem-local/build/libs/*.jar"
   github-release:
     enabled: false
 
