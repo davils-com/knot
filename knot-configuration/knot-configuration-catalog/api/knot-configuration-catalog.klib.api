@@ -1,0 +1,320 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.davils:knot-configuration-catalog>
+final enum class com.davils.knot.configuration.catalog/RefusalReason : kotlin/Enum<com.davils.knot.configuration.catalog/RefusalReason> { // com.davils.knot.configuration.catalog/RefusalReason|null[0]
+    enum entry BreakingChange // com.davils.knot.configuration.catalog/RefusalReason.BreakingChange|null[0]
+    enum entry DefaultsUnwritable // com.davils.knot.configuration.catalog/RefusalReason.DefaultsUnwritable|null[0]
+    enum entry EntryRemoved // com.davils.knot.configuration.catalog/RefusalReason.EntryRemoved|null[0]
+    enum entry FrozenVersionChanged // com.davils.knot.configuration.catalog/RefusalReason.FrozenVersionChanged|null[0]
+    enum entry MissingMigration // com.davils.knot.configuration.catalog/RefusalReason.MissingMigration|null[0]
+    enum entry PreviousSchemaChanged // com.davils.knot.configuration.catalog/RefusalReason.PreviousSchemaChanged|null[0]
+    enum entry PreviousSchemaUnreadable // com.davils.knot.configuration.catalog/RefusalReason.PreviousSchemaUnreadable|null[0]
+    enum entry RequiresMigration // com.davils.knot.configuration.catalog/RefusalReason.RequiresMigration|null[0]
+    enum entry VersionLowered // com.davils.knot.configuration.catalog/RefusalReason.VersionLowered|null[0]
+
+    final val code // com.davils.knot.configuration.catalog/RefusalReason.code|{}code[0]
+        final fun <get-code>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/RefusalReason.code.<get-code>|<get-code>(){}[0]
+    final val entries // com.davils.knot.configuration.catalog/RefusalReason.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.knot.configuration.catalog/RefusalReason> // com.davils.knot.configuration.catalog/RefusalReason.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val message // com.davils.knot.configuration.catalog/RefusalReason.message|{}message[0]
+        final fun <get-message>(): kotlin/String // com.davils.knot.configuration.catalog/RefusalReason.message.<get-message>|<get-message>(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.knot.configuration.catalog/RefusalReason // com.davils.knot.configuration.catalog/RefusalReason.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.knot.configuration.catalog/RefusalReason> // com.davils.knot.configuration.catalog/RefusalReason.values|values#static(){}[0]
+}
+
+abstract interface com.davils.knot.configuration.catalog/CatalogTarget { // com.davils.knot.configuration.catalog/CatalogTarget|null[0]
+    abstract suspend fun write(kotlin/String, kotlin/String) // com.davils.knot.configuration.catalog/CatalogTarget.write|write(kotlin.String;kotlin.String){}[0]
+}
+
+sealed interface com.davils.knot.configuration.catalog/CatalogDecision { // com.davils.knot.configuration.catalog/CatalogDecision|null[0]
+    abstract val id // com.davils.knot.configuration.catalog/CatalogDecision.id|{}id[0]
+        abstract fun <get-id>(): kotlin/String // com.davils.knot.configuration.catalog/CatalogDecision.id.<get-id>|<get-id>(){}[0]
+    abstract val locked // com.davils.knot.configuration.catalog/CatalogDecision.locked|{}locked[0]
+        abstract fun <get-locked>(): kotlin/Int? // com.davils.knot.configuration.catalog/CatalogDecision.locked.<get-locked>|<get-locked>(){}[0]
+    abstract val version // com.davils.knot.configuration.catalog/CatalogDecision.version|{}version[0]
+        abstract fun <get-version>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogDecision.version.<get-version>|<get-version>(){}[0]
+
+    final class Accepted : com.davils.knot.configuration.catalog/CatalogDecision { // com.davils.knot.configuration.catalog/CatalogDecision.Accepted|null[0]
+        final val changes // com.davils.knot.configuration.catalog/CatalogDecision.Accepted.changes|{}changes[0]
+            final fun <get-changes>(): kotlin.collections/List<com.davils.knot.configuration.core.compatibility/SchemaChange> // com.davils.knot.configuration.catalog/CatalogDecision.Accepted.changes.<get-changes>|<get-changes>(){}[0]
+        final val id // com.davils.knot.configuration.catalog/CatalogDecision.Accepted.id|{}id[0]
+            final fun <get-id>(): kotlin/String // com.davils.knot.configuration.catalog/CatalogDecision.Accepted.id.<get-id>|<get-id>(){}[0]
+        final val locked // com.davils.knot.configuration.catalog/CatalogDecision.Accepted.locked|{}locked[0]
+            final fun <get-locked>(): kotlin/Int? // com.davils.knot.configuration.catalog/CatalogDecision.Accepted.locked.<get-locked>|<get-locked>(){}[0]
+        final val version // com.davils.knot.configuration.catalog/CatalogDecision.Accepted.version|{}version[0]
+            final fun <get-version>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogDecision.Accepted.version.<get-version>|<get-version>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.configuration.catalog/CatalogDecision.Accepted.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogDecision.Accepted.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.knot.configuration.catalog/CatalogDecision.Accepted.toString|toString(){}[0]
+    }
+
+    final class Refused : com.davils.knot.configuration.catalog/CatalogDecision { // com.davils.knot.configuration.catalog/CatalogDecision.Refused|null[0]
+        final val id // com.davils.knot.configuration.catalog/CatalogDecision.Refused.id|{}id[0]
+            final fun <get-id>(): kotlin/String // com.davils.knot.configuration.catalog/CatalogDecision.Refused.id.<get-id>|<get-id>(){}[0]
+        final val locked // com.davils.knot.configuration.catalog/CatalogDecision.Refused.locked|{}locked[0]
+            final fun <get-locked>(): kotlin/Int? // com.davils.knot.configuration.catalog/CatalogDecision.Refused.locked.<get-locked>|<get-locked>(){}[0]
+        final val reasons // com.davils.knot.configuration.catalog/CatalogDecision.Refused.reasons|{}reasons[0]
+            final fun <get-reasons>(): kotlin.collections/List<com.davils.knot.configuration.catalog/RefusalReason> // com.davils.knot.configuration.catalog/CatalogDecision.Refused.reasons.<get-reasons>|<get-reasons>(){}[0]
+        final val refusals // com.davils.knot.configuration.catalog/CatalogDecision.Refused.refusals|{}refusals[0]
+            final fun <get-refusals>(): kotlin.collections/List<com.davils.knot.configuration.catalog/CatalogRefusal> // com.davils.knot.configuration.catalog/CatalogDecision.Refused.refusals.<get-refusals>|<get-refusals>(){}[0]
+        final val version // com.davils.knot.configuration.catalog/CatalogDecision.Refused.version|{}version[0]
+            final fun <get-version>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogDecision.Refused.version.<get-version>|<get-version>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.configuration.catalog/CatalogDecision.Refused.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogDecision.Refused.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.knot.configuration.catalog/CatalogDecision.Refused.toString|toString(){}[0]
+    }
+}
+
+sealed interface com.davils.knot.configuration.catalog/CatalogWriting { // com.davils.knot.configuration.catalog/CatalogWriting|null[0]
+    final class Failed : com.davils.knot.configuration.catalog/CatalogWriting { // com.davils.knot.configuration.catalog/CatalogWriting.Failed|null[0]
+        final val cause // com.davils.knot.configuration.catalog/CatalogWriting.Failed.cause|{}cause[0]
+            final fun <get-cause>(): kotlin/Throwable // com.davils.knot.configuration.catalog/CatalogWriting.Failed.cause.<get-cause>|<get-cause>(){}[0]
+        final val path // com.davils.knot.configuration.catalog/CatalogWriting.Failed.path|{}path[0]
+            final fun <get-path>(): kotlin/String // com.davils.knot.configuration.catalog/CatalogWriting.Failed.path.<get-path>|<get-path>(){}[0]
+        final val written // com.davils.knot.configuration.catalog/CatalogWriting.Failed.written|{}written[0]
+            final fun <get-written>(): kotlin.collections/List<kotlin/String> // com.davils.knot.configuration.catalog/CatalogWriting.Failed.written.<get-written>|<get-written>(){}[0]
+
+        final fun toString(): kotlin/String // com.davils.knot.configuration.catalog/CatalogWriting.Failed.toString|toString(){}[0]
+    }
+
+    final class Written : com.davils.knot.configuration.catalog/CatalogWriting { // com.davils.knot.configuration.catalog/CatalogWriting.Written|null[0]
+        final val paths // com.davils.knot.configuration.catalog/CatalogWriting.Written.paths|{}paths[0]
+            final fun <get-paths>(): kotlin.collections/List<kotlin/String> // com.davils.knot.configuration.catalog/CatalogWriting.Written.paths.<get-paths>|<get-paths>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.configuration.catalog/CatalogWriting.Written.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogWriting.Written.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.knot.configuration.catalog/CatalogWriting.Written.toString|toString(){}[0]
+    }
+
+    final object Refused : com.davils.knot.configuration.catalog/CatalogWriting { // com.davils.knot.configuration.catalog/CatalogWriting.Refused|null[0]
+        final fun toString(): kotlin/String // com.davils.knot.configuration.catalog/CatalogWriting.Refused.toString|toString(){}[0]
+    }
+}
+
+final class <#A: kotlin/Any?> com.davils.knot.configuration.catalog/CatalogEntry { // com.davils.knot.configuration.catalog/CatalogEntry|null[0]
+    final val defaults // com.davils.knot.configuration.catalog/CatalogEntry.defaults|{}defaults[0]
+        final fun <get-defaults>(): #A? // com.davils.knot.configuration.catalog/CatalogEntry.defaults.<get-defaults>|<get-defaults>(){}[0]
+    final val definition // com.davils.knot.configuration.catalog/CatalogEntry.definition|{}definition[0]
+        final fun <get-definition>(): com.davils.knot.configuration.core/ConfigDefinition<#A> // com.davils.knot.configuration.catalog/CatalogEntry.definition.<get-definition>|<get-definition>(){}[0]
+    final val id // com.davils.knot.configuration.catalog/CatalogEntry.id|{}id[0]
+        final fun <get-id>(): kotlin/String // com.davils.knot.configuration.catalog/CatalogEntry.id.<get-id>|<get-id>(){}[0]
+    final val location // com.davils.knot.configuration.catalog/CatalogEntry.location|{}location[0]
+        final fun <get-location>(): kotlin/String // com.davils.knot.configuration.catalog/CatalogEntry.location.<get-location>|<get-location>(){}[0]
+    final val owner // com.davils.knot.configuration.catalog/CatalogEntry.owner|{}owner[0]
+        final fun <get-owner>(): kotlin/String? // com.davils.knot.configuration.catalog/CatalogEntry.owner.<get-owner>|<get-owner>(){}[0]
+    final val version // com.davils.knot.configuration.catalog/CatalogEntry.version|{}version[0]
+        final fun <get-version>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogEntry.version.<get-version>|<get-version>(){}[0]
+
+    final fun toString(): kotlin/String // com.davils.knot.configuration.catalog/CatalogEntry.toString|toString(){}[0]
+}
+
+final class com.davils.knot.configuration.catalog/CatalogBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.knot.configuration.catalog/ConfigCatalog> { // com.davils.knot.configuration.catalog/CatalogBuilder|null[0]
+    final fun <#A1: kotlin/Any?> entry(com.davils.knot.configuration.core/ConfigDefinition<#A1>, kotlin/String = ..., kotlin/String? = ..., #A1? = ...) // com.davils.knot.configuration.catalog/CatalogBuilder.entry|entry(com.davils.knot.configuration.core.ConfigDefinition<0:0>;kotlin.String;kotlin.String?;0:0?){0§<kotlin.Any?>}[0]
+    final fun retire(kotlin/String) // com.davils.knot.configuration.catalog/CatalogBuilder.retire|retire(kotlin.String){}[0]
+}
+
+final class com.davils.knot.configuration.catalog/CatalogExport { // com.davils.knot.configuration.catalog/CatalogExport|null[0]
+    final val files // com.davils.knot.configuration.catalog/CatalogExport.files|{}files[0]
+        final fun <get-files>(): kotlin.collections/List<com.davils.knot.configuration.catalog/CatalogFile> // com.davils.knot.configuration.catalog/CatalogExport.files.<get-files>|<get-files>(){}[0]
+    final val paths // com.davils.knot.configuration.catalog/CatalogExport.paths|{}paths[0]
+        final fun <get-paths>(): kotlin.collections/List<kotlin/String> // com.davils.knot.configuration.catalog/CatalogExport.paths.<get-paths>|<get-paths>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.configuration.catalog/CatalogExport.equals|equals(kotlin.Any?){}[0]
+    final fun get(kotlin/String): kotlin/String? // com.davils.knot.configuration.catalog/CatalogExport.get|get(kotlin.String){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogExport.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.knot.configuration.catalog/CatalogExport.toString|toString(){}[0]
+}
+
+final class com.davils.knot.configuration.catalog/CatalogFile { // com.davils.knot.configuration.catalog/CatalogFile|null[0]
+    final val path // com.davils.knot.configuration.catalog/CatalogFile.path|{}path[0]
+        final fun <get-path>(): kotlin/String // com.davils.knot.configuration.catalog/CatalogFile.path.<get-path>|<get-path>(){}[0]
+    final val text // com.davils.knot.configuration.catalog/CatalogFile.text|{}text[0]
+        final fun <get-text>(): kotlin/String // com.davils.knot.configuration.catalog/CatalogFile.text.<get-text>|<get-text>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.configuration.catalog/CatalogFile.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogFile.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.knot.configuration.catalog/CatalogFile.toString|toString(){}[0]
+}
+
+final class com.davils.knot.configuration.catalog/CatalogPrevious { // com.davils.knot.configuration.catalog/CatalogPrevious|null[0]
+    constructor <init>(kotlin/String? = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // com.davils.knot.configuration.catalog/CatalogPrevious.<init>|<init>(kotlin.String?;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+
+    final val lock // com.davils.knot.configuration.catalog/CatalogPrevious.lock|{}lock[0]
+        final fun <get-lock>(): kotlin/String? // com.davils.knot.configuration.catalog/CatalogPrevious.lock.<get-lock>|<get-lock>(){}[0]
+    final val schemas // com.davils.knot.configuration.catalog/CatalogPrevious.schemas|{}schemas[0]
+        final fun <get-schemas>(): kotlin.collections/Map<kotlin/String, kotlin/String> // com.davils.knot.configuration.catalog/CatalogPrevious.schemas.<get-schemas>|<get-schemas>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.configuration.catalog/CatalogPrevious.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogPrevious.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.knot.configuration.catalog/CatalogPrevious.toString|toString(){}[0]
+
+    final object Companion { // com.davils.knot.configuration.catalog/CatalogPrevious.Companion|null[0]
+        final val NONE // com.davils.knot.configuration.catalog/CatalogPrevious.Companion.NONE|{}NONE[0]
+            final fun <get-NONE>(): com.davils.knot.configuration.catalog/CatalogPrevious // com.davils.knot.configuration.catalog/CatalogPrevious.Companion.NONE.<get-NONE>|<get-NONE>(){}[0]
+    }
+}
+
+final class com.davils.knot.configuration.catalog/CatalogRefusal { // com.davils.knot.configuration.catalog/CatalogRefusal|null[0]
+    final val changes // com.davils.knot.configuration.catalog/CatalogRefusal.changes|{}changes[0]
+        final fun <get-changes>(): kotlin.collections/List<com.davils.knot.configuration.core.compatibility/SchemaChange> // com.davils.knot.configuration.catalog/CatalogRefusal.changes.<get-changes>|<get-changes>(){}[0]
+    final val locked // com.davils.knot.configuration.catalog/CatalogRefusal.locked|{}locked[0]
+        final fun <get-locked>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogRefusal.locked.<get-locked>|<get-locked>(){}[0]
+    final val reason // com.davils.knot.configuration.catalog/CatalogRefusal.reason|{}reason[0]
+        final fun <get-reason>(): com.davils.knot.configuration.catalog/RefusalReason // com.davils.knot.configuration.catalog/CatalogRefusal.reason.<get-reason>|<get-reason>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.configuration.catalog/CatalogRefusal.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogRefusal.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.knot.configuration.catalog/CatalogRefusal.toString|toString(){}[0]
+}
+
+final class com.davils.knot.configuration.catalog/ConfigCatalog : com.davils.kore.core.validation/Validatable { // com.davils.knot.configuration.catalog/ConfigCatalog|null[0]
+    final val application // com.davils.knot.configuration.catalog/ConfigCatalog.application|{}application[0]
+        final fun <get-application>(): kotlin/String // com.davils.knot.configuration.catalog/ConfigCatalog.application.<get-application>|<get-application>(){}[0]
+    final val entries // com.davils.knot.configuration.catalog/ConfigCatalog.entries|{}entries[0]
+        final fun <get-entries>(): kotlin.collections/List<com.davils.knot.configuration.catalog/CatalogEntry<*>> // com.davils.knot.configuration.catalog/ConfigCatalog.entries.<get-entries>|<get-entries>(){}[0]
+    final val retired // com.davils.knot.configuration.catalog/ConfigCatalog.retired|{}retired[0]
+        final fun <get-retired>(): kotlin.collections/List<kotlin/String> // com.davils.knot.configuration.catalog/ConfigCatalog.retired.<get-retired>|<get-retired>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.knot.configuration.catalog/ConfigCatalog.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun plan(com.davils.knot.configuration.catalog/CatalogPrevious = ...): com.davils.knot.configuration.catalog/ExportPlan // com.davils.knot.configuration.catalog/ConfigCatalog.plan|plan(com.davils.knot.configuration.catalog.CatalogPrevious){}[0]
+    final fun toString(): kotlin/String // com.davils.knot.configuration.catalog/ConfigCatalog.toString|toString(){}[0]
+}
+
+final class com.davils.knot.configuration.catalog/ExportPlan { // com.davils.knot.configuration.catalog/ExportPlan|null[0]
+    final val application // com.davils.knot.configuration.catalog/ExportPlan.application|{}application[0]
+        final fun <get-application>(): kotlin/String // com.davils.knot.configuration.catalog/ExportPlan.application.<get-application>|<get-application>(){}[0]
+    final val decisions // com.davils.knot.configuration.catalog/ExportPlan.decisions|{}decisions[0]
+        final fun <get-decisions>(): kotlin.collections/List<com.davils.knot.configuration.catalog/CatalogDecision> // com.davils.knot.configuration.catalog/ExportPlan.decisions.<get-decisions>|<get-decisions>(){}[0]
+    final val export // com.davils.knot.configuration.catalog/ExportPlan.export|{}export[0]
+        final fun <get-export>(): com.davils.knot.configuration.catalog/CatalogExport // com.davils.knot.configuration.catalog/ExportPlan.export.<get-export>|<get-export>(){}[0]
+    final val isAccepted // com.davils.knot.configuration.catalog/ExportPlan.isAccepted|{}isAccepted[0]
+        final fun <get-isAccepted>(): kotlin/Boolean // com.davils.knot.configuration.catalog/ExportPlan.isAccepted.<get-isAccepted>|<get-isAccepted>(){}[0]
+    final val problems // com.davils.knot.configuration.catalog/ExportPlan.problems|{}problems[0]
+        final fun <get-problems>(): kotlin.collections/List<com.davils.knot.configuration.catalog/LockProblem> // com.davils.knot.configuration.catalog/ExportPlan.problems.<get-problems>|<get-problems>(){}[0]
+    final val refused // com.davils.knot.configuration.catalog/ExportPlan.refused|{}refused[0]
+        final fun <get-refused>(): kotlin.collections/List<com.davils.knot.configuration.catalog/CatalogDecision.Refused> // com.davils.knot.configuration.catalog/ExportPlan.refused.<get-refused>|<get-refused>(){}[0]
+
+    final fun toString(): kotlin/String // com.davils.knot.configuration.catalog/ExportPlan.toString|toString(){}[0]
+    final suspend fun write(com.davils.knot.configuration.catalog/CatalogTarget): com.davils.knot.configuration.catalog/CatalogWriting // com.davils.knot.configuration.catalog/ExportPlan.write|write(com.davils.knot.configuration.catalog.CatalogTarget){}[0]
+}
+
+final class com.davils.knot.configuration.catalog/LockProblem { // com.davils.knot.configuration.catalog/LockProblem|null[0]
+    final val code // com.davils.knot.configuration.catalog/LockProblem.code|{}code[0]
+        final fun <get-code>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/LockProblem.code.<get-code>|<get-code>(){}[0]
+    final val line // com.davils.knot.configuration.catalog/LockProblem.line|{}line[0]
+        final fun <get-line>(): kotlin/Int // com.davils.knot.configuration.catalog/LockProblem.line.<get-line>|<get-line>(){}[0]
+    final val message // com.davils.knot.configuration.catalog/LockProblem.message|{}message[0]
+        final fun <get-message>(): kotlin/String // com.davils.knot.configuration.catalog/LockProblem.message.<get-message>|<get-message>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.configuration.catalog/LockProblem.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.knot.configuration.catalog/LockProblem.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.knot.configuration.catalog/LockProblem.toString|toString(){}[0]
+}
+
+final object com.davils.knot.configuration.catalog/CatalogLimits { // com.davils.knot.configuration.catalog/CatalogLimits|null[0]
+    final const val MAX_APPLICATION_LENGTH // com.davils.knot.configuration.catalog/CatalogLimits.MAX_APPLICATION_LENGTH|{}MAX_APPLICATION_LENGTH[0]
+        final fun <get-MAX_APPLICATION_LENGTH>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogLimits.MAX_APPLICATION_LENGTH.<get-MAX_APPLICATION_LENGTH>|<get-MAX_APPLICATION_LENGTH>(){}[0]
+    final const val MAX_DOCUMENTED_LENGTH // com.davils.knot.configuration.catalog/CatalogLimits.MAX_DOCUMENTED_LENGTH|{}MAX_DOCUMENTED_LENGTH[0]
+        final fun <get-MAX_DOCUMENTED_LENGTH>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogLimits.MAX_DOCUMENTED_LENGTH.<get-MAX_DOCUMENTED_LENGTH>|<get-MAX_DOCUMENTED_LENGTH>(){}[0]
+    final const val MAX_ENTRIES // com.davils.knot.configuration.catalog/CatalogLimits.MAX_ENTRIES|{}MAX_ENTRIES[0]
+        final fun <get-MAX_ENTRIES>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogLimits.MAX_ENTRIES.<get-MAX_ENTRIES>|<get-MAX_ENTRIES>(){}[0]
+    final const val MAX_LOCATION_LENGTH // com.davils.knot.configuration.catalog/CatalogLimits.MAX_LOCATION_LENGTH|{}MAX_LOCATION_LENGTH[0]
+        final fun <get-MAX_LOCATION_LENGTH>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogLimits.MAX_LOCATION_LENGTH.<get-MAX_LOCATION_LENGTH>|<get-MAX_LOCATION_LENGTH>(){}[0]
+    final const val MAX_LOCK_LINES // com.davils.knot.configuration.catalog/CatalogLimits.MAX_LOCK_LINES|{}MAX_LOCK_LINES[0]
+        final fun <get-MAX_LOCK_LINES>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogLimits.MAX_LOCK_LINES.<get-MAX_LOCK_LINES>|<get-MAX_LOCK_LINES>(){}[0]
+    final const val MAX_LOCK_LINE_LENGTH // com.davils.knot.configuration.catalog/CatalogLimits.MAX_LOCK_LINE_LENGTH|{}MAX_LOCK_LINE_LENGTH[0]
+        final fun <get-MAX_LOCK_LINE_LENGTH>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogLimits.MAX_LOCK_LINE_LENGTH.<get-MAX_LOCK_LINE_LENGTH>|<get-MAX_LOCK_LINE_LENGTH>(){}[0]
+    final const val MAX_LOCK_PROBLEMS // com.davils.knot.configuration.catalog/CatalogLimits.MAX_LOCK_PROBLEMS|{}MAX_LOCK_PROBLEMS[0]
+        final fun <get-MAX_LOCK_PROBLEMS>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogLimits.MAX_LOCK_PROBLEMS.<get-MAX_LOCK_PROBLEMS>|<get-MAX_LOCK_PROBLEMS>(){}[0]
+    final const val MAX_LOCK_SIZE // com.davils.knot.configuration.catalog/CatalogLimits.MAX_LOCK_SIZE|{}MAX_LOCK_SIZE[0]
+        final fun <get-MAX_LOCK_SIZE>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogLimits.MAX_LOCK_SIZE.<get-MAX_LOCK_SIZE>|<get-MAX_LOCK_SIZE>(){}[0]
+    final const val MAX_OWNER_LENGTH // com.davils.knot.configuration.catalog/CatalogLimits.MAX_OWNER_LENGTH|{}MAX_OWNER_LENGTH[0]
+        final fun <get-MAX_OWNER_LENGTH>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogLimits.MAX_OWNER_LENGTH.<get-MAX_OWNER_LENGTH>|<get-MAX_OWNER_LENGTH>(){}[0]
+    final const val MAX_PREVIOUS_SCHEMAS // com.davils.knot.configuration.catalog/CatalogLimits.MAX_PREVIOUS_SCHEMAS|{}MAX_PREVIOUS_SCHEMAS[0]
+        final fun <get-MAX_PREVIOUS_SCHEMAS>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogLimits.MAX_PREVIOUS_SCHEMAS.<get-MAX_PREVIOUS_SCHEMAS>|<get-MAX_PREVIOUS_SCHEMAS>(){}[0]
+    final const val MAX_RETIRED // com.davils.knot.configuration.catalog/CatalogLimits.MAX_RETIRED|{}MAX_RETIRED[0]
+        final fun <get-MAX_RETIRED>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogLimits.MAX_RETIRED.<get-MAX_RETIRED>|<get-MAX_RETIRED>(){}[0]
+    final const val MAX_SCHEMA_SIZE // com.davils.knot.configuration.catalog/CatalogLimits.MAX_SCHEMA_SIZE|{}MAX_SCHEMA_SIZE[0]
+        final fun <get-MAX_SCHEMA_SIZE>(): kotlin/Int // com.davils.knot.configuration.catalog/CatalogLimits.MAX_SCHEMA_SIZE.<get-MAX_SCHEMA_SIZE>|<get-MAX_SCHEMA_SIZE>(){}[0]
+}
+
+final object com.davils.knot.configuration.catalog/CatalogPaths { // com.davils.knot.configuration.catalog/CatalogPaths|null[0]
+    final const val INDEX // com.davils.knot.configuration.catalog/CatalogPaths.INDEX|{}INDEX[0]
+        final fun <get-INDEX>(): kotlin/String // com.davils.knot.configuration.catalog/CatalogPaths.INDEX.<get-INDEX>|<get-INDEX>(){}[0]
+    final const val LOCK // com.davils.knot.configuration.catalog/CatalogPaths.LOCK|{}LOCK[0]
+        final fun <get-LOCK>(): kotlin/String // com.davils.knot.configuration.catalog/CatalogPaths.LOCK.<get-LOCK>|<get-LOCK>(){}[0]
+
+    final fun defaultsOf(kotlin/String, kotlin/Int): kotlin/String // com.davils.knot.configuration.catalog/CatalogPaths.defaultsOf|defaultsOf(kotlin.String;kotlin.Int){}[0]
+    final fun directoryOf(kotlin/String, kotlin/Int): kotlin/String // com.davils.knot.configuration.catalog/CatalogPaths.directoryOf|directoryOf(kotlin.String;kotlin.Int){}[0]
+    final fun documentationOf(kotlin/String, kotlin/Int): kotlin/String // com.davils.knot.configuration.catalog/CatalogPaths.documentationOf|documentationOf(kotlin.String;kotlin.Int){}[0]
+    final fun schemaOf(kotlin/String, kotlin/Int): kotlin/String // com.davils.knot.configuration.catalog/CatalogPaths.schemaOf|schemaOf(kotlin.String;kotlin.Int){}[0]
+}
+
+final object com.davils.knot.configuration.catalog/CatalogViolationCodes { // com.davils.knot.configuration.catalog/CatalogViolationCodes|null[0]
+    final val BREAKING_CHANGE // com.davils.knot.configuration.catalog/CatalogViolationCodes.BREAKING_CHANGE|{}BREAKING_CHANGE[0]
+        final fun <get-BREAKING_CHANGE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.BREAKING_CHANGE.<get-BREAKING_CHANGE>|<get-BREAKING_CHANGE>(){}[0]
+    final val DEFAULTS_UNWRITABLE // com.davils.knot.configuration.catalog/CatalogViolationCodes.DEFAULTS_UNWRITABLE|{}DEFAULTS_UNWRITABLE[0]
+        final fun <get-DEFAULTS_UNWRITABLE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.DEFAULTS_UNWRITABLE.<get-DEFAULTS_UNWRITABLE>|<get-DEFAULTS_UNWRITABLE>(){}[0]
+    final val DUPLICATE_ENTRY // com.davils.knot.configuration.catalog/CatalogViolationCodes.DUPLICATE_ENTRY|{}DUPLICATE_ENTRY[0]
+        final fun <get-DUPLICATE_ENTRY>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.DUPLICATE_ENTRY.<get-DUPLICATE_ENTRY>|<get-DUPLICATE_ENTRY>(){}[0]
+    final val ENTRY_REMOVED // com.davils.knot.configuration.catalog/CatalogViolationCodes.ENTRY_REMOVED|{}ENTRY_REMOVED[0]
+        final fun <get-ENTRY_REMOVED>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.ENTRY_REMOVED.<get-ENTRY_REMOVED>|<get-ENTRY_REMOVED>(){}[0]
+    final val FROZEN_VERSION_CHANGED // com.davils.knot.configuration.catalog/CatalogViolationCodes.FROZEN_VERSION_CHANGED|{}FROZEN_VERSION_CHANGED[0]
+        final fun <get-FROZEN_VERSION_CHANGED>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.FROZEN_VERSION_CHANGED.<get-FROZEN_VERSION_CHANGED>|<get-FROZEN_VERSION_CHANGED>(){}[0]
+    final val INVALID_APPLICATION // com.davils.knot.configuration.catalog/CatalogViolationCodes.INVALID_APPLICATION|{}INVALID_APPLICATION[0]
+        final fun <get-INVALID_APPLICATION>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.INVALID_APPLICATION.<get-INVALID_APPLICATION>|<get-INVALID_APPLICATION>(){}[0]
+    final val INVALID_LOCATION // com.davils.knot.configuration.catalog/CatalogViolationCodes.INVALID_LOCATION|{}INVALID_LOCATION[0]
+        final fun <get-INVALID_LOCATION>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.INVALID_LOCATION.<get-INVALID_LOCATION>|<get-INVALID_LOCATION>(){}[0]
+    final val INVALID_OWNER // com.davils.knot.configuration.catalog/CatalogViolationCodes.INVALID_OWNER|{}INVALID_OWNER[0]
+        final fun <get-INVALID_OWNER>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.INVALID_OWNER.<get-INVALID_OWNER>|<get-INVALID_OWNER>(){}[0]
+    final val INVALID_RETIRED // com.davils.knot.configuration.catalog/CatalogViolationCodes.INVALID_RETIRED|{}INVALID_RETIRED[0]
+        final fun <get-INVALID_RETIRED>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.INVALID_RETIRED.<get-INVALID_RETIRED>|<get-INVALID_RETIRED>(){}[0]
+    final val LOCK_DUPLICATE_VERSION // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_DUPLICATE_VERSION|{}LOCK_DUPLICATE_VERSION[0]
+        final fun <get-LOCK_DUPLICATE_VERSION>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_DUPLICATE_VERSION.<get-LOCK_DUPLICATE_VERSION>|<get-LOCK_DUPLICATE_VERSION>(){}[0]
+    final val LOCK_INVALID_HASH // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_INVALID_HASH|{}LOCK_INVALID_HASH[0]
+        final fun <get-LOCK_INVALID_HASH>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_INVALID_HASH.<get-LOCK_INVALID_HASH>|<get-LOCK_INVALID_HASH>(){}[0]
+    final val LOCK_INVALID_ID // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_INVALID_ID|{}LOCK_INVALID_ID[0]
+        final fun <get-LOCK_INVALID_ID>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_INVALID_ID.<get-LOCK_INVALID_ID>|<get-LOCK_INVALID_ID>(){}[0]
+    final val LOCK_INVALID_VERSION // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_INVALID_VERSION|{}LOCK_INVALID_VERSION[0]
+        final fun <get-LOCK_INVALID_VERSION>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_INVALID_VERSION.<get-LOCK_INVALID_VERSION>|<get-LOCK_INVALID_VERSION>(){}[0]
+    final val LOCK_LINE_TOO_LONG // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_LINE_TOO_LONG|{}LOCK_LINE_TOO_LONG[0]
+        final fun <get-LOCK_LINE_TOO_LONG>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_LINE_TOO_LONG.<get-LOCK_LINE_TOO_LONG>|<get-LOCK_LINE_TOO_LONG>(){}[0]
+    final val LOCK_MALFORMED_LINE // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_MALFORMED_LINE|{}LOCK_MALFORMED_LINE[0]
+        final fun <get-LOCK_MALFORMED_LINE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_MALFORMED_LINE.<get-LOCK_MALFORMED_LINE>|<get-LOCK_MALFORMED_LINE>(){}[0]
+    final val LOCK_TOO_LARGE // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_TOO_LARGE|{}LOCK_TOO_LARGE[0]
+        final fun <get-LOCK_TOO_LARGE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_TOO_LARGE.<get-LOCK_TOO_LARGE>|<get-LOCK_TOO_LARGE>(){}[0]
+    final val LOCK_TOO_MANY_LINES // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_TOO_MANY_LINES|{}LOCK_TOO_MANY_LINES[0]
+        final fun <get-LOCK_TOO_MANY_LINES>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_TOO_MANY_LINES.<get-LOCK_TOO_MANY_LINES>|<get-LOCK_TOO_MANY_LINES>(){}[0]
+    final val LOCK_TOO_MANY_PROBLEMS // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_TOO_MANY_PROBLEMS|{}LOCK_TOO_MANY_PROBLEMS[0]
+        final fun <get-LOCK_TOO_MANY_PROBLEMS>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_TOO_MANY_PROBLEMS.<get-LOCK_TOO_MANY_PROBLEMS>|<get-LOCK_TOO_MANY_PROBLEMS>(){}[0]
+    final val LOCK_UNKNOWN_FORMAT // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_UNKNOWN_FORMAT|{}LOCK_UNKNOWN_FORMAT[0]
+        final fun <get-LOCK_UNKNOWN_FORMAT>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.LOCK_UNKNOWN_FORMAT.<get-LOCK_UNKNOWN_FORMAT>|<get-LOCK_UNKNOWN_FORMAT>(){}[0]
+    final val MISSING_MIGRATION // com.davils.knot.configuration.catalog/CatalogViolationCodes.MISSING_MIGRATION|{}MISSING_MIGRATION[0]
+        final fun <get-MISSING_MIGRATION>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.MISSING_MIGRATION.<get-MISSING_MIGRATION>|<get-MISSING_MIGRATION>(){}[0]
+    final val PREVIOUS_SCHEMA_CHANGED // com.davils.knot.configuration.catalog/CatalogViolationCodes.PREVIOUS_SCHEMA_CHANGED|{}PREVIOUS_SCHEMA_CHANGED[0]
+        final fun <get-PREVIOUS_SCHEMA_CHANGED>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.PREVIOUS_SCHEMA_CHANGED.<get-PREVIOUS_SCHEMA_CHANGED>|<get-PREVIOUS_SCHEMA_CHANGED>(){}[0]
+    final val PREVIOUS_SCHEMA_UNREADABLE // com.davils.knot.configuration.catalog/CatalogViolationCodes.PREVIOUS_SCHEMA_UNREADABLE|{}PREVIOUS_SCHEMA_UNREADABLE[0]
+        final fun <get-PREVIOUS_SCHEMA_UNREADABLE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.PREVIOUS_SCHEMA_UNREADABLE.<get-PREVIOUS_SCHEMA_UNREADABLE>|<get-PREVIOUS_SCHEMA_UNREADABLE>(){}[0]
+    final val REQUIRES_MIGRATION // com.davils.knot.configuration.catalog/CatalogViolationCodes.REQUIRES_MIGRATION|{}REQUIRES_MIGRATION[0]
+        final fun <get-REQUIRES_MIGRATION>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.REQUIRES_MIGRATION.<get-REQUIRES_MIGRATION>|<get-REQUIRES_MIGRATION>(){}[0]
+    final val RETIRED_ENTRY // com.davils.knot.configuration.catalog/CatalogViolationCodes.RETIRED_ENTRY|{}RETIRED_ENTRY[0]
+        final fun <get-RETIRED_ENTRY>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.RETIRED_ENTRY.<get-RETIRED_ENTRY>|<get-RETIRED_ENTRY>(){}[0]
+    final val TOO_MANY_ENTRIES // com.davils.knot.configuration.catalog/CatalogViolationCodes.TOO_MANY_ENTRIES|{}TOO_MANY_ENTRIES[0]
+        final fun <get-TOO_MANY_ENTRIES>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.TOO_MANY_ENTRIES.<get-TOO_MANY_ENTRIES>|<get-TOO_MANY_ENTRIES>(){}[0]
+    final val TOO_MANY_RETIRED // com.davils.knot.configuration.catalog/CatalogViolationCodes.TOO_MANY_RETIRED|{}TOO_MANY_RETIRED[0]
+        final fun <get-TOO_MANY_RETIRED>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.TOO_MANY_RETIRED.<get-TOO_MANY_RETIRED>|<get-TOO_MANY_RETIRED>(){}[0]
+    final val VERSION_LOWERED // com.davils.knot.configuration.catalog/CatalogViolationCodes.VERSION_LOWERED|{}VERSION_LOWERED[0]
+        final fun <get-VERSION_LOWERED>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.configuration.catalog/CatalogViolationCodes.VERSION_LOWERED.<get-VERSION_LOWERED>|<get-VERSION_LOWERED>(){}[0]
+}
+
+final fun (com.davils.knot.filesystem.core/FileSystem).com.davils.knot.configuration.catalog/catalogTarget(com.davils.knot.filesystem.core.path/Path): com.davils.knot.configuration.catalog/CatalogTarget // com.davils.knot.configuration.catalog/catalogTarget|catalogTarget@com.davils.knot.filesystem.core.FileSystem(com.davils.knot.filesystem.core.path.Path){}[0]
+final fun com.davils.knot.configuration.catalog/catalog(kotlin/String, kotlin/Function1<com.davils.knot.configuration.catalog/CatalogBuilder, kotlin/Unit>): com.davils.knot.configuration.catalog/ConfigCatalog // com.davils.knot.configuration.catalog/catalog|catalog(kotlin.String;kotlin.Function1<com.davils.knot.configuration.catalog.CatalogBuilder,kotlin.Unit>){}[0]
+final suspend fun (com.davils.knot.filesystem.core/FileSystem).com.davils.knot.configuration.catalog/previousCatalog(com.davils.knot.configuration.catalog/ConfigCatalog, com.davils.knot.filesystem.core.path/Path): com.davils.knot.filesystem.core.file/FileResult<com.davils.knot.configuration.catalog/CatalogPrevious> // com.davils.knot.configuration.catalog/previousCatalog|previousCatalog@com.davils.knot.filesystem.core.FileSystem(com.davils.knot.configuration.catalog.ConfigCatalog;com.davils.knot.filesystem.core.path.Path){}[0]

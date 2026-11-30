@@ -102,6 +102,7 @@ kreate {
                 ":knot-filesystem:knot-filesystem-testing",
                 ":knot-configuration:knot-configuration-core",
                 ":knot-configuration:knot-configuration-store",
+                ":knot-configuration:knot-configuration-catalog",
             )
         }
 
