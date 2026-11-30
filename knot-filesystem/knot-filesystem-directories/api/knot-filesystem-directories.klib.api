@@ -1,0 +1,237 @@
+// Klib ABI Dump
+// Targets: [wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.davils:knot-filesystem-directories>
+final enum class com.davils.knot.filesystem.directories/HostPathProblem : kotlin/Enum<com.davils.knot.filesystem.directories/HostPathProblem> { // com.davils.knot.filesystem.directories/HostPathProblem|null[0]
+    enum entry DeviceNamespace // com.davils.knot.filesystem.directories/HostPathProblem.DeviceNamespace|null[0]
+    enum entry Empty // com.davils.knot.filesystem.directories/HostPathProblem.Empty|null[0]
+    enum entry InvalidCharacter // com.davils.knot.filesystem.directories/HostPathProblem.InvalidCharacter|null[0]
+    enum entry NameTooLong // com.davils.knot.filesystem.directories/HostPathProblem.NameTooLong|null[0]
+    enum entry NotAbsolute // com.davils.knot.filesystem.directories/HostPathProblem.NotAbsolute|null[0]
+    enum entry ParentName // com.davils.knot.filesystem.directories/HostPathProblem.ParentName|null[0]
+    enum entry ReservedName // com.davils.knot.filesystem.directories/HostPathProblem.ReservedName|null[0]
+    enum entry TooLong // com.davils.knot.filesystem.directories/HostPathProblem.TooLong|null[0]
+    enum entry TrailingDotOrSpace // com.davils.knot.filesystem.directories/HostPathProblem.TrailingDotOrSpace|null[0]
+
+    final val entries // com.davils.knot.filesystem.directories/HostPathProblem.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.knot.filesystem.directories/HostPathProblem> // com.davils.knot.filesystem.directories/HostPathProblem.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.knot.filesystem.directories/HostPathProblem // com.davils.knot.filesystem.directories/HostPathProblem.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.knot.filesystem.directories/HostPathProblem> // com.davils.knot.filesystem.directories/HostPathProblem.values|values#static(){}[0]
+}
+
+final enum class com.davils.knot.filesystem.directories/PathStyle : kotlin/Enum<com.davils.knot.filesystem.directories/PathStyle> { // com.davils.knot.filesystem.directories/PathStyle|null[0]
+    enum entry Posix // com.davils.knot.filesystem.directories/PathStyle.Posix|null[0]
+    enum entry Windows // com.davils.knot.filesystem.directories/PathStyle.Windows|null[0]
+
+    final val entries // com.davils.knot.filesystem.directories/PathStyle.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.knot.filesystem.directories/PathStyle> // com.davils.knot.filesystem.directories/PathStyle.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val separator // com.davils.knot.filesystem.directories/PathStyle.separator|{}separator[0]
+        final fun <get-separator>(): kotlin/Char // com.davils.knot.filesystem.directories/PathStyle.separator.<get-separator>|<get-separator>(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.knot.filesystem.directories/PathStyle // com.davils.knot.filesystem.directories/PathStyle.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.knot.filesystem.directories/PathStyle> // com.davils.knot.filesystem.directories/PathStyle.values|values#static(){}[0]
+
+    final object Companion { // com.davils.knot.filesystem.directories/PathStyle.Companion|null[0]
+        final val current // com.davils.knot.filesystem.directories/PathStyle.Companion.current|{}current[0]
+            final fun <get-current>(): com.davils.knot.filesystem.directories/PathStyle // com.davils.knot.filesystem.directories/PathStyle.Companion.current.<get-current>|<get-current>(){}[0]
+
+        final fun of(com.davils.knot.platform/HostSystem): com.davils.knot.filesystem.directories/PathStyle // com.davils.knot.filesystem.directories/PathStyle.Companion.of|of(com.davils.knot.platform.HostSystem){}[0]
+    }
+}
+
+final enum class com.davils.knot.filesystem.directories/StorageArea : kotlin/Enum<com.davils.knot.filesystem.directories/StorageArea> { // com.davils.knot.filesystem.directories/StorageArea|null[0]
+    enum entry Cache // com.davils.knot.filesystem.directories/StorageArea.Cache|null[0]
+    enum entry Config // com.davils.knot.filesystem.directories/StorageArea.Config|null[0]
+    enum entry Data // com.davils.knot.filesystem.directories/StorageArea.Data|null[0]
+    enum entry Logs // com.davils.knot.filesystem.directories/StorageArea.Logs|null[0]
+    enum entry Runtime // com.davils.knot.filesystem.directories/StorageArea.Runtime|null[0]
+    enum entry State // com.davils.knot.filesystem.directories/StorageArea.State|null[0]
+
+    final val entries // com.davils.knot.filesystem.directories/StorageArea.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.knot.filesystem.directories/StorageArea> // com.davils.knot.filesystem.directories/StorageArea.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val identifier // com.davils.knot.filesystem.directories/StorageArea.identifier|{}identifier[0]
+        final fun <get-identifier>(): kotlin/String // com.davils.knot.filesystem.directories/StorageArea.identifier.<get-identifier>|<get-identifier>(){}[0]
+
+    final fun toString(): kotlin/String // com.davils.knot.filesystem.directories/StorageArea.toString|toString(){}[0]
+    final fun valueOf(kotlin/String): com.davils.knot.filesystem.directories/StorageArea // com.davils.knot.filesystem.directories/StorageArea.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.knot.filesystem.directories/StorageArea> // com.davils.knot.filesystem.directories/StorageArea.values|values#static(){}[0]
+}
+
+final enum class com.davils.knot.filesystem.directories/StorageGap : kotlin/Enum<com.davils.knot.filesystem.directories/StorageGap> { // com.davils.knot.filesystem.directories/StorageGap|null[0]
+    enum entry HomeUnknown // com.davils.knot.filesystem.directories/StorageGap.HomeUnknown|null[0]
+    enum entry RuntimeUnsupported // com.davils.knot.filesystem.directories/StorageGap.RuntimeUnsupported|null[0]
+    enum entry SystemUnknown // com.davils.knot.filesystem.directories/StorageGap.SystemUnknown|null[0]
+
+    final val entries // com.davils.knot.filesystem.directories/StorageGap.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.knot.filesystem.directories/StorageGap> // com.davils.knot.filesystem.directories/StorageGap.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.knot.filesystem.directories/StorageGap // com.davils.knot.filesystem.directories/StorageGap.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.knot.filesystem.directories/StorageGap> // com.davils.knot.filesystem.directories/StorageGap.values|values#static(){}[0]
+}
+
+sealed interface com.davils.knot.filesystem.directories/StorageLocation { // com.davils.knot.filesystem.directories/StorageLocation|null[0]
+    abstract val area // com.davils.knot.filesystem.directories/StorageLocation.area|{}area[0]
+        abstract fun <get-area>(): com.davils.knot.filesystem.directories/StorageArea // com.davils.knot.filesystem.directories/StorageLocation.area.<get-area>|<get-area>(){}[0]
+    abstract val pathOrNull // com.davils.knot.filesystem.directories/StorageLocation.pathOrNull|{}pathOrNull[0]
+        abstract fun <get-pathOrNull>(): com.davils.knot.filesystem.directories/HostPath? // com.davils.knot.filesystem.directories/StorageLocation.pathOrNull.<get-pathOrNull>|<get-pathOrNull>(){}[0]
+
+    final class Missing : com.davils.knot.filesystem.directories/StorageLocation { // com.davils.knot.filesystem.directories/StorageLocation.Missing|null[0]
+        final val area // com.davils.knot.filesystem.directories/StorageLocation.Missing.area|{}area[0]
+            final fun <get-area>(): com.davils.knot.filesystem.directories/StorageArea // com.davils.knot.filesystem.directories/StorageLocation.Missing.area.<get-area>|<get-area>(){}[0]
+        final val gap // com.davils.knot.filesystem.directories/StorageLocation.Missing.gap|{}gap[0]
+            final fun <get-gap>(): com.davils.knot.filesystem.directories/StorageGap // com.davils.knot.filesystem.directories/StorageLocation.Missing.gap.<get-gap>|<get-gap>(){}[0]
+        final val pathOrNull // com.davils.knot.filesystem.directories/StorageLocation.Missing.pathOrNull|{}pathOrNull[0]
+            final fun <get-pathOrNull>(): com.davils.knot.filesystem.directories/HostPath? // com.davils.knot.filesystem.directories/StorageLocation.Missing.pathOrNull.<get-pathOrNull>|<get-pathOrNull>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.filesystem.directories/StorageLocation.Missing.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.knot.filesystem.directories/StorageLocation.Missing.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.knot.filesystem.directories/StorageLocation.Missing.toString|toString(){}[0]
+    }
+
+    final class Resolved : com.davils.knot.filesystem.directories/StorageLocation { // com.davils.knot.filesystem.directories/StorageLocation.Resolved|null[0]
+        final val area // com.davils.knot.filesystem.directories/StorageLocation.Resolved.area|{}area[0]
+            final fun <get-area>(): com.davils.knot.filesystem.directories/StorageArea // com.davils.knot.filesystem.directories/StorageLocation.Resolved.area.<get-area>|<get-area>(){}[0]
+        final val path // com.davils.knot.filesystem.directories/StorageLocation.Resolved.path|{}path[0]
+            final fun <get-path>(): com.davils.knot.filesystem.directories/HostPath // com.davils.knot.filesystem.directories/StorageLocation.Resolved.path.<get-path>|<get-path>(){}[0]
+        final val pathOrNull // com.davils.knot.filesystem.directories/StorageLocation.Resolved.pathOrNull|{}pathOrNull[0]
+            final fun <get-pathOrNull>(): com.davils.knot.filesystem.directories/HostPath // com.davils.knot.filesystem.directories/StorageLocation.Resolved.pathOrNull.<get-pathOrNull>|<get-pathOrNull>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.filesystem.directories/StorageLocation.Resolved.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.knot.filesystem.directories/StorageLocation.Resolved.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.knot.filesystem.directories/StorageLocation.Resolved.toString|toString(){}[0]
+    }
+}
+
+final class com.davils.knot.filesystem.directories/DirectoriesBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.knot.filesystem.directories/DirectoriesConfiguration> { // com.davils.knot.filesystem.directories/DirectoriesBuilder|null[0]
+    final var application // com.davils.knot.filesystem.directories/DirectoriesBuilder.application|{}application[0]
+        final fun <get-application>(): kotlin/String // com.davils.knot.filesystem.directories/DirectoriesBuilder.application.<get-application>|<get-application>(){}[0]
+        final fun <set-application>(kotlin/String) // com.davils.knot.filesystem.directories/DirectoriesBuilder.application.<set-application>|<set-application>(kotlin.String){}[0]
+    final var environment // com.davils.knot.filesystem.directories/DirectoriesBuilder.environment|{}environment[0]
+        final fun <get-environment>(): com.davils.knot.environment/Environment // com.davils.knot.filesystem.directories/DirectoriesBuilder.environment.<get-environment>|<get-environment>(){}[0]
+        final fun <set-environment>(com.davils.knot.environment/Environment) // com.davils.knot.filesystem.directories/DirectoriesBuilder.environment.<set-environment>|<set-environment>(com.davils.knot.environment.Environment){}[0]
+    final var home // com.davils.knot.filesystem.directories/DirectoriesBuilder.home|{}home[0]
+        final fun <get-home>(): kotlin/String? // com.davils.knot.filesystem.directories/DirectoriesBuilder.home.<get-home>|<get-home>(){}[0]
+        final fun <set-home>(kotlin/String?) // com.davils.knot.filesystem.directories/DirectoriesBuilder.home.<set-home>|<set-home>(kotlin.String?){}[0]
+    final var host // com.davils.knot.filesystem.directories/DirectoriesBuilder.host|{}host[0]
+        final fun <get-host>(): com.davils.knot.platform/Host // com.davils.knot.filesystem.directories/DirectoriesBuilder.host.<get-host>|<get-host>(){}[0]
+        final fun <set-host>(com.davils.knot.platform/Host) // com.davils.knot.filesystem.directories/DirectoriesBuilder.host.<set-host>|<set-host>(com.davils.knot.platform.Host){}[0]
+    final var portableRoot // com.davils.knot.filesystem.directories/DirectoriesBuilder.portableRoot|{}portableRoot[0]
+        final fun <get-portableRoot>(): com.davils.knot.filesystem.directories/HostPath? // com.davils.knot.filesystem.directories/DirectoriesBuilder.portableRoot.<get-portableRoot>|<get-portableRoot>(){}[0]
+        final fun <set-portableRoot>(com.davils.knot.filesystem.directories/HostPath?) // com.davils.knot.filesystem.directories/DirectoriesBuilder.portableRoot.<set-portableRoot>|<set-portableRoot>(com.davils.knot.filesystem.directories.HostPath?){}[0]
+    final var qualifier // com.davils.knot.filesystem.directories/DirectoriesBuilder.qualifier|{}qualifier[0]
+        final fun <get-qualifier>(): kotlin/String? // com.davils.knot.filesystem.directories/DirectoriesBuilder.qualifier.<get-qualifier>|<get-qualifier>(){}[0]
+        final fun <set-qualifier>(kotlin/String?) // com.davils.knot.filesystem.directories/DirectoriesBuilder.qualifier.<set-qualifier>|<set-qualifier>(kotlin.String?){}[0]
+    final var temporaryDirectory // com.davils.knot.filesystem.directories/DirectoriesBuilder.temporaryDirectory|{}temporaryDirectory[0]
+        final fun <get-temporaryDirectory>(): kotlin/String? // com.davils.knot.filesystem.directories/DirectoriesBuilder.temporaryDirectory.<get-temporaryDirectory>|<get-temporaryDirectory>(){}[0]
+        final fun <set-temporaryDirectory>(kotlin/String?) // com.davils.knot.filesystem.directories/DirectoriesBuilder.temporaryDirectory.<set-temporaryDirectory>|<set-temporaryDirectory>(kotlin.String?){}[0]
+
+    final fun override(com.davils.knot.filesystem.directories/StorageArea, com.davils.knot.filesystem.directories/HostPath) // com.davils.knot.filesystem.directories/DirectoriesBuilder.override|override(com.davils.knot.filesystem.directories.StorageArea;com.davils.knot.filesystem.directories.HostPath){}[0]
+}
+
+final class com.davils.knot.filesystem.directories/DirectoriesConfiguration : com.davils.kore.core.validation/Validatable { // com.davils.knot.filesystem.directories/DirectoriesConfiguration|null[0]
+    final val application // com.davils.knot.filesystem.directories/DirectoriesConfiguration.application|{}application[0]
+        final fun <get-application>(): kotlin/String // com.davils.knot.filesystem.directories/DirectoriesConfiguration.application.<get-application>|<get-application>(){}[0]
+    final val environment // com.davils.knot.filesystem.directories/DirectoriesConfiguration.environment|{}environment[0]
+        final fun <get-environment>(): com.davils.knot.environment/Environment // com.davils.knot.filesystem.directories/DirectoriesConfiguration.environment.<get-environment>|<get-environment>(){}[0]
+    final val home // com.davils.knot.filesystem.directories/DirectoriesConfiguration.home|{}home[0]
+        final fun <get-home>(): kotlin/String? // com.davils.knot.filesystem.directories/DirectoriesConfiguration.home.<get-home>|<get-home>(){}[0]
+    final val host // com.davils.knot.filesystem.directories/DirectoriesConfiguration.host|{}host[0]
+        final fun <get-host>(): com.davils.knot.platform/Host // com.davils.knot.filesystem.directories/DirectoriesConfiguration.host.<get-host>|<get-host>(){}[0]
+    final val overrides // com.davils.knot.filesystem.directories/DirectoriesConfiguration.overrides|{}overrides[0]
+        final fun <get-overrides>(): kotlin.collections/Map<com.davils.knot.filesystem.directories/StorageArea, com.davils.knot.filesystem.directories/HostPath> // com.davils.knot.filesystem.directories/DirectoriesConfiguration.overrides.<get-overrides>|<get-overrides>(){}[0]
+    final val portableRoot // com.davils.knot.filesystem.directories/DirectoriesConfiguration.portableRoot|{}portableRoot[0]
+        final fun <get-portableRoot>(): com.davils.knot.filesystem.directories/HostPath? // com.davils.knot.filesystem.directories/DirectoriesConfiguration.portableRoot.<get-portableRoot>|<get-portableRoot>(){}[0]
+    final val qualifier // com.davils.knot.filesystem.directories/DirectoriesConfiguration.qualifier|{}qualifier[0]
+        final fun <get-qualifier>(): kotlin/String? // com.davils.knot.filesystem.directories/DirectoriesConfiguration.qualifier.<get-qualifier>|<get-qualifier>(){}[0]
+    final val style // com.davils.knot.filesystem.directories/DirectoriesConfiguration.style|{}style[0]
+        final fun <get-style>(): com.davils.knot.filesystem.directories/PathStyle // com.davils.knot.filesystem.directories/DirectoriesConfiguration.style.<get-style>|<get-style>(){}[0]
+    final val temporaryDirectory // com.davils.knot.filesystem.directories/DirectoriesConfiguration.temporaryDirectory|{}temporaryDirectory[0]
+        final fun <get-temporaryDirectory>(): kotlin/String? // com.davils.knot.filesystem.directories/DirectoriesConfiguration.temporaryDirectory.<get-temporaryDirectory>|<get-temporaryDirectory>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.knot.filesystem.directories/DirectoriesConfiguration.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.filesystem.directories/DirectoriesConfiguration.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.knot.filesystem.directories/DirectoriesConfiguration.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.knot.filesystem.directories/DirectoriesConfiguration.toString|toString(){}[0]
+}
+
+final class com.davils.knot.filesystem.directories/HostPath : kotlin/Comparable<com.davils.knot.filesystem.directories/HostPath> { // com.davils.knot.filesystem.directories/HostPath|null[0]
+    final val name // com.davils.knot.filesystem.directories/HostPath.name|{}name[0]
+        final fun <get-name>(): kotlin/String? // com.davils.knot.filesystem.directories/HostPath.name.<get-name>|<get-name>(){}[0]
+    final val names // com.davils.knot.filesystem.directories/HostPath.names|{}names[0]
+        final fun <get-names>(): kotlin.collections/List<kotlin/String> // com.davils.knot.filesystem.directories/HostPath.names.<get-names>|<get-names>(){}[0]
+    final val parent // com.davils.knot.filesystem.directories/HostPath.parent|{}parent[0]
+        final fun <get-parent>(): com.davils.knot.filesystem.directories/HostPath? // com.davils.knot.filesystem.directories/HostPath.parent.<get-parent>|<get-parent>(){}[0]
+    final val rootText // com.davils.knot.filesystem.directories/HostPath.rootText|{}rootText[0]
+        final fun <get-rootText>(): kotlin/String // com.davils.knot.filesystem.directories/HostPath.rootText.<get-rootText>|<get-rootText>(){}[0]
+    final val style // com.davils.knot.filesystem.directories/HostPath.style|{}style[0]
+        final fun <get-style>(): com.davils.knot.filesystem.directories/PathStyle // com.davils.knot.filesystem.directories/HostPath.style.<get-style>|<get-style>(){}[0]
+
+    final fun compareTo(com.davils.knot.filesystem.directories/HostPath): kotlin/Int // com.davils.knot.filesystem.directories/HostPath.compareTo|compareTo(com.davils.knot.filesystem.directories.HostPath){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.filesystem.directories/HostPath.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.knot.filesystem.directories/HostPath.hashCode|hashCode(){}[0]
+    final fun relativeTo(com.davils.knot.filesystem.directories/HostPath): kotlin.collections/List<kotlin/String>? // com.davils.knot.filesystem.directories/HostPath.relativeTo|relativeTo(com.davils.knot.filesystem.directories.HostPath){}[0]
+    final fun resolve(kotlin/Array<out kotlin/String>...): com.davils.knot.filesystem.directories/HostPath // com.davils.knot.filesystem.directories/HostPath.resolve|resolve(kotlin.Array<out|kotlin.String>...){}[0]
+    final fun startsWith(com.davils.knot.filesystem.directories/HostPath): kotlin/Boolean // com.davils.knot.filesystem.directories/HostPath.startsWith|startsWith(com.davils.knot.filesystem.directories.HostPath){}[0]
+    final fun toExtendedText(): kotlin/String // com.davils.knot.filesystem.directories/HostPath.toExtendedText|toExtendedText(){}[0]
+    final fun toString(): kotlin/String // com.davils.knot.filesystem.directories/HostPath.toString|toString(){}[0]
+
+    final object Companion { // com.davils.knot.filesystem.directories/HostPath.Companion|null[0]
+        final fun parse(kotlin/String, com.davils.knot.filesystem.directories/PathStyle = ...): com.davils.knot.filesystem.directories/HostPath // com.davils.knot.filesystem.directories/HostPath.Companion.parse|parse(kotlin.String;com.davils.knot.filesystem.directories.PathStyle){}[0]
+        final fun parseOrNull(kotlin/String, com.davils.knot.filesystem.directories/PathStyle = ...): com.davils.knot.filesystem.directories/HostPath? // com.davils.knot.filesystem.directories/HostPath.Companion.parseOrNull|parseOrNull(kotlin.String;com.davils.knot.filesystem.directories.PathStyle){}[0]
+        final fun problemOf(kotlin/String, com.davils.knot.filesystem.directories/PathStyle = ...): com.davils.knot.filesystem.directories/HostPathProblem? // com.davils.knot.filesystem.directories/HostPath.Companion.problemOf|problemOf(kotlin.String;com.davils.knot.filesystem.directories.PathStyle){}[0]
+        final fun problemOfName(kotlin/String, com.davils.knot.filesystem.directories/PathStyle = ...): com.davils.knot.filesystem.directories/HostPathProblem? // com.davils.knot.filesystem.directories/HostPath.Companion.problemOfName|problemOfName(kotlin.String;com.davils.knot.filesystem.directories.PathStyle){}[0]
+    }
+}
+
+final class com.davils.knot.filesystem.directories/StorageDirectories { // com.davils.knot.filesystem.directories/StorageDirectories|null[0]
+    final val application // com.davils.knot.filesystem.directories/StorageDirectories.application|{}application[0]
+        final fun <get-application>(): kotlin/String // com.davils.knot.filesystem.directories/StorageDirectories.application.<get-application>|<get-application>(){}[0]
+    final val gaps // com.davils.knot.filesystem.directories/StorageDirectories.gaps|{}gaps[0]
+        final fun <get-gaps>(): kotlin.collections/Map<com.davils.knot.filesystem.directories/StorageArea, com.davils.knot.filesystem.directories/StorageGap> // com.davils.knot.filesystem.directories/StorageDirectories.gaps.<get-gaps>|<get-gaps>(){}[0]
+    final val leaf // com.davils.knot.filesystem.directories/StorageDirectories.leaf|{}leaf[0]
+        final fun <get-leaf>(): kotlin/String // com.davils.knot.filesystem.directories/StorageDirectories.leaf.<get-leaf>|<get-leaf>(){}[0]
+    final val qualifier // com.davils.knot.filesystem.directories/StorageDirectories.qualifier|{}qualifier[0]
+        final fun <get-qualifier>(): kotlin/String? // com.davils.knot.filesystem.directories/StorageDirectories.qualifier.<get-qualifier>|<get-qualifier>(){}[0]
+    final val refusedVariables // com.davils.knot.filesystem.directories/StorageDirectories.refusedVariables|{}refusedVariables[0]
+        final fun <get-refusedVariables>(): kotlin.collections/List<kotlin/String> // com.davils.knot.filesystem.directories/StorageDirectories.refusedVariables.<get-refusedVariables>|<get-refusedVariables>(){}[0]
+    final val style // com.davils.knot.filesystem.directories/StorageDirectories.style|{}style[0]
+        final fun <get-style>(): com.davils.knot.filesystem.directories/PathStyle // com.davils.knot.filesystem.directories/StorageDirectories.style.<get-style>|<get-style>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.filesystem.directories/StorageDirectories.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.knot.filesystem.directories/StorageDirectories.hashCode|hashCode(){}[0]
+    final fun location(com.davils.knot.filesystem.directories/StorageArea): com.davils.knot.filesystem.directories/StorageLocation // com.davils.knot.filesystem.directories/StorageDirectories.location|location(com.davils.knot.filesystem.directories.StorageArea){}[0]
+    final fun path(com.davils.knot.filesystem.directories/StorageArea): com.davils.knot.filesystem.directories/HostPath // com.davils.knot.filesystem.directories/StorageDirectories.path|path(com.davils.knot.filesystem.directories.StorageArea){}[0]
+    final fun pathOrNull(com.davils.knot.filesystem.directories/StorageArea): com.davils.knot.filesystem.directories/HostPath? // com.davils.knot.filesystem.directories/StorageDirectories.pathOrNull|pathOrNull(com.davils.knot.filesystem.directories.StorageArea){}[0]
+    final fun searchPaths(com.davils.knot.filesystem.directories/StorageArea): kotlin.collections/List<com.davils.knot.filesystem.directories/HostPath> // com.davils.knot.filesystem.directories/StorageDirectories.searchPaths|searchPaths(com.davils.knot.filesystem.directories.StorageArea){}[0]
+    final fun systemPaths(com.davils.knot.filesystem.directories/StorageArea): kotlin.collections/List<com.davils.knot.filesystem.directories/HostPath> // com.davils.knot.filesystem.directories/StorageDirectories.systemPaths|systemPaths(com.davils.knot.filesystem.directories.StorageArea){}[0]
+    final fun toString(): kotlin/String // com.davils.knot.filesystem.directories/StorageDirectories.toString|toString(){}[0]
+}
+
+final object com.davils.knot.filesystem.directories/DirectoriesLimits { // com.davils.knot.filesystem.directories/DirectoriesLimits|null[0]
+    final const val MAX_APPLICATION_LENGTH // com.davils.knot.filesystem.directories/DirectoriesLimits.MAX_APPLICATION_LENGTH|{}MAX_APPLICATION_LENGTH[0]
+        final fun <get-MAX_APPLICATION_LENGTH>(): kotlin/Int // com.davils.knot.filesystem.directories/DirectoriesLimits.MAX_APPLICATION_LENGTH.<get-MAX_APPLICATION_LENGTH>|<get-MAX_APPLICATION_LENGTH>(){}[0]
+    final const val MAX_NAME_LENGTH // com.davils.knot.filesystem.directories/DirectoriesLimits.MAX_NAME_LENGTH|{}MAX_NAME_LENGTH[0]
+        final fun <get-MAX_NAME_LENGTH>(): kotlin/Int // com.davils.knot.filesystem.directories/DirectoriesLimits.MAX_NAME_LENGTH.<get-MAX_NAME_LENGTH>|<get-MAX_NAME_LENGTH>(){}[0]
+    final const val MAX_PATH_LENGTH // com.davils.knot.filesystem.directories/DirectoriesLimits.MAX_PATH_LENGTH|{}MAX_PATH_LENGTH[0]
+        final fun <get-MAX_PATH_LENGTH>(): kotlin/Int // com.davils.knot.filesystem.directories/DirectoriesLimits.MAX_PATH_LENGTH.<get-MAX_PATH_LENGTH>|<get-MAX_PATH_LENGTH>(){}[0]
+    final const val MAX_SEARCH_PATHS // com.davils.knot.filesystem.directories/DirectoriesLimits.MAX_SEARCH_PATHS|{}MAX_SEARCH_PATHS[0]
+        final fun <get-MAX_SEARCH_PATHS>(): kotlin/Int // com.davils.knot.filesystem.directories/DirectoriesLimits.MAX_SEARCH_PATHS.<get-MAX_SEARCH_PATHS>|<get-MAX_SEARCH_PATHS>(){}[0]
+}
+
+final object com.davils.knot.filesystem.directories/DirectoriesViolationCodes { // com.davils.knot.filesystem.directories/DirectoriesViolationCodes|null[0]
+    final val DUPLICATE_OVERRIDE // com.davils.knot.filesystem.directories/DirectoriesViolationCodes.DUPLICATE_OVERRIDE|{}DUPLICATE_OVERRIDE[0]
+        final fun <get-DUPLICATE_OVERRIDE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.filesystem.directories/DirectoriesViolationCodes.DUPLICATE_OVERRIDE.<get-DUPLICATE_OVERRIDE>|<get-DUPLICATE_OVERRIDE>(){}[0]
+    final val INVALID_APPLICATION // com.davils.knot.filesystem.directories/DirectoriesViolationCodes.INVALID_APPLICATION|{}INVALID_APPLICATION[0]
+        final fun <get-INVALID_APPLICATION>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.filesystem.directories/DirectoriesViolationCodes.INVALID_APPLICATION.<get-INVALID_APPLICATION>|<get-INVALID_APPLICATION>(){}[0]
+    final val INVALID_QUALIFIER // com.davils.knot.filesystem.directories/DirectoriesViolationCodes.INVALID_QUALIFIER|{}INVALID_QUALIFIER[0]
+        final fun <get-INVALID_QUALIFIER>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.filesystem.directories/DirectoriesViolationCodes.INVALID_QUALIFIER.<get-INVALID_QUALIFIER>|<get-INVALID_QUALIFIER>(){}[0]
+    final val STYLE_MISMATCH // com.davils.knot.filesystem.directories/DirectoriesViolationCodes.STYLE_MISMATCH|{}STYLE_MISMATCH[0]
+        final fun <get-STYLE_MISMATCH>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.knot.filesystem.directories/DirectoriesViolationCodes.STYLE_MISMATCH.<get-STYLE_MISMATCH>|<get-STYLE_MISMATCH>(){}[0]
+}
+
+final fun com.davils.knot.filesystem.directories/directories(kotlin/Function1<com.davils.knot.filesystem.directories/DirectoriesBuilder, kotlin/Unit>): com.davils.knot.filesystem.directories/StorageDirectories // com.davils.knot.filesystem.directories/directories|directories(kotlin.Function1<com.davils.knot.filesystem.directories.DirectoriesBuilder,kotlin.Unit>){}[0]

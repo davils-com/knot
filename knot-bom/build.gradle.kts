@@ -32,5 +32,6 @@ dependencies {
         api(project(":knot-failure"))
         api(project(":knot-telemetry"))
         api(project(":knot-testing"))
+        api(project(":knot-filesystem:knot-filesystem-directories"))
     }
 }
