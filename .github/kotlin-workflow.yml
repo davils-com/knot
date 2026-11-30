@@ -20,6 +20,23 @@ version: 1
 gradle:
   args: ["--stacktrace"]
 
+# clang-tidy on Windows, in the check as well as on the native runners.
+tools:
+  cmake: true
+  ninja: true
+  clang-tidy: true
+  msvc: true
+
+# The watchers of macOS and Windows and the confined handles of Windows need a native library, built where it is
+# native and published per platform.
+native:
+  stage-task: kreateJniStage
+  runners:
+    - { platform: macos-aarch64, runs-on: macos-latest }
+    - { platform: macos-x86_64, runs-on: macos-13 }
+    - { platform: windows-x86_64, runs-on: windows-latest }
+    - { platform: windows-aarch64, runs-on: windows-11-arm, jdk: { distribution: microsoft } }
+
 check:
   tasks: [check]
   reproducible:
