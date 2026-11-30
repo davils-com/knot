@@ -22,7 +22,9 @@ plugins {
     id("knot.base")
 }
 
-val knotModuleName: String = "com.davils.knot.${name.removePrefix("knot-").replace("-", "")}"
+val knotGroup: String? = parent?.takeIf { it != rootProject }?.name?.removePrefix("knot-")
+val knotLeaf: String = name.removePrefix("knot-").removePrefix("$knotGroup-").replace("-", "")
+val knotModuleName: String = listOfNotNull("com.davils.knot", knotGroup, knotLeaf).joinToString(".")
 
 kreate {
     platform {
@@ -38,16 +40,22 @@ kreate {
             jvmDefault = JvmDefaultMode.NO_COMPATIBILITY
         }
 
-        multiplatform {
-            targets {
-                jvm = true
-                wasmJs = setOf(WebEnvironment.NODE)
-            }
-        }
-
         jvm {
             moduleName = knotModuleName
             javaWarningsAsErrors = true
+        }
+    }
+}
+
+pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
+    kreate {
+        platform {
+            multiplatform {
+                targets {
+                    jvm = true
+                    wasmJs = setOf(WebEnvironment.NODE)
+                }
+            }
         }
     }
 }
