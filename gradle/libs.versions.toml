@@ -4,7 +4,11 @@ kreate = "5.5.2"
 kore = "2.5.0"
 konfetti = "1.1.0"
 kollect = "1.1.0"
+kontinuity = "1.2.0"
+kaml = "1.1.0"
 coroutines = "1.11.0"
+serialization = "1.13.0"
+kotlinx-io = "0.9.3"
 # Floors for the classpaths of build tools, raised past known vulnerabilities.
 tooling-jackson = "2.23.0"
 tooling-bouncycastle = "1.87"
@@ -12,15 +16,26 @@ tooling-bouncycastle = "1.87"
 [libraries]
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 kreate-gradle-plugin = { module = "com.davils.kreate:com.davils.kreate.gradle.plugin", version.ref = "kreate" }
+kotlin-serialization-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
 kore-core = { module = "com.davils:kore-core", version.ref = "kore" }
 kore-testing = { module = "com.davils:kore-testing", version.ref = "kore" }
 konfetti-core = { module = "com.davils:konfetti-core", version.ref = "konfetti" }
 konfetti-testing = { module = "com.davils:konfetti-testing", version.ref = "konfetti" }
 kollect-core = { module = "com.davils:kollect-core", version.ref = "kollect" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-io-bytestring = { module = "org.jetbrains.kotlinx:kotlinx-io-bytestring", version.ref = "kotlinx-io" }
+kontinuity-bulkhead = { module = "com.davils:kontinuity-bulkhead", version.ref = "kontinuity" }
+kontinuity-time-limiter = { module = "com.davils:kontinuity-time-limiter", version.ref = "kontinuity" }
+kaml-core = { module = "com.davils:kaml-core", version.ref = "kaml" }
+kaml-serialization = { module = "com.davils:kaml-serialization", version.ref = "kaml" }
+kaml-document = { module = "com.davils:kaml-document", version.ref = "kaml" }
+kaml-schema = { module = "com.davils:kaml-schema", version.ref = "kaml" }
+kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "serialization" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
 
 [bundles]
 build-logic = [
     "kotlin-gradle-plugin",
+    "kotlin-serialization-gradle-plugin",
     "kreate-gradle-plugin"
 ]
