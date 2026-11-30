@@ -41,5 +41,6 @@ dependencies {
         api(project(":knot-configuration:knot-configuration-core"))
         api(project(":knot-configuration:knot-configuration-store"))
         api(project(":knot-configuration:knot-configuration-catalog"))
+        api(project(":knot-configuration:knot-configuration-testing"))
     }
 }

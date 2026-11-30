@@ -103,6 +103,7 @@ kreate {
                 ":knot-configuration:knot-configuration-core",
                 ":knot-configuration:knot-configuration-store",
                 ":knot-configuration:knot-configuration-catalog",
+                ":knot-configuration:knot-configuration-testing",
             )
         }
 
