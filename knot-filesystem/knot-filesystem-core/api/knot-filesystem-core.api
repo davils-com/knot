@@ -1,0 +1,1408 @@
+public final class com/davils/knot/filesystem/core/FileEntry {
+	public final fun children ()Ljava/util/List;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Lcom/davils/knot/filesystem/core/file/FileAttributes;
+	public final fun getModificationStamp--cchXmc ()J
+	public final fun getName ()Ljava/lang/String;
+	public final fun getParent ()Lcom/davils/knot/filesystem/core/FileEntry;
+	public final fun getPath ()Lcom/davils/knot/filesystem/core/path/Path;
+	public fun hashCode ()I
+	public final fun isDirectory ()Z
+	public final fun isFile ()Z
+	public final fun isValid ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/FileSnapshot {
+	public final fun find (Lcom/davils/knot/filesystem/core/path/Path;)Lcom/davils/knot/filesystem/core/FileEntry;
+	public final fun getRoots ()Ljava/util/List;
+	public final fun getSize ()I
+	public final fun getVersion ()J
+	public final fun root-YHn3SaU (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/FileEntry;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/FileSystem : com/davils/kollect/core/health/HealthIndicator {
+	public static final field Companion Lcom/davils/knot/filesystem/core/FileSystem$Companion;
+	public fun check (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun copy (Lcom/davils/knot/filesystem/core/path/Path;Lcom/davils/knot/filesystem/core/path/Path;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun copy$default (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;Lcom/davils/knot/filesystem/core/path/Path;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun createDirectory (Lcom/davils/knot/filesystem/core/path/Path;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun createSymbolicLink (Lcom/davils/knot/filesystem/core/path/Path;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun delete (Lcom/davils/knot/filesystem/core/path/Path;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun delete$default (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun entry (Lcom/davils/knot/filesystem/core/path/Path;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getChanges ()Lkotlinx/coroutines/flow/Flow;
+	public final fun getConfiguration ()Lcom/davils/knot/filesystem/core/FileSystemConfiguration;
+	public final fun getMounts ()Ljava/util/List;
+	public final fun getSnapshot ()Lcom/davils/knot/filesystem/core/FileSnapshot;
+	public final fun isClosed ()Z
+	public final fun list (Lcom/davils/knot/filesystem/core/path/Path;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun lock-exY8QGI (Lcom/davils/knot/filesystem/core/path/Path;ZJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun lock-exY8QGI$default (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;ZJLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun mount-4VNF6PQ (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun mount-YHn3SaU (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/mount/Mount;
+	public final fun move (Lcom/davils/knot/filesystem/core/path/Path;Lcom/davils/knot/filesystem/core/path/Path;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun move$default (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;Lcom/davils/knot/filesystem/core/path/Path;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun owner (Lcom/davils/knot/filesystem/core/path/Path;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun permissions (Lcom/davils/knot/filesystem/core/path/Path;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun read (Lcom/davils/knot/filesystem/core/path/Path;JLjava/lang/Long;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun read$default (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;JLjava/lang/Long;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun readLink (Lcom/davils/knot/filesystem/core/path/Path;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun refresh (Lcom/davils/knot/filesystem/core/path/Path;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun refresh$default (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun setPermissions-8vV7l7s (Lcom/davils/knot/filesystem/core/path/Path;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun stat (Lcom/davils/knot/filesystem/core/path/Path;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+	public final fun unmount--bnPbBE (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun walk (Lcom/davils/knot/filesystem/core/path/Path;Lcom/davils/knot/filesystem/core/path/Glob;I)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun walk$default (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;Lcom/davils/knot/filesystem/core/path/Glob;IILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun watch (Lcom/davils/knot/filesystem/core/path/Path;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun watch$default (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun write-sx3dT8s (Lcom/davils/knot/filesystem/core/path/Path;Lkotlinx/coroutines/flow/Flow;Lcom/davils/knot/filesystem/core/file/WriteMode;Lcom/davils/knot/filesystem/core/file/ModificationStamp;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun write-sx3dT8s$default (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;Lkotlinx/coroutines/flow/Flow;Lcom/davils/knot/filesystem/core/file/WriteMode;Lcom/davils/knot/filesystem/core/file/ModificationStamp;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/davils/knot/filesystem/core/FileSystem$Companion {
+	public final fun getDEFAULT_LOCK_TIMEOUT-UwyO8pc ()J
+}
+
+public final class com/davils/knot/filesystem/core/FileSystemBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public static final field Companion Lcom/davils/knot/filesystem/core/FileSystemBuilder$Companion;
+	public static final field DEFAULT_CHANGE_BUFFER I
+	public static final field DEFAULT_CHUNK_SIZE I
+	public static final field DEFAULT_HINT_CAPACITY I
+	public static final field DEFAULT_MAX_OPEN_ARCHIVES I
+	public static final field DEFAULT_MAX_SNAPSHOT_NODES I
+	public static final field DEFAULT_PARALLELISM I
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getChangeBuffer ()I
+	public final fun getChunkSize ()I
+	public final fun getEntropy ()Lcom/davils/kore/core/random/Entropy;
+	public final fun getEvents ()Lcom/davils/konfetti/core/EventBus;
+	public final fun getHintCapacity ()I
+	public final fun getHintDebounce-UwyO8pc ()J
+	public final fun getHintMaxLatency-UwyO8pc ()J
+	public final fun getIgnore ()Lcom/davils/knot/filesystem/core/ignore/IgnoreRules;
+	public final fun getLimits ()Lcom/davils/knot/filesystem/core/limit/FileLimits;
+	public final fun getMaxOpenArchives ()I
+	public final fun getMaxSnapshotNodes ()I
+	public final fun getMeters ()Lcom/davils/kollect/core/MeterRegistry;
+	public final fun getRefreshParallelism ()I
+	public final fun getScope ()Lkotlinx/coroutines/CoroutineScope;
+	public final fun getTimeSource ()Lkotlin/time/TimeSource$WithComparableMarks;
+	public final fun getTracer ()Lcom/davils/kollect/core/trace/Tracer;
+	public final fun getWalkParallelism ()I
+	public final fun getWatcherBackoff ()Lcom/davils/knot/filesystem/core/mount/RestartBackoff;
+	public final fun ignore (Lkotlin/jvm/functions/Function1;)V
+	public final fun limits (Lkotlin/jvm/functions/Function1;)V
+	public final fun mount--bnPbBE (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public final fun opener (Lcom/davils/knot/filesystem/core/provider/ArchiveOpener;)V
+	public final fun setChangeBuffer (I)V
+	public final fun setChunkSize (I)V
+	public final fun setEntropy (Lcom/davils/kore/core/random/Entropy;)V
+	public final fun setEvents (Lcom/davils/konfetti/core/EventBus;)V
+	public final fun setHintCapacity (I)V
+	public final fun setHintDebounce-LRDsOJo (J)V
+	public final fun setHintMaxLatency-LRDsOJo (J)V
+	public final fun setIgnore (Lcom/davils/knot/filesystem/core/ignore/IgnoreRules;)V
+	public final fun setLimits (Lcom/davils/knot/filesystem/core/limit/FileLimits;)V
+	public final fun setMaxOpenArchives (I)V
+	public final fun setMaxSnapshotNodes (I)V
+	public final fun setMeters (Lcom/davils/kollect/core/MeterRegistry;)V
+	public final fun setRefreshParallelism (I)V
+	public final fun setTimeSource (Lkotlin/time/TimeSource$WithComparableMarks;)V
+	public final fun setTracer (Lcom/davils/kollect/core/trace/Tracer;)V
+	public final fun setWalkParallelism (I)V
+	public final fun setWatcherBackoff (Lcom/davils/knot/filesystem/core/mount/RestartBackoff;)V
+	public final fun watcherBackoff (Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class com/davils/knot/filesystem/core/FileSystemBuilder$Companion {
+	public final fun getDEFAULT_HINT_DEBOUNCE-UwyO8pc ()J
+	public final fun getDEFAULT_HINT_MAX_LATENCY-UwyO8pc ()J
+}
+
+public final class com/davils/knot/filesystem/core/FileSystemConfiguration : com/davils/kore/core/validation/Validatable {
+	public final fun getChangeBuffer ()I
+	public final fun getChunkSize ()I
+	public final fun getEntropy ()Lcom/davils/kore/core/random/Entropy;
+	public final fun getEvents ()Lcom/davils/konfetti/core/EventBus;
+	public final fun getHintCapacity ()I
+	public final fun getHintDebounce-UwyO8pc ()J
+	public final fun getHintMaxLatency-UwyO8pc ()J
+	public final fun getIgnore ()Lcom/davils/knot/filesystem/core/ignore/IgnoreRules;
+	public final fun getLimits ()Lcom/davils/knot/filesystem/core/limit/FileLimits;
+	public final fun getMaxOpenArchives ()I
+	public final fun getMaxSnapshotNodes ()I
+	public final fun getMeters ()Lcom/davils/kollect/core/MeterRegistry;
+	public final fun getMounts ()Ljava/util/List;
+	public final fun getOpeners ()Ljava/util/List;
+	public final fun getRefreshParallelism ()I
+	public final fun getScope ()Lkotlinx/coroutines/CoroutineScope;
+	public final fun getTimeSource ()Lkotlin/time/TimeSource$WithComparableMarks;
+	public final fun getTracer ()Lcom/davils/kollect/core/trace/Tracer;
+	public final fun getWalkParallelism ()I
+	public final fun getWatcherBackoff ()Lcom/davils/knot/filesystem/core/mount/RestartBackoff;
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public abstract class com/davils/knot/filesystem/core/FileSystemEvent : com/davils/konfetti/core/Event {
+	public static final field Companion Lcom/davils/knot/filesystem/core/FileSystemEvent$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getScheme-vDNMh6k ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/FileSystemEvent$AccessDenied : com/davils/knot/filesystem/core/FileSystemEvent {
+	public final fun getOperation ()Lcom/davils/knot/filesystem/core/file/FileOperation;
+	public final fun getPrincipal ()Ljava/lang/String;
+	public final fun getRefusal ()Lcom/davils/knot/filesystem/core/access/AccessRefusal;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/FileSystemEvent$Companion {
+	public final fun getTOPIC ()Lcom/davils/konfetti/core/TopicKey;
+}
+
+public final class com/davils/knot/filesystem/core/FileSystemEvent$ConfinementBreached : com/davils/knot/filesystem/core/FileSystemEvent {
+	public final fun getOperation ()Lcom/davils/knot/filesystem/core/file/FileOperation;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/FileSystemEvent$LimitExceeded : com/davils/knot/filesystem/core/FileSystemEvent {
+	public final fun getActual ()J
+	public final fun getAllowed ()J
+	public final fun getLimit ()Lcom/davils/knot/filesystem/core/limit/FileLimit;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/FileSystemEvent$MountAttached : com/davils/knot/filesystem/core/FileSystemEvent {
+	public final fun isArchive ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/FileSystemEvent$MountDetached : com/davils/knot/filesystem/core/FileSystemEvent {
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/FileSystemEvent$WatcherFailed : com/davils/knot/filesystem/core/FileSystemEvent {
+	public final fun getAttempt ()I
+	public final fun getCause ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/FileSystemEvent$WatcherGivenUp : com/davils/knot/filesystem/core/FileSystemEvent {
+	public final fun getCause ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/FileSystemEvent$WatcherRecovered : com/davils/knot/filesystem/core/FileSystemEvent {
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/FileSystemReadsKt {
+	public static final fun exists (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun readBytes (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;JLjava/lang/Long;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun readBytes$default (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;JLjava/lang/Long;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun readText (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun write-rG5hLsM (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;Lkotlinx/io/bytestring/ByteString;Lcom/davils/knot/filesystem/core/file/WriteMode;Lcom/davils/knot/filesystem/core/file/ModificationStamp;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun write-rG5hLsM$default (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;Lkotlinx/io/bytestring/ByteString;Lcom/davils/knot/filesystem/core/file/WriteMode;Lcom/davils/knot/filesystem/core/file/ModificationStamp;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun writeText-rG5hLsM (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;Ljava/lang/String;Lcom/davils/knot/filesystem/core/file/WriteMode;Lcom/davils/knot/filesystem/core/file/ModificationStamp;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun writeText-rG5hLsM$default (Lcom/davils/knot/filesystem/core/FileSystem;Lcom/davils/knot/filesystem/core/path/Path;Ljava/lang/String;Lcom/davils/knot/filesystem/core/file/WriteMode;Lcom/davils/knot/filesystem/core/file/ModificationStamp;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/davils/knot/filesystem/core/FileSystemShutdownsKt {
+	public static final fun fileSystem-exY8QGI (Lcom/davils/knot/shutdown/ShutdownPlanBuilder;Lcom/davils/knot/filesystem/core/FileSystem;JLjava/lang/String;)V
+	public static synthetic fun fileSystem-exY8QGI$default (Lcom/davils/knot/shutdown/ShutdownPlanBuilder;Lcom/davils/knot/filesystem/core/FileSystem;JLjava/lang/String;ILjava/lang/Object;)V
+}
+
+public final class com/davils/knot/filesystem/core/FileSystemViolationCodes {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/FileSystemViolationCodes;
+	public final fun getAMBIGUOUS_SOURCE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getDUPLICATE_RULE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_ARCHIVE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_DURATION-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_GLOB-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_LIMIT-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_NAME-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_ROLE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_SETTING-J_S2PC0 ()Ljava/lang/String;
+	public final fun getMISSING_SOURCE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getSHADOWED_RULE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getTOO_MANY-J_S2PC0 ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/FileSystemsKt {
+	public static final fun fileSystem (Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun fileSystem$default (Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/davils/knot/filesystem/core/access/AccessEffect : java/lang/Enum {
+	public static final field Allow Lcom/davils/knot/filesystem/core/access/AccessEffect;
+	public static final field Deny Lcom/davils/knot/filesystem/core/access/AccessEffect;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/access/AccessEffect;
+	public static fun values ()[Lcom/davils/knot/filesystem/core/access/AccessEffect;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/access/AccessRefusal {
+}
+
+public final class com/davils/knot/filesystem/core/access/AccessRefusal$DeniedByRule : com/davils/knot/filesystem/core/access/AccessRefusal {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPattern ()Ljava/lang/String;
+	public final fun getSubject ()Lcom/davils/knot/filesystem/core/access/AccessSubject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/access/AccessRefusal$NoMatchingAllow : com/davils/knot/filesystem/core/access/AccessRefusal {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/access/AccessRefusal$NoMatchingAllow;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/access/AccessRefusal$ReadOnlyMount : com/davils/knot/filesystem/core/access/AccessRefusal {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/access/AccessRefusal$ReadOnlyMount;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/access/AccessRefusal$ReservedName : com/davils/knot/filesystem/core/access/AccessRefusal {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/access/AccessRefusal$ReservedName;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/access/AccessRule {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEffect ()Lcom/davils/knot/filesystem/core/access/AccessEffect;
+	public final fun getOperations ()Ljava/util/Set;
+	public final fun getPattern ()Lcom/davils/knot/filesystem/core/path/Glob;
+	public final fun getSubject ()Lcom/davils/knot/filesystem/core/access/AccessSubject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/access/AccessSubject {
+}
+
+public final class com/davils/knot/filesystem/core/access/AccessSubject$Anyone : com/davils/knot/filesystem/core/access/AccessSubject {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/access/AccessSubject$Anyone;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/access/AccessSubject$Role : com/davils/knot/filesystem/core/access/AccessSubject {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/access/FileAccess : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/knot/filesystem/core/access/FileAccess$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRules ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isAllowedByDefault ()Z
+	public final fun refusal (Lcom/davils/knot/filesystem/core/path/Path;Lcom/davils/knot/filesystem/core/file/FileOperation;Lcom/davils/kore/core/principal/Principal;Lcom/davils/knot/filesystem/core/path/CaseSensitivity;)Lcom/davils/knot/filesystem/core/access/AccessRefusal;
+	public static synthetic fun refusal$default (Lcom/davils/knot/filesystem/core/access/FileAccess;Lcom/davils/knot/filesystem/core/path/Path;Lcom/davils/knot/filesystem/core/file/FileOperation;Lcom/davils/kore/core/principal/Principal;Lcom/davils/knot/filesystem/core/path/CaseSensitivity;ILjava/lang/Object;)Lcom/davils/knot/filesystem/core/access/AccessRefusal;
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/knot/filesystem/core/access/FileAccess$Companion {
+	public final fun getALLOW_ALL ()Lcom/davils/knot/filesystem/core/access/FileAccess;
+}
+
+public final class com/davils/knot/filesystem/core/access/FileAccessBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public final fun allow (Ljava/lang/String;[Lcom/davils/knot/filesystem/core/file/FileOperation;)V
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun deny (Ljava/lang/String;[Lcom/davils/knot/filesystem/core/file/FileOperation;)V
+	public final fun isAllowedByDefault ()Z
+	public final fun role (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public final fun setAllowedByDefault (Z)V
+}
+
+public final class com/davils/knot/filesystem/core/access/RoleAccessBuilder {
+	public final fun allow (Ljava/lang/String;[Lcom/davils/knot/filesystem/core/file/FileOperation;)V
+	public final fun deny (Ljava/lang/String;[Lcom/davils/knot/filesystem/core/file/FileOperation;)V
+}
+
+public final class com/davils/knot/filesystem/core/event/ChangeOrigin : java/lang/Enum {
+	public static final field External Lcom/davils/knot/filesystem/core/event/ChangeOrigin;
+	public static final field Own Lcom/davils/knot/filesystem/core/event/ChangeOrigin;
+	public static final field Resynchronization Lcom/davils/knot/filesystem/core/event/ChangeOrigin;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/event/ChangeOrigin;
+	public static fun values ()[Lcom/davils/knot/filesystem/core/event/ChangeOrigin;
+}
+
+public final class com/davils/knot/filesystem/core/event/FileChangeBatch {
+	public final fun getEvents ()Ljava/util/List;
+	public final fun getOrigin ()Lcom/davils/knot/filesystem/core/event/ChangeOrigin;
+	public final fun getPaths ()Ljava/util/Set;
+	public final fun getVersion ()J
+	public final fun isEmpty ()Z
+	public fun toString ()Ljava/lang/String;
+	public final fun under (Lcom/davils/knot/filesystem/core/path/Path;Z)Lcom/davils/knot/filesystem/core/event/FileChangeBatch;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/event/FileEvent {
+	public abstract fun getPath ()Lcom/davils/knot/filesystem/core/path/Path;
+	public abstract fun getSequence ()J
+}
+
+public final class com/davils/knot/filesystem/core/event/FileEvent$AttributesChanged : com/davils/knot/filesystem/core/event/FileEvent {
+	public final fun getAttributes ()Lcom/davils/knot/filesystem/core/file/FileAttributes;
+	public fun getPath ()Lcom/davils/knot/filesystem/core/path/Path;
+	public fun getSequence ()J
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/event/FileEvent$ContentChanged : com/davils/knot/filesystem/core/event/FileEvent {
+	public final fun getCurrent--cchXmc ()J
+	public fun getPath ()Lcom/davils/knot/filesystem/core/path/Path;
+	public final fun getPrevious--cchXmc ()J
+	public fun getSequence ()J
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/event/FileEvent$Created : com/davils/knot/filesystem/core/event/FileEvent {
+	public final fun getAttributes ()Lcom/davils/knot/filesystem/core/file/FileAttributes;
+	public fun getPath ()Lcom/davils/knot/filesystem/core/path/Path;
+	public fun getSequence ()J
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/event/FileEvent$Deleted : com/davils/knot/filesystem/core/event/FileEvent {
+	public fun getPath ()Lcom/davils/knot/filesystem/core/path/Path;
+	public fun getSequence ()J
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/event/FileEvent$Moved : com/davils/knot/filesystem/core/event/FileEvent {
+	public fun getPath ()Lcom/davils/knot/filesystem/core/path/Path;
+	public fun getSequence ()J
+	public final fun getTarget ()Lcom/davils/knot/filesystem/core/path/Path;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/event/FileEvent$Resynchronized : com/davils/knot/filesystem/core/event/FileEvent {
+	public fun getPath ()Lcom/davils/knot/filesystem/core/path/Path;
+	public fun getSequence ()J
+	public final fun isRecursive ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileAttributes {
+	public synthetic fun <init> (Lcom/davils/knot/filesystem/core/file/FileKind;JLkotlin/time/Instant;Lkotlin/time/Instant;Lcom/davils/knot/filesystem/core/file/FilePermissions;ZZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lcom/davils/knot/filesystem/core/file/FileKind;JLkotlin/time/Instant;Lkotlin/time/Instant;Lcom/davils/knot/filesystem/core/file/FilePermissions;ZZLjava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCreatedAt ()Lkotlin/time/Instant;
+	public final fun getKind ()Lcom/davils/knot/filesystem/core/file/FileKind;
+	public final fun getLinkTarget ()Ljava/lang/String;
+	public final fun getModifiedAt ()Lkotlin/time/Instant;
+	public final fun getPermissions-0_UuqL8 ()Lcom/davils/knot/filesystem/core/file/FilePermissions;
+	public final fun getSize ()J
+	public fun hashCode ()I
+	public final fun isDirectory ()Z
+	public final fun isFile ()Z
+	public final fun isHidden ()Z
+	public final fun isReadOnly ()Z
+	public final fun isSymbolicLink ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileException : java/lang/RuntimeException {
+	public final fun getFailure ()Lcom/davils/knot/filesystem/core/file/FileFailure;
+	public final fun getPath ()Lcom/davils/knot/filesystem/core/path/Path;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/file/FileFailure {
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$AccessDenied : com/davils/knot/filesystem/core/file/FileFailure {
+	public fun <init> (Lcom/davils/knot/filesystem/core/file/FileOperation;Lcom/davils/knot/filesystem/core/access/AccessRefusal;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOperation ()Lcom/davils/knot/filesystem/core/file/FileOperation;
+	public final fun getRefusal ()Lcom/davils/knot/filesystem/core/access/AccessRefusal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$AlreadyExists : com/davils/knot/filesystem/core/file/FileFailure {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/file/FileFailure$AlreadyExists;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$ConfinementBreach : com/davils/knot/filesystem/core/file/FileFailure {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/file/FileFailure$ConfinementBreach;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$Conflict : com/davils/knot/filesystem/core/file/FileFailure {
+	public synthetic fun <init> (JLcom/davils/knot/filesystem/core/file/ModificationStamp;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActual-j9GcQSE ()Lcom/davils/knot/filesystem/core/file/ModificationStamp;
+	public final fun getExpected--cchXmc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$Corrupt : com/davils/knot/filesystem/core/file/FileFailure {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$Failed : com/davils/knot/filesystem/core/file/FileFailure {
+	public fun <init> (Ljava/lang/Throwable;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCause ()Ljava/lang/Throwable;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$Incomplete : com/davils/knot/filesystem/core/file/FileFailure {
+	public fun <init> (Lcom/davils/knot/filesystem/core/file/FileOperation;ILjava/util/List;ILcom/davils/knot/filesystem/core/file/Rollback;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCompleted ()I
+	public final fun getFailures ()Ljava/util/List;
+	public final fun getOmitted ()I
+	public final fun getOperation ()Lcom/davils/knot/filesystem/core/file/FileOperation;
+	public final fun getRollback ()Lcom/davils/knot/filesystem/core/file/Rollback;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$LimitExceeded : com/davils/knot/filesystem/core/file/FileFailure {
+	public fun <init> (Lcom/davils/knot/filesystem/core/limit/FileLimit;JJ)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActual ()J
+	public final fun getAllowed ()J
+	public final fun getLimit ()Lcom/davils/knot/filesystem/core/limit/FileLimit;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$Locked : com/davils/knot/filesystem/core/file/FileFailure {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/file/FileFailure$Locked;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$NotEmpty : com/davils/knot/filesystem/core/file/FileFailure {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/file/FileFailure$NotEmpty;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$NotFound : com/davils/knot/filesystem/core/file/FileFailure {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/file/FileFailure$NotFound;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$NotMounted : com/davils/knot/filesystem/core/file/FileFailure {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/file/FileFailure$NotMounted;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$Overloaded : com/davils/knot/filesystem/core/file/FileFailure {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/file/FileFailure$Overloaded;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$TargetInsideSource : com/davils/knot/filesystem/core/file/FileFailure {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/file/FileFailure$TargetInsideSource;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$TimedOut : com/davils/knot/filesystem/core/file/FileFailure {
+	public synthetic fun <init> (JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTimeout-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$Unavailable : com/davils/knot/filesystem/core/file/FileFailure {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$Unsupported : com/davils/knot/filesystem/core/file/FileFailure {
+	public fun <init> (Lcom/davils/knot/filesystem/core/file/FileOperation;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOperation ()Lcom/davils/knot/filesystem/core/file/FileOperation;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileFailure$WrongKind : com/davils/knot/filesystem/core/file/FileFailure {
+	public fun <init> (Lcom/davils/knot/filesystem/core/file/FileKind;Lcom/davils/knot/filesystem/core/file/FileKind;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActual ()Lcom/davils/knot/filesystem/core/file/FileKind;
+	public final fun getExpected ()Lcom/davils/knot/filesystem/core/file/FileKind;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileKind : java/lang/Enum {
+	public static final field Directory Lcom/davils/knot/filesystem/core/file/FileKind;
+	public static final field File Lcom/davils/knot/filesystem/core/file/FileKind;
+	public static final field Other Lcom/davils/knot/filesystem/core/file/FileKind;
+	public static final field SymbolicLink Lcom/davils/knot/filesystem/core/file/FileKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/file/FileKind;
+	public static fun values ()[Lcom/davils/knot/filesystem/core/file/FileKind;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/file/FileLock {
+	public abstract fun getPath ()Lcom/davils/knot/filesystem/core/path/Path;
+	public abstract fun isHeld ()Z
+	public abstract fun isShared ()Z
+	public abstract fun release (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileOperation : java/lang/Enum {
+	public static final field Create Lcom/davils/knot/filesystem/core/file/FileOperation;
+	public static final field Delete Lcom/davils/knot/filesystem/core/file/FileOperation;
+	public static final field List Lcom/davils/knot/filesystem/core/file/FileOperation;
+	public static final field Lock Lcom/davils/knot/filesystem/core/file/FileOperation;
+	public static final field Move Lcom/davils/knot/filesystem/core/file/FileOperation;
+	public static final field Read Lcom/davils/knot/filesystem/core/file/FileOperation;
+	public static final field Watch Lcom/davils/knot/filesystem/core/file/FileOperation;
+	public static final field Write Lcom/davils/knot/filesystem/core/file/FileOperation;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun isMutating ()Z
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/file/FileOperation;
+	public static fun values ()[Lcom/davils/knot/filesystem/core/file/FileOperation;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileOwner {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGroup ()Ljava/lang/String;
+	public final fun getUser ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FilePermission : java/lang/Enum {
+	public static final field Companion Lcom/davils/knot/filesystem/core/file/FilePermission$Companion;
+	public static final field GroupExecute Lcom/davils/knot/filesystem/core/file/FilePermission;
+	public static final field GroupRead Lcom/davils/knot/filesystem/core/file/FilePermission;
+	public static final field GroupWrite Lcom/davils/knot/filesystem/core/file/FilePermission;
+	public static final field Hidden Lcom/davils/knot/filesystem/core/file/FilePermission;
+	public static final field OthersExecute Lcom/davils/knot/filesystem/core/file/FilePermission;
+	public static final field OthersRead Lcom/davils/knot/filesystem/core/file/FilePermission;
+	public static final field OthersWrite Lcom/davils/knot/filesystem/core/file/FilePermission;
+	public static final field OwnerExecute Lcom/davils/knot/filesystem/core/file/FilePermission;
+	public static final field OwnerRead Lcom/davils/knot/filesystem/core/file/FilePermission;
+	public static final field OwnerWrite Lcom/davils/knot/filesystem/core/file/FilePermission;
+	public static final field ReadOnly Lcom/davils/knot/filesystem/core/file/FilePermission;
+	public final fun getBit ()I
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getSymbol ()C
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/file/FilePermission;
+	public static fun values ()[Lcom/davils/knot/filesystem/core/file/FilePermission;
+}
+
+public final class com/davils/knot/filesystem/core/file/FilePermission$Companion {
+	public final fun getPOSIX ()Ljava/util/List;
+}
+
+public final class com/davils/knot/filesystem/core/file/FilePermissions {
+	public static final field Companion Lcom/davils/knot/filesystem/core/file/FilePermissions$Companion;
+	public static final synthetic fun box-impl (I)Lcom/davils/knot/filesystem/core/file/FilePermissions;
+	public static fun constructor-impl (I)I
+	public static final fun contains-impl (ILcom/davils/knot/filesystem/core/file/FilePermission;)Z
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (ILjava/lang/Object;)Z
+	public static final fun equals-impl0 (II)Z
+	public final fun getBits ()I
+	public static final fun getOctal-impl (I)Ljava/lang/String;
+	public static final fun getPosix-impl (I)Ljava/util/Set;
+	public static final fun getSymbolic-impl (I)Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (I)I
+	public static final fun isHidden-impl (I)Z
+	public static final fun isReadOnly-impl (I)Z
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (I)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()I
+	public static final fun with-p64-qvw (ILjava/util/Collection;)I
+	public static final fun without-p64-qvw (ILjava/util/Collection;)I
+}
+
+public final class com/davils/knot/filesystem/core/file/FilePermissions$Companion {
+	public final fun getDEFAULT_DIRECTORY-zCoKuHQ ()I
+	public final fun getDEFAULT_FILE-zCoKuHQ ()I
+	public final fun getNONE-zCoKuHQ ()I
+	public final fun getOWNER_ONLY-zCoKuHQ ()I
+	public final fun getOWNER_ONLY_DIRECTORY-zCoKuHQ ()I
+	public final fun of-p64-qvw (Ljava/util/Collection;)I
+	public final fun parse-ErYxyjU (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/file/FilePermissions;
+	public final fun posix-p64-qvw (I)I
+}
+
+public abstract interface class com/davils/knot/filesystem/core/file/FileResult {
+}
+
+public final class com/davils/knot/filesystem/core/file/FileResult$Failure : com/davils/knot/filesystem/core/file/FileResult {
+	public fun <init> (Lcom/davils/knot/filesystem/core/path/Path;Lcom/davils/knot/filesystem/core/file/FileFailure;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/davils/knot/filesystem/core/file/FileFailure;
+	public final fun getPath ()Lcom/davils/knot/filesystem/core/path/Path;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileResult$Success : com/davils/knot/filesystem/core/file/FileResult {
+	public fun <init> (Ljava/lang/Object;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/file/FileResultsKt {
+	public static final fun failureOrNull (Lcom/davils/knot/filesystem/core/file/FileResult;)Lcom/davils/knot/filesystem/core/file/FileResult$Failure;
+	public static final fun flatMap (Lcom/davils/knot/filesystem/core/file/FileResult;Lkotlin/jvm/functions/Function1;)Lcom/davils/knot/filesystem/core/file/FileResult;
+	public static final fun fold (Lcom/davils/knot/filesystem/core/file/FileResult;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun getOrElse (Lcom/davils/knot/filesystem/core/file/FileResult;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun getOrNull (Lcom/davils/knot/filesystem/core/file/FileResult;)Ljava/lang/Object;
+	public static final fun getOrThrow (Lcom/davils/knot/filesystem/core/file/FileResult;)Ljava/lang/Object;
+	public static final fun isSuccess (Lcom/davils/knot/filesystem/core/file/FileResult;)Z
+	public static final fun map (Lcom/davils/knot/filesystem/core/file/FileResult;Lkotlin/jvm/functions/Function1;)Lcom/davils/knot/filesystem/core/file/FileResult;
+	public static final fun onFailure (Lcom/davils/knot/filesystem/core/file/FileResult;Lkotlin/jvm/functions/Function1;)Lcom/davils/knot/filesystem/core/file/FileResult;
+	public static final fun onSuccess (Lcom/davils/knot/filesystem/core/file/FileResult;Lkotlin/jvm/functions/Function1;)Lcom/davils/knot/filesystem/core/file/FileResult;
+}
+
+public final class com/davils/knot/filesystem/core/file/ModificationStamp : java/lang/Comparable {
+	public static final synthetic fun box-impl (J)Lcom/davils/knot/filesystem/core/file/ModificationStamp;
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo-akVsOiE (J)I
+	public static fun compareTo-akVsOiE (JJ)I
+	public static fun constructor-impl (J)J
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (JLjava/lang/Object;)Z
+	public static final fun equals-impl0 (JJ)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public static fun hashCode-impl (J)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (J)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()J
+}
+
+public final class com/davils/knot/filesystem/core/file/Rollback : java/lang/Enum {
+	public static final field Completed Lcom/davils/knot/filesystem/core/file/Rollback;
+	public static final field Failed Lcom/davils/knot/filesystem/core/file/Rollback;
+	public static final field NotPossible Lcom/davils/knot/filesystem/core/file/Rollback;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/file/Rollback;
+	public static fun values ()[Lcom/davils/knot/filesystem/core/file/Rollback;
+}
+
+public final class com/davils/knot/filesystem/core/file/WriteMode : java/lang/Enum {
+	public static final field Append Lcom/davils/knot/filesystem/core/file/WriteMode;
+	public static final field CreateNew Lcom/davils/knot/filesystem/core/file/WriteMode;
+	public static final field Replace Lcom/davils/knot/filesystem/core/file/WriteMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/file/WriteMode;
+	public static fun values ()[Lcom/davils/knot/filesystem/core/file/WriteMode;
+}
+
+public final class com/davils/knot/filesystem/core/ignore/IgnoreRules : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/knot/filesystem/core/ignore/IgnoreRules$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNames ()Ljava/util/List;
+	public final fun getPatterns ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public final fun matches (Lcom/davils/knot/filesystem/core/path/RelativePath;Lcom/davils/knot/filesystem/core/path/CaseSensitivity;)Z
+	public static synthetic fun matches$default (Lcom/davils/knot/filesystem/core/ignore/IgnoreRules;Lcom/davils/knot/filesystem/core/path/RelativePath;Lcom/davils/knot/filesystem/core/path/CaseSensitivity;ILjava/lang/Object;)Z
+	public final fun plus (Lcom/davils/knot/filesystem/core/ignore/IgnoreRules;)Lcom/davils/knot/filesystem/core/ignore/IgnoreRules;
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/knot/filesystem/core/ignore/IgnoreRules$Companion {
+	public final fun getNONE ()Lcom/davils/knot/filesystem/core/ignore/IgnoreRules;
+}
+
+public final class com/davils/knot/filesystem/core/ignore/IgnoreRulesBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun glob ([Ljava/lang/String;)V
+	public final fun name ([Ljava/lang/String;)V
+}
+
+public final class com/davils/knot/filesystem/core/limit/ArchiveLimits : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/knot/filesystem/core/limit/ArchiveLimits$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxCompressionRatio ()I
+	public final fun getMaxEntries ()I
+	public final fun getMaxNesting ()I
+	public final fun getMaxUncompressedBytes ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/knot/filesystem/core/limit/ArchiveLimits$Companion {
+	public final fun getDEFAULT ()Lcom/davils/knot/filesystem/core/limit/ArchiveLimits;
+}
+
+public final class com/davils/knot/filesystem/core/limit/ArchiveLimitsBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public static final field Companion Lcom/davils/knot/filesystem/core/limit/ArchiveLimitsBuilder$Companion;
+	public static final field DEFAULT_MAX_COMPRESSION_RATIO I
+	public static final field DEFAULT_MAX_ENTRIES I
+	public static final field DEFAULT_MAX_NESTING I
+	public static final field DEFAULT_MAX_UNCOMPRESSED_BYTES J
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getMaxCompressionRatio ()I
+	public final fun getMaxEntries ()I
+	public final fun getMaxNesting ()I
+	public final fun getMaxUncompressedBytes ()J
+	public final fun setMaxCompressionRatio (I)V
+	public final fun setMaxEntries (I)V
+	public final fun setMaxNesting (I)V
+	public final fun setMaxUncompressedBytes (J)V
+}
+
+public final class com/davils/knot/filesystem/core/limit/ArchiveLimitsBuilder$Companion {
+}
+
+public final class com/davils/knot/filesystem/core/limit/FileLimit : java/lang/Enum {
+	public static final field ArchiveCompressionRatio Lcom/davils/knot/filesystem/core/limit/FileLimit;
+	public static final field ArchiveEntries Lcom/davils/knot/filesystem/core/limit/FileLimit;
+	public static final field ArchiveNesting Lcom/davils/knot/filesystem/core/limit/FileLimit;
+	public static final field ArchiveUncompressedBytes Lcom/davils/knot/filesystem/core/limit/FileLimit;
+	public static final field Depth Lcom/davils/knot/filesystem/core/limit/FileLimit;
+	public static final field Entries Lcom/davils/knot/filesystem/core/limit/FileLimit;
+	public static final field FileSize Lcom/davils/knot/filesystem/core/limit/FileLimit;
+	public static final field LinkTarget Lcom/davils/knot/filesystem/core/limit/FileLimit;
+	public static final field OperationBytes Lcom/davils/knot/filesystem/core/limit/FileLimit;
+	public static final field OperationEntries Lcom/davils/knot/filesystem/core/limit/FileLimit;
+	public static final field PathLength Lcom/davils/knot/filesystem/core/limit/FileLimit;
+	public static final field StorageSpace Lcom/davils/knot/filesystem/core/limit/FileLimit;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/limit/FileLimit;
+	public static fun values ()[Lcom/davils/knot/filesystem/core/limit/FileLimit;
+}
+
+public final class com/davils/knot/filesystem/core/limit/FileLimits : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/knot/filesystem/core/limit/FileLimits$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArchive ()Lcom/davils/knot/filesystem/core/limit/ArchiveLimits;
+	public final fun getMaxDepth ()I
+	public final fun getMaxEntries ()I
+	public final fun getMaxFileSize ()J
+	public final fun getMaxOperationBytes ()J
+	public final fun getMaxOperationEntries ()I
+	public final fun getMaxPathLength ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/knot/filesystem/core/limit/FileLimits$Companion {
+	public final fun getDEFAULT ()Lcom/davils/knot/filesystem/core/limit/FileLimits;
+}
+
+public final class com/davils/knot/filesystem/core/limit/FileLimitsBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public static final field Companion Lcom/davils/knot/filesystem/core/limit/FileLimitsBuilder$Companion;
+	public static final field DEFAULT_MAX_DEPTH I
+	public static final field DEFAULT_MAX_ENTRIES I
+	public static final field DEFAULT_MAX_FILE_SIZE J
+	public static final field DEFAULT_MAX_OPERATION_BYTES J
+	public static final field DEFAULT_MAX_OPERATION_ENTRIES I
+	public static final field DEFAULT_MAX_PATH_LENGTH I
+	public final fun archive (Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getArchive ()Lcom/davils/knot/filesystem/core/limit/ArchiveLimits;
+	public final fun getMaxDepth ()I
+	public final fun getMaxEntries ()I
+	public final fun getMaxFileSize ()J
+	public final fun getMaxOperationBytes ()J
+	public final fun getMaxOperationEntries ()I
+	public final fun getMaxPathLength ()I
+	public final fun setArchive (Lcom/davils/knot/filesystem/core/limit/ArchiveLimits;)V
+	public final fun setMaxDepth (I)V
+	public final fun setMaxEntries (I)V
+	public final fun setMaxFileSize (J)V
+	public final fun setMaxOperationBytes (J)V
+	public final fun setMaxOperationEntries (I)V
+	public final fun setMaxPathLength (I)V
+}
+
+public final class com/davils/knot/filesystem/core/limit/FileLimitsBuilder$Companion {
+}
+
+public final class com/davils/knot/filesystem/core/limit/FileSystemLimits {
+	public static final field HARD_ARCHIVE_BYTES J
+	public static final field HARD_ARCHIVE_ENTRIES I
+	public static final field HARD_ARCHIVE_NESTING I
+	public static final field HARD_CHANGE_BUFFER I
+	public static final field HARD_CHUNK_SIZE I
+	public static final field HARD_COMPRESSION_RATIO I
+	public static final field HARD_CONCURRENCY I
+	public static final field HARD_HINT_CAPACITY I
+	public static final field HARD_MAX_ENTRIES I
+	public static final field HARD_MAX_FILE_SIZE J
+	public static final field HARD_MAX_OPERATION_BYTES J
+	public static final field HARD_MAX_OPERATION_ENTRIES I
+	public static final field HARD_RESTART_ATTEMPTS I
+	public static final field HARD_SNAPSHOT_NODES I
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/limit/FileSystemLimits;
+	public static final field MAX_ACCESS_RULES I
+	public static final field MAX_DEPTH I
+	public static final field MAX_GLOB_ANY_DEPTH I
+	public static final field MAX_GLOB_LENGTH I
+	public static final field MAX_IGNORE_RULES I
+	public static final field MAX_LAYERS I
+	public static final field MAX_LINK_TARGET_LENGTH I
+	public static final field MAX_MOUNTS I
+	public static final field MAX_NAME_LENGTH I
+	public static final field MAX_OPENERS I
+	public static final field MAX_PATH_LENGTH I
+	public static final field MAX_REPORTED_FAILURES I
+	public static final field MAX_ROLE_LENGTH I
+	public static final field MAX_SCHEME_LENGTH I
+	public final fun getHARD_TIMEOUT-UwyO8pc ()J
+}
+
+public final class com/davils/knot/filesystem/core/memory/MemoryProvider : com/davils/knot/filesystem/core/provider/LinkProvider, com/davils/knot/filesystem/core/provider/LockableProvider, com/davils/knot/filesystem/core/provider/MovableProvider, com/davils/knot/filesystem/core/provider/PermissionProvider, com/davils/knot/filesystem/core/provider/WatchableProvider, com/davils/knot/filesystem/core/provider/WritableProvider {
+	public fun attributes (Lcom/davils/knot/filesystem/core/path/RelativePath;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun contentOf (Ljava/lang/String;)Lkotlinx/io/bytestring/ByteString;
+	public fun createDirectory (Lcom/davils/knot/filesystem/core/path/RelativePath;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun createSymbolicLink (Lcom/davils/knot/filesystem/core/path/RelativePath;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun delete (Lcom/davils/knot/filesystem/core/path/RelativePath;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun directory (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/provider/ProviderResult;
+	public final fun exists (Ljava/lang/String;)Z
+	public final fun getBytes ()J
+	public final fun getConfiguration ()Lcom/davils/knot/filesystem/core/memory/MemoryProviderConfiguration;
+	public final fun getSize ()I
+	public final fun isClosed ()Z
+	public fun list (Lcom/davils/knot/filesystem/core/path/RelativePath;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun lock-exY8QGI (Lcom/davils/knot/filesystem/core/path/RelativePath;ZJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun move (Lcom/davils/knot/filesystem/core/path/RelativePath;Lcom/davils/knot/filesystem/core/path/RelativePath;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun owner (Lcom/davils/knot/filesystem/core/path/RelativePath;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun permissions (Lcom/davils/knot/filesystem/core/path/RelativePath;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun put (Ljava/lang/String;Ljava/lang/String;)Lcom/davils/knot/filesystem/core/provider/ProviderResult;
+	public final fun put (Ljava/lang/String;Lkotlinx/io/bytestring/ByteString;)Lcom/davils/knot/filesystem/core/provider/ProviderResult;
+	public fun read (Lcom/davils/knot/filesystem/core/path/RelativePath;JLjava/lang/Long;I)Lkotlinx/coroutines/flow/Flow;
+	public fun readLink (Lcom/davils/knot/filesystem/core/path/RelativePath;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun resync (Ljava/lang/String;Z)V
+	public static synthetic fun resync$default (Lcom/davils/knot/filesystem/core/memory/MemoryProvider;Ljava/lang/String;ZILjava/lang/Object;)V
+	public fun setPermissions-8vV7l7s (Lcom/davils/knot/filesystem/core/path/RelativePath;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun textOf (Ljava/lang/String;)Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+	public fun watch (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun write (Lcom/davils/knot/filesystem/core/path/RelativePath;Lkotlinx/coroutines/flow/Flow;Lcom/davils/knot/filesystem/core/file/WriteMode;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/knot/filesystem/core/memory/MemoryProviderBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public static final field Companion Lcom/davils/knot/filesystem/core/memory/MemoryProviderBuilder$Companion;
+	public static final field DEFAULT_HINT_CAPACITY I
+	public static final field DEFAULT_MAX_NODES I
+	public static final field DEFAULT_MAX_TOTAL_BYTES J
+	public static final field DEFAULT_USER Ljava/lang/String;
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getHintCapacity ()I
+	public final fun getMaxFileSize ()J
+	public final fun getMaxNodes ()I
+	public final fun getMaxTotalBytes ()J
+	public final fun getOwner ()Lcom/davils/knot/filesystem/core/file/FileOwner;
+	public final fun setClock (Lkotlin/time/Clock;)V
+	public final fun setHintCapacity (I)V
+	public final fun setMaxFileSize (J)V
+	public final fun setMaxNodes (I)V
+	public final fun setMaxTotalBytes (J)V
+	public final fun setOwner (Lcom/davils/knot/filesystem/core/file/FileOwner;)V
+}
+
+public final class com/davils/knot/filesystem/core/memory/MemoryProviderBuilder$Companion {
+}
+
+public final class com/davils/knot/filesystem/core/memory/MemoryProviderConfiguration : com/davils/kore/core/validation/Validatable {
+	public final fun getClock ()Lkotlin/time/Clock;
+	public final fun getHintCapacity ()I
+	public final fun getMaxFileSize ()J
+	public final fun getMaxNodes ()I
+	public final fun getMaxTotalBytes ()J
+	public final fun getOwner ()Lcom/davils/knot/filesystem/core/file/FileOwner;
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/knot/filesystem/core/memory/MemoryProvidersKt {
+	public static final fun memory (Lcom/davils/knot/filesystem/core/mount/MountBuilder;Lcom/davils/knot/filesystem/core/memory/MemoryProvider;)V
+	public static synthetic fun memory$default (Lcom/davils/knot/filesystem/core/mount/MountBuilder;Lcom/davils/knot/filesystem/core/memory/MemoryProvider;ILjava/lang/Object;)V
+	public static final fun memoryProvider (Lkotlin/jvm/functions/Function1;)Lcom/davils/knot/filesystem/core/memory/MemoryProvider;
+	public static synthetic fun memoryProvider$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/knot/filesystem/core/memory/MemoryProvider;
+}
+
+public final class com/davils/knot/filesystem/core/mount/Mount {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccess ()Lcom/davils/knot/filesystem/core/access/FileAccess;
+	public final fun getCapabilities ()Ljava/util/Set;
+	public final fun getCaseSensitivity ()Lcom/davils/knot/filesystem/core/path/CaseSensitivity;
+	public final fun getConfiguration ()Lcom/davils/knot/filesystem/core/mount/MountConfiguration;
+	public final fun getLimits ()Lcom/davils/knot/filesystem/core/limit/FileLimits;
+	public final fun getScheme-vDNMh6k ()Ljava/lang/String;
+	public final fun getWatcherState ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun hashCode ()I
+	public final fun isReadOnly ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/mount/MountBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public static final field Companion Lcom/davils/knot/filesystem/core/mount/MountBuilder$Companion;
+	public static final field DEFAULT_CONCURRENCY I
+	public final fun access (Lkotlin/jvm/functions/Function1;)V
+	public final fun archive (Lcom/davils/knot/filesystem/core/path/Path;)V
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getAccess ()Lcom/davils/knot/filesystem/core/access/FileAccess;
+	public final fun getCaseSensitivity ()Lcom/davils/knot/filesystem/core/path/CaseSensitivity;
+	public final fun getConcurrency ()I
+	public final fun getIgnore ()Lcom/davils/knot/filesystem/core/ignore/IgnoreRules;
+	public final fun getLimits ()Lcom/davils/knot/filesystem/core/limit/FileLimits;
+	public final fun getProvider ()Lcom/davils/knot/filesystem/core/provider/FileProvider;
+	public final fun getScheme-vDNMh6k ()Ljava/lang/String;
+	public final fun getTimeout-UwyO8pc ()J
+	public final fun ignore (Lkotlin/jvm/functions/Function1;)V
+	public final fun isReadOnly ()Z
+	public final fun isWatched ()Z
+	public final fun limits (Lkotlin/jvm/functions/Function1;)V
+	public final fun setAccess (Lcom/davils/knot/filesystem/core/access/FileAccess;)V
+	public final fun setCaseSensitivity (Lcom/davils/knot/filesystem/core/path/CaseSensitivity;)V
+	public final fun setConcurrency (I)V
+	public final fun setIgnore (Lcom/davils/knot/filesystem/core/ignore/IgnoreRules;)V
+	public final fun setLimits (Lcom/davils/knot/filesystem/core/limit/FileLimits;)V
+	public final fun setProvider (Lcom/davils/knot/filesystem/core/provider/FileProvider;)V
+	public final fun setReadOnly (Z)V
+	public final fun setTimeout-LRDsOJo (J)V
+	public final fun setWatched (Z)V
+}
+
+public final class com/davils/knot/filesystem/core/mount/MountBuilder$Companion {
+	public final fun getDEFAULT_TIMEOUT-UwyO8pc ()J
+}
+
+public final class com/davils/knot/filesystem/core/mount/MountConfiguration : com/davils/kore/core/validation/Validatable {
+	public final fun getAccess ()Lcom/davils/knot/filesystem/core/access/FileAccess;
+	public final fun getCaseSensitivity ()Lcom/davils/knot/filesystem/core/path/CaseSensitivity;
+	public final fun getConcurrency ()I
+	public final fun getIgnore ()Lcom/davils/knot/filesystem/core/ignore/IgnoreRules;
+	public final fun getLimits ()Lcom/davils/knot/filesystem/core/limit/FileLimits;
+	public final fun getScheme-vDNMh6k ()Ljava/lang/String;
+	public final fun getSource ()Lcom/davils/knot/filesystem/core/mount/MountSource;
+	public final fun getTimeout-UwyO8pc ()J
+	public final fun isReadOnly ()Z
+	public final fun isWatched ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public abstract interface class com/davils/knot/filesystem/core/mount/MountSource {
+}
+
+public final class com/davils/knot/filesystem/core/mount/MountSource$Archive : com/davils/knot/filesystem/core/mount/MountSource {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPath ()Lcom/davils/knot/filesystem/core/path/Path;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/mount/MountSource$Provider : com/davils/knot/filesystem/core/mount/MountSource {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProvider ()Lcom/davils/knot/filesystem/core/provider/FileProvider;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/mount/RestartBackoff : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/knot/filesystem/core/mount/RestartBackoff$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInitial-UwyO8pc ()J
+	public final fun getMaxConsecutiveFailures ()I
+	public final fun getMaximum-UwyO8pc ()J
+	public final fun getMultiplier ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/knot/filesystem/core/mount/RestartBackoff$Companion {
+	public final fun getDEFAULT ()Lcom/davils/knot/filesystem/core/mount/RestartBackoff;
+}
+
+public final class com/davils/knot/filesystem/core/mount/RestartBackoffBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public static final field Companion Lcom/davils/knot/filesystem/core/mount/RestartBackoffBuilder$Companion;
+	public static final field DEFAULT_MAX_CONSECUTIVE_FAILURES I
+	public static final field DEFAULT_MULTIPLIER D
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getInitial-UwyO8pc ()J
+	public final fun getMaxConsecutiveFailures ()I
+	public final fun getMaximum-UwyO8pc ()J
+	public final fun getMultiplier ()D
+	public final fun setInitial-LRDsOJo (J)V
+	public final fun setMaxConsecutiveFailures (I)V
+	public final fun setMaximum-LRDsOJo (J)V
+	public final fun setMultiplier (D)V
+}
+
+public final class com/davils/knot/filesystem/core/mount/RestartBackoffBuilder$Companion {
+	public final fun getDEFAULT_INITIAL-UwyO8pc ()J
+	public final fun getDEFAULT_MAXIMUM-UwyO8pc ()J
+}
+
+public abstract interface class com/davils/knot/filesystem/core/mount/WatcherState {
+}
+
+public final class com/davils/knot/filesystem/core/mount/WatcherState$Failed : com/davils/knot/filesystem/core/mount/WatcherState {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCause ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/mount/WatcherState$Restarting : com/davils/knot/filesystem/core/mount/WatcherState {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttempt ()I
+	public final fun getCause ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/mount/WatcherState$Starting : com/davils/knot/filesystem/core/mount/WatcherState {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/mount/WatcherState$Starting;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/mount/WatcherState$Stopped : com/davils/knot/filesystem/core/mount/WatcherState {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/mount/WatcherState$Stopped;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/mount/WatcherState$Watching : com/davils/knot/filesystem/core/mount/WatcherState {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/mount/WatcherState$Watching;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/path/CaseSensitivity : java/lang/Enum {
+	public static final field Insensitive Lcom/davils/knot/filesystem/core/path/CaseSensitivity;
+	public static final field InsensitiveNormalized Lcom/davils/knot/filesystem/core/path/CaseSensitivity;
+	public static final field Sensitive Lcom/davils/knot/filesystem/core/path/CaseSensitivity;
+	public final fun fold (Ljava/lang/String;)Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun isSame (Ljava/lang/String;Ljava/lang/String;)Z
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/CaseSensitivity;
+	public static fun values ()[Lcom/davils/knot/filesystem/core/path/CaseSensitivity;
+}
+
+public final class com/davils/knot/filesystem/core/path/Glob {
+	public static final field Companion Lcom/davils/knot/filesystem/core/path/Glob$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLiteralPrefix ()Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public final fun getPattern ()Ljava/lang/String;
+	public final fun getSensitivity ()Lcom/davils/knot/filesystem/core/path/CaseSensitivity;
+	public fun hashCode ()I
+	public final fun isLiteral ()Z
+	public final fun matches (Lcom/davils/knot/filesystem/core/path/Path;)Z
+	public final fun matches (Lcom/davils/knot/filesystem/core/path/RelativePath;)Z
+	public final fun matchesName (Ljava/lang/String;)Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/path/Glob$Companion {
+	public final fun getMATCH_ALL ()Lcom/davils/knot/filesystem/core/path/Glob;
+	public final fun parse (Ljava/lang/String;Lcom/davils/knot/filesystem/core/path/CaseSensitivity;)Lcom/davils/knot/filesystem/core/path/Glob;
+	public static synthetic fun parse$default (Lcom/davils/knot/filesystem/core/path/Glob$Companion;Ljava/lang/String;Lcom/davils/knot/filesystem/core/path/CaseSensitivity;ILjava/lang/Object;)Lcom/davils/knot/filesystem/core/path/Glob;
+	public final fun parseOrNull (Ljava/lang/String;Lcom/davils/knot/filesystem/core/path/CaseSensitivity;)Lcom/davils/knot/filesystem/core/path/Glob;
+	public static synthetic fun parseOrNull$default (Lcom/davils/knot/filesystem/core/path/Glob$Companion;Ljava/lang/String;Lcom/davils/knot/filesystem/core/path/CaseSensitivity;ILjava/lang/Object;)Lcom/davils/knot/filesystem/core/path/Glob;
+	public final fun problemOf (Ljava/lang/String;Lcom/davils/knot/filesystem/core/path/CaseSensitivity;)Lcom/davils/knot/filesystem/core/path/GlobProblem;
+	public static synthetic fun problemOf$default (Lcom/davils/knot/filesystem/core/path/Glob$Companion;Ljava/lang/String;Lcom/davils/knot/filesystem/core/path/CaseSensitivity;ILjava/lang/Object;)Lcom/davils/knot/filesystem/core/path/GlobProblem;
+}
+
+public final class com/davils/knot/filesystem/core/path/GlobProblem : java/lang/Enum {
+	public static final field DanglingEscape Lcom/davils/knot/filesystem/core/path/GlobProblem;
+	public static final field Empty Lcom/davils/knot/filesystem/core/path/GlobProblem;
+	public static final field InvalidClass Lcom/davils/knot/filesystem/core/path/GlobProblem;
+	public static final field InvalidRange Lcom/davils/knot/filesystem/core/path/GlobProblem;
+	public static final field InvalidSegment Lcom/davils/knot/filesystem/core/path/GlobProblem;
+	public static final field TooDeep Lcom/davils/knot/filesystem/core/path/GlobProblem;
+	public static final field TooLong Lcom/davils/knot/filesystem/core/path/GlobProblem;
+	public static final field TooManyAnyDepth Lcom/davils/knot/filesystem/core/path/GlobProblem;
+	public static final field UnbalancedGroup Lcom/davils/knot/filesystem/core/path/GlobProblem;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/GlobProblem;
+	public static fun values ()[Lcom/davils/knot/filesystem/core/path/GlobProblem;
+}
+
+public final class com/davils/knot/filesystem/core/path/Path : java/lang/Comparable {
+	public static final field Companion Lcom/davils/knot/filesystem/core/path/Path$Companion;
+	public final fun archiveRoot ()Lcom/davils/knot/filesystem/core/path/Path;
+	public final fun child (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/Path;
+	public fun compareTo (Lcom/davils/knot/filesystem/core/path/Path;)I
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArchiveHost ()Lcom/davils/knot/filesystem/core/path/Path;
+	public final fun getArchiveNesting ()I
+	public final fun getDepth ()I
+	public final fun getExtension ()Ljava/lang/String;
+	public final fun getInnermost ()Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public final fun getLayers ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNameWithoutExtension ()Ljava/lang/String;
+	public final fun getOuter ()Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public final fun getParent ()Lcom/davils/knot/filesystem/core/path/Path;
+	public final fun getScheme-vDNMh6k ()Ljava/lang/String;
+	public final fun getSegments ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isArchiveEntry ()Z
+	public final fun isRoot ()Z
+	public final fun relativeTo (Lcom/davils/knot/filesystem/core/path/Path;)Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public final fun resolve (Lcom/davils/knot/filesystem/core/path/RelativePath;)Lcom/davils/knot/filesystem/core/path/Path;
+	public final fun resolve (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/Path;
+	public final fun resolveOrNull (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/Path;
+	public final fun sibling (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/Path;
+	public final fun startsWith (Lcom/davils/knot/filesystem/core/path/Path;)Z
+	public final fun toHostPath ()Lcom/davils/knot/filesystem/directories/HostPath;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/path/Path$Companion {
+	public final fun file (Lcom/davils/knot/filesystem/directories/HostPath;)Lcom/davils/knot/filesystem/core/path/Path;
+	public final fun fileOrNull (Lcom/davils/knot/filesystem/directories/HostPath;)Lcom/davils/knot/filesystem/core/path/Path;
+	public final fun of--bnPbBE (Ljava/lang/String;Lcom/davils/knot/filesystem/core/path/RelativePath;)Lcom/davils/knot/filesystem/core/path/Path;
+	public final fun parse (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/Path;
+	public final fun parseOrNull (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/Path;
+	public final fun problemOf (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/PathProblem;
+	public final fun root-YHn3SaU (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/Path;
+}
+
+public final class com/davils/knot/filesystem/core/path/PathProblem : java/lang/Enum {
+	public static final field DotName Lcom/davils/knot/filesystem/core/path/PathProblem;
+	public static final field Empty Lcom/davils/knot/filesystem/core/path/PathProblem;
+	public static final field EmptyLayer Lcom/davils/knot/filesystem/core/path/PathProblem;
+	public static final field EscapesRoot Lcom/davils/knot/filesystem/core/path/PathProblem;
+	public static final field InvalidCharacter Lcom/davils/knot/filesystem/core/path/PathProblem;
+	public static final field InvalidRoot Lcom/davils/knot/filesystem/core/path/PathProblem;
+	public static final field InvalidScheme Lcom/davils/knot/filesystem/core/path/PathProblem;
+	public static final field LayerMarker Lcom/davils/knot/filesystem/core/path/PathProblem;
+	public static final field MissingScheme Lcom/davils/knot/filesystem/core/path/PathProblem;
+	public static final field NameTooLong Lcom/davils/knot/filesystem/core/path/PathProblem;
+	public static final field TooDeep Lcom/davils/knot/filesystem/core/path/PathProblem;
+	public static final field TooLong Lcom/davils/knot/filesystem/core/path/PathProblem;
+	public static final field TooManyLayers Lcom/davils/knot/filesystem/core/path/PathProblem;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/PathProblem;
+	public static fun values ()[Lcom/davils/knot/filesystem/core/path/PathProblem;
+}
+
+public final class com/davils/knot/filesystem/core/path/RelativePath : java/lang/Comparable {
+	public static final field Companion Lcom/davils/knot/filesystem/core/path/RelativePath$Companion;
+	public final fun child (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public fun compareTo (Lcom/davils/knot/filesystem/core/path/RelativePath;)I
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public final fun drop (I)Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDepth ()I
+	public final fun getName ()Ljava/lang/String;
+	public final fun getParent ()Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public final fun getParentOrRoot ()Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public final fun getSegments ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public final fun relativeTo (Lcom/davils/knot/filesystem/core/path/RelativePath;)Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public final fun resolve (Lcom/davils/knot/filesystem/core/path/RelativePath;)Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public final fun resolve (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public final fun resolveOrNull (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public final fun startsWith (Lcom/davils/knot/filesystem/core/path/RelativePath;)Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/path/RelativePath$Companion {
+	public final fun getEMPTY ()Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public final fun of (Ljava/util/List;)Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public final fun of ([Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public final fun parse (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public final fun parseOrNull (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public final fun problemOf (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/PathProblem;
+}
+
+public final class com/davils/knot/filesystem/core/path/Scheme : java/lang/Comparable {
+	public static final field Companion Lcom/davils/knot/filesystem/core/path/Scheme$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/path/Scheme;
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo-YHn3SaU (Ljava/lang/String;)I
+	public static fun compareTo-YHn3SaU (Ljava/lang/String;Ljava/lang/String;)I
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/path/Scheme$Companion {
+	public final fun getFILE-vDNMh6k ()Ljava/lang/String;
+	public final fun isValid (Ljava/lang/String;)Z
+	public final fun of-Yt5q-gA (Ljava/lang/String;)Ljava/lang/String;
+	public final fun ofOrNull-qq9ipxg (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/provider/ArchiveOpener {
+	public abstract fun open (Lcom/davils/knot/filesystem/core/provider/ArchiveSource;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/provider/ArchiveSource {
+	public abstract fun getAttributes ()Lcom/davils/knot/filesystem/core/file/FileAttributes;
+	public abstract fun getLimits ()Lcom/davils/knot/filesystem/core/limit/ArchiveLimits;
+	public abstract fun getPath ()Lcom/davils/knot/filesystem/core/path/Path;
+	public abstract fun read (JJ)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class com/davils/knot/filesystem/core/provider/DirectoryEntry {
+	public fun <init> (Ljava/lang/String;Lcom/davils/knot/filesystem/core/file/FileAttributes;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Lcom/davils/knot/filesystem/core/file/FileAttributes;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/provider/FileProvider {
+	public abstract fun attributes (Lcom/davils/knot/filesystem/core/path/RelativePath;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun list (Lcom/davils/knot/filesystem/core/path/RelativePath;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun read (Lcom/davils/knot/filesystem/core/path/RelativePath;JLjava/lang/Long;I)Lkotlinx/coroutines/flow/Flow;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/provider/LinkProvider : com/davils/knot/filesystem/core/provider/FileProvider {
+	public abstract fun createSymbolicLink (Lcom/davils/knot/filesystem/core/path/RelativePath;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun readLink (Lcom/davils/knot/filesystem/core/path/RelativePath;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/provider/LockableProvider : com/davils/knot/filesystem/core/provider/FileProvider {
+	public abstract fun lock-exY8QGI (Lcom/davils/knot/filesystem/core/path/RelativePath;ZJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/provider/MovableProvider : com/davils/knot/filesystem/core/provider/FileProvider {
+	public abstract fun move (Lcom/davils/knot/filesystem/core/path/RelativePath;Lcom/davils/knot/filesystem/core/path/RelativePath;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/provider/PermissionProvider : com/davils/knot/filesystem/core/provider/FileProvider {
+	public abstract fun owner (Lcom/davils/knot/filesystem/core/path/RelativePath;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun permissions (Lcom/davils/knot/filesystem/core/path/RelativePath;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun setPermissions-8vV7l7s (Lcom/davils/knot/filesystem/core/path/RelativePath;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/knot/filesystem/core/provider/ProviderCapability : java/lang/Enum {
+	public static final field Companion Lcom/davils/knot/filesystem/core/provider/ProviderCapability$Companion;
+	public static final field Links Lcom/davils/knot/filesystem/core/provider/ProviderCapability;
+	public static final field Lock Lcom/davils/knot/filesystem/core/provider/ProviderCapability;
+	public static final field Move Lcom/davils/knot/filesystem/core/provider/ProviderCapability;
+	public static final field Permissions Lcom/davils/knot/filesystem/core/provider/ProviderCapability;
+	public static final field Watch Lcom/davils/knot/filesystem/core/provider/ProviderCapability;
+	public static final field Write Lcom/davils/knot/filesystem/core/provider/ProviderCapability;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/knot/filesystem/core/provider/ProviderCapability;
+	public static fun values ()[Lcom/davils/knot/filesystem/core/provider/ProviderCapability;
+}
+
+public final class com/davils/knot/filesystem/core/provider/ProviderCapability$Companion {
+	public final fun of (Lcom/davils/knot/filesystem/core/provider/FileProvider;)Ljava/util/Set;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/provider/ProviderHint {
+}
+
+public final class com/davils/knot/filesystem/core/provider/ProviderHint$Moved : com/davils/knot/filesystem/core/provider/ProviderHint {
+	public fun <init> (Lcom/davils/knot/filesystem/core/path/RelativePath;Lcom/davils/knot/filesystem/core/path/RelativePath;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFrom ()Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public final fun getTo ()Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/provider/ProviderHint$Resync : com/davils/knot/filesystem/core/provider/ProviderHint {
+	public fun <init> (Lcom/davils/knot/filesystem/core/path/RelativePath;Z)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPath ()Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public fun hashCode ()I
+	public final fun isRecursive ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/provider/ProviderHint$Touched : com/davils/knot/filesystem/core/provider/ProviderHint {
+	public fun <init> (Lcom/davils/knot/filesystem/core/path/RelativePath;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPath ()Lcom/davils/knot/filesystem/core/path/RelativePath;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/provider/ProviderLock {
+	public abstract fun isHeld ()Z
+	public abstract fun isShared ()Z
+	public abstract fun release (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/provider/ProviderResult {
+}
+
+public final class com/davils/knot/filesystem/core/provider/ProviderResult$Failure : com/davils/knot/filesystem/core/provider/ProviderResult {
+	public fun <init> (Lcom/davils/knot/filesystem/core/file/FileFailure;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/davils/knot/filesystem/core/file/FileFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/provider/ProviderResult$Success : com/davils/knot/filesystem/core/provider/ProviderResult {
+	public fun <init> (Ljava/lang/Object;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/filesystem/core/provider/ProviderResultsKt {
+	public static final fun failureOrNull (Lcom/davils/knot/filesystem/core/provider/ProviderResult;)Lcom/davils/knot/filesystem/core/file/FileFailure;
+	public static final fun flatMap (Lcom/davils/knot/filesystem/core/provider/ProviderResult;Lkotlin/jvm/functions/Function1;)Lcom/davils/knot/filesystem/core/provider/ProviderResult;
+	public static final fun getOrNull (Lcom/davils/knot/filesystem/core/provider/ProviderResult;)Ljava/lang/Object;
+	public static final fun map (Lcom/davils/knot/filesystem/core/provider/ProviderResult;Lkotlin/jvm/functions/Function1;)Lcom/davils/knot/filesystem/core/provider/ProviderResult;
+}
+
+public final class com/davils/knot/filesystem/core/provider/ReservedNames {
+	public static final field INSTANCE Lcom/davils/knot/filesystem/core/provider/ReservedNames;
+	public static final field PREFIX Ljava/lang/String;
+	public final fun isReserved (Ljava/lang/String;)Z
+	public final fun isStaging (Ljava/lang/String;)Z
+	public final fun staging (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/provider/WatchableProvider : com/davils/knot/filesystem/core/provider/FileProvider {
+	public abstract fun watch (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/davils/knot/filesystem/core/provider/WritableProvider : com/davils/knot/filesystem/core/provider/FileProvider {
+	public abstract fun createDirectory (Lcom/davils/knot/filesystem/core/path/RelativePath;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun delete (Lcom/davils/knot/filesystem/core/path/RelativePath;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun write (Lcom/davils/knot/filesystem/core/path/RelativePath;Lkotlinx/coroutines/flow/Flow;Lcom/davils/knot/filesystem/core/file/WriteMode;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+

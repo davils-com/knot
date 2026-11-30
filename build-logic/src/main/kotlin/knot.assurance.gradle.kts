@@ -95,6 +95,7 @@ kreate {
                 ":knot-telemetry",
                 ":knot-testing",
                 ":knot-filesystem:knot-filesystem-directories",
+                ":knot-filesystem:knot-filesystem-core",
             )
         }
 
