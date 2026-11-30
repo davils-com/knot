@@ -5,6 +5,76 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.4.0 - 2026-11-30
+
+### Added
+
+- **`knot-filesystem`, the file system of Knot, ported from kide and hardened.** A group of six modules for the JVM
+  and Wasm; only its providers touch storage, and only where the application mounts them.
+- **`knot-filesystem-directories`: the storage directories of every operating system without a file system.**
+  `directories { application = "…" }` resolves `Config`, `Data`, `Cache`, `State`, `Logs` and `Runtime` for the user
+  after XDG on Linux and the BSDs and after the conventions of macOS and Windows, lists the directories every user
+  shares for services, takes a portable root and overrides, and reads only absolute variables, naming refused ones
+  without their values. A `HostPath` is an absolute path of POSIX or Windows, with drives, shares and long paths, that
+  refuses `..`, control characters, device names and device namespaces and converts to and from `java.nio.file.Path`.
+- **`knot-filesystem-core`: the virtual file system.** `fileSystem(scope) { mount(scheme) { … } }` with paths, archive
+  layers (`!/`), globs matched by an own linear matcher, typed `FileResult`s, a provider SPI with capabilities to write,
+  move, lock, watch, link and set permissions, a snapshot, batches of change events, access rules by role, ignore
+  rules, `FileLimits` enforced on reading and writing, a timeout and a bulkhead on every call of a provider, one restart
+  backoff for watchers, copies and moves across mounts that verify and report every partial failure, the topic
+  `knot.filesystem`, the meters `knot.filesystem.*`, health, a task of the shutdown and a provider in memory.
+- **`knot-filesystem-local`: the local disk on the JVM.** Paths are resolved name by name from an open handle of the
+  root, so a swapped link never redirects an operation, and a failed check denies the operation. Whole files are written
+  to an owner-only staging file, flushed, renamed and the directory flushed; `CreateNew` claims its name first. Locks
+  are keyed by the identity of a file, one table per process, with a timeout. Watchers use inotify on Linux and a
+  hardened C++ library for FSEvents on macOS and `ReadDirectoryChangesW` on Windows, which also confines the handles of
+  Windows. A full disk is `LimitExceeded(StorageSpace)`. `storage(directories)` mounts every storage directory.
+- **`knot-filesystem-archive`: ZIP and JAR archives on every target.** `zipOpener()` reads archives with an own reader
+  and inflater, through ranged reads of the provider and without staging: Zip64, prepended data, the central directory
+  checked against every local header, CRC-32 on every read, encrypted and unknown entries reported as unsupported,
+  hostile names skipped with a reason, and `ZipLimits` against bombs.
+- **`knot-filesystem-web`: the storage of the browser.** `opfsProvider { }` keeps files in the origin private file
+  system with atomic writes, Web Locks shared by tabs and change hints from other tabs; `webStorage { prefix = "…" }`
+  is a key-value area of `localStorage` or `sessionStorage` that sees only its prefix and follows other tabs.
+- **`knot-filesystem-testing`: the contract every provider passes**, a fake of the watch capability and a writer of
+  valid and hostile ZIP archives.
+- **`knot-configuration`, the configuration of Knot, ported from kide and hardened.** A group of four modules for the
+  JVM and Wasm; `-core` does no I/O, so one definition runs on a disk, in the browser or in memory. The settings of an
+  application are no second API but storages of the same configuration.
+- **`knot-configuration-core`: definitions, migrations and validation.** `configuration<T>(id) { version;
+  migration(from) { up { }; down { } }; migrate<Old, New>(from) { }; policies { }; limits { }; validated() }` on
+  `@Serializable` models, with a gap-less migration chain on typed JSON pointers and downgrades only along reversible
+  steps; layers of defaults, includes, scopes, profiles, environment variables (`PREFIX_A__B`, lists and maps by index
+  and key, collisions reported at definition) and overrides with `!delete`, `@MergeByKey` and `@MergeAppend`; `Secret`
+  fields with `${env:…}` and `${file:…}` references trusted only from texts and never written back resolved; the schema
+  of kaml-schema derived from the model and checked before decoding with exact locations; `SchemaCompatibility` with
+  19 kinds of change classified as Compatible, RequiresMigration or Breaking; `@RequiresRestart` holding; a planner that
+  writes texts with their comments; and rendering that fails closed with `UNWRITABLE` instead of throwing.
+- **`knot-configuration-store`: live configurations on any storage.** `configStore(scope) { storage = … }.open(definition)`
+  gives a `Config<T>` with a `StateFlow` value, `update`, `reset`, `reload`, `inspect` without secret values, history,
+  `backup`, `restore`, `rollback` and `downgrade`, on `fileStorage` (any file system of Knot), `keyValueStorage` (Web
+  Storage with a prefix through `webStorageValues`, all keys of a write switched at once by generations) or
+  `memoryStorage()`. Writes of several resources run under the lock of the storage with a write-ahead journal and a
+  crash leaves the old or the new state; the history manifest changes only under the lock and is set aside, never
+  deleted, when corrupt. Corrupt files fail, reset, restore or move to quarantine, also on reload; collections keep one
+  file per item; watching, optional coalescing that never fails silently, `fileSecrets` bounded before reading, the
+  topic `knot.configuration`, the meters `knot.configuration.*`, health and a task of the shutdown.
+- **`knot-configuration-catalog`: the catalog of an application.** `catalog(application) { entry(definition) }.plan(previous)`
+  exports the defaults, the schema and Markdown documentation of every definition, `index.json` and a `versions.lock`
+  that freezes the normalized schema of every released version, and refuses a lowered version, an edited released
+  version, a missing migration and a breaking change with typed reasons; `write` writes nothing for a refused plan.
+- **`knot-configuration-testing`: the contracts of the configuration**: the migration contract every definition with
+  migrations passes, the frozen-version contract against a checked-in catalog, the storage contract every
+  `ConfigStorage` passes, fakes of secret resolvers and key-value storage and storage that fails on demand.
+
+### Changed
+
+- **Knot reads and writes storage, but only in `knot-filesystem` and through the storage the application hands
+  `knot-configuration`.** The rule that no module touches the disk now holds for every module outside the providers of
+  the file system; the configuration store reads and writes only the `ConfigStorage` it is given.
+- **Knot builds on kaml 1.1.0**, approved for `knot-configuration`, and adds the convention plugins
+  `knot.serialization` and `knot.serialization-library`.
+
 ## 1.3.0 - 2026-11-27
 
 ### Added
