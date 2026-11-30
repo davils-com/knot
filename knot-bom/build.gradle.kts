@@ -36,5 +36,6 @@ dependencies {
         api(project(":knot-filesystem:knot-filesystem-core"))
         api(project(":knot-filesystem:knot-filesystem-local"))
         api(project(":knot-filesystem:knot-filesystem-archive"))
+        api(project(":knot-filesystem:knot-filesystem-web"))
     }
 }

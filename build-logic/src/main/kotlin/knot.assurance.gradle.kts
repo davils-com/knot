@@ -98,6 +98,7 @@ kreate {
                 ":knot-filesystem:knot-filesystem-core",
                 ":knot-filesystem:knot-filesystem-local",
                 ":knot-filesystem:knot-filesystem-archive",
+                ":knot-filesystem:knot-filesystem-web",
             )
         }
 
