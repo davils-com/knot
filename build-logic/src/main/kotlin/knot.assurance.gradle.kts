@@ -100,6 +100,7 @@ kreate {
                 ":knot-filesystem:knot-filesystem-archive",
                 ":knot-filesystem:knot-filesystem-web",
                 ":knot-filesystem:knot-filesystem-testing",
+                ":knot-configuration:knot-configuration-core",
             )
         }
 

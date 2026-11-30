@@ -54,6 +54,7 @@ check:
       - ":knot-filesystem:knot-filesystem-archive:clean"
       - ":knot-filesystem:knot-filesystem-web:clean"
       - ":knot-filesystem:knot-filesystem-testing:clean"
+      - ":knot-configuration:knot-configuration-core:clean"
     tasks:
       - ":knot-platform:jvmJar"
       - ":knot-environment:jvmJar"
@@ -67,6 +68,7 @@ check:
       - ":knot-filesystem:knot-filesystem-archive:jvmJar"
       - ":knot-filesystem:knot-filesystem-web:jvmJar"
       - ":knot-filesystem:knot-filesystem-testing:jvmJar"
+      - ":knot-configuration:knot-configuration-core:jvmJar"
     artifacts:
       - "knot-platform/build/libs/*.jar"
       - "knot-environment/build/libs/*.jar"
@@ -80,6 +82,7 @@ check:
       - "knot-filesystem/knot-filesystem-archive/build/libs/*.jar"
       - "knot-filesystem/knot-filesystem-web/build/libs/*.jar"
       - "knot-filesystem/knot-filesystem-testing/build/libs/*.jar"
+      - "knot-configuration/knot-configuration-core/build/libs/*.jar"
 
 policy:
   # The detection of the host and the process tests of the shutdown differ between operating systems, so develop,
@@ -119,6 +122,7 @@ publish:
     - ":knot-filesystem:knot-filesystem-archive:publishAllPublicationsToDavilsRepository"
     - ":knot-filesystem:knot-filesystem-web:publishAllPublicationsToDavilsRepository"
     - ":knot-filesystem:knot-filesystem-testing:publishAllPublicationsToDavilsRepository"
+    - ":knot-configuration:knot-configuration-core:publishAllPublicationsToDavilsRepository"
     - ":knot-bom:publishAllPublicationsToDavilsRepository"
 
 snapshot:
@@ -244,6 +248,15 @@ release:
       - path: com/davils/knot-filesystem-testing
         artifact: knot-filesystem-testing
         task: ":knot-filesystem:knot-filesystem-testing:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/knot-configuration-core-jvm
+        artifact: knot-configuration-core-jvm
+        task: ":knot-configuration:knot-configuration-core:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/knot-configuration-core-wasm-js
+        artifact: knot-configuration-core-wasm-js
+        task: ":knot-configuration:knot-configuration-core:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/knot-configuration-core
+        artifact: knot-configuration-core
+        task: ":knot-configuration:knot-configuration-core:publishKotlinMultiplatformPublicationToDavilsRepository"
       - path: com/davils/knot-bom
         artifact: knot-bom
         task: ":knot-bom:publishMavenPublicationToDavilsRepository"
@@ -272,6 +285,8 @@ release:
       - "knot-filesystem/knot-filesystem-web/build/libs/*.klib"
       - "knot-filesystem/knot-filesystem-testing/build/libs/*.jar"
       - "knot-filesystem/knot-filesystem-testing/build/libs/*.klib"
+      - "knot-configuration/knot-configuration-core/build/libs/*.jar"
+      - "knot-configuration/knot-configuration-core/build/libs/*.klib"
   github-release:
     enabled: false
 
