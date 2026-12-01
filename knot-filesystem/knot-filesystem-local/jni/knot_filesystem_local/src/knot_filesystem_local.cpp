@@ -174,6 +174,11 @@ JNIEXPORT jlong JNICALL Java_com_davils_knot_filesystem_local_internal_binding_L
     return FileCalls::currentUserSid(DirectBuffer(env, buffer), length);
 }
 
+JNIEXPORT jlong JNICALL Java_com_davils_knot_filesystem_local_internal_binding_LocalNative_ownerSid(
+    JNIEnv* env, [[maybe_unused]] jclass type, jlong handle, jobject buffer, jint length) {
+    return FileCalls::ownerSid(handle, DirectBuffer(env, buffer), length);
+}
+
 JNIEXPORT jlong JNICALL Java_com_davils_knot_filesystem_local_internal_binding_WatchNative_openWatch(
     JNIEnv* env, [[maybe_unused]] jclass type, jobject path, jint length, jint bufferBytes) {
     return guarded([&]() -> jlong {
@@ -343,6 +348,12 @@ JNIEXPORT jlong JNICALL Java_com_davils_knot_filesystem_local_internal_binding_L
 JNIEXPORT jlong JNICALL Java_com_davils_knot_filesystem_local_internal_binding_LocalNative_currentUserSid(
     [[maybe_unused]] JNIEnv* env, [[maybe_unused]] jclass type, [[maybe_unused]] jobject buffer,
     [[maybe_unused]] jint length) {
+    return NativeResult::error(errors::notSupported);
+}
+
+JNIEXPORT jlong JNICALL Java_com_davils_knot_filesystem_local_internal_binding_LocalNative_ownerSid(
+    [[maybe_unused]] JNIEnv* env, [[maybe_unused]] jclass type, [[maybe_unused]] jlong handle,
+    [[maybe_unused]] jobject buffer, [[maybe_unused]] jint length) {
     return NativeResult::error(errors::notSupported);
 }
 

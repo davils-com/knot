@@ -38,4 +38,6 @@ internal interface WindowsInformationApi {
     fun writeReparse(handle: Long, buffer: ByteBuffer, length: Int): NativeResult
 
     fun setAttributes(handle: Long, attributes: Int): NativeResult
+
+    fun ownerSid(handle: Long, buffer: ByteBuffer, length: Int): NativeResult
 }

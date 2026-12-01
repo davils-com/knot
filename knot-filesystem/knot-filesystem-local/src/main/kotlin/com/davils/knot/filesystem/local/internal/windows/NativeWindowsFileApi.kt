@@ -105,5 +105,8 @@ internal object NativeWindowsFileApi : WindowsFileApi {
     override fun currentUserSid(buffer: ByteBuffer, length: Int): NativeResult =
         encoded(LocalNative.currentUserSid(buffer, length))
 
+    override fun ownerSid(handle: Long, buffer: ByteBuffer, length: Int): NativeResult =
+        encoded(LocalNative.ownerSid(handle, buffer, length))
+
     private fun encoded(value: Long): NativeResult = NativeResult.fromEncoded(value)
 }

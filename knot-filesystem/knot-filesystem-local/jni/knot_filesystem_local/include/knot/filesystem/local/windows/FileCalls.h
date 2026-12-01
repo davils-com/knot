@@ -20,6 +20,7 @@
 
 #include <jni.h>
 #include <string>
+#include <windows.h>
 
 namespace knot::filesystem::local::windows {
 
@@ -55,10 +56,13 @@ public:
     [[nodiscard]] static jlong unlock(jlong handle) noexcept;
     [[nodiscard]] static jlong setAttributes(jlong handle, jint attributes) noexcept;
     [[nodiscard]] static jlong currentUserSid(const native::DirectBuffer& target, jint characters) noexcept;
+    [[nodiscard]] static jlong ownerSid(jlong handle, const native::DirectBuffer& target, jint characters) noexcept;
 
 private:
     [[nodiscard]] static jlong renamed(jlong handle, jlong targetParent, const std::wstring& name, bool replaces);
     [[nodiscard]] static jlong userSid(const native::DirectBuffer& target, jint characters);
+    [[nodiscard]] static jlong owner(jlong handle, const native::DirectBuffer& target, jint characters);
+    [[nodiscard]] static jlong sidText(PSID sid, const native::DirectBuffer& target, jint characters);
 };
 
 }

@@ -195,6 +195,11 @@ internal class FakeWindowsFileApi(rootText: String = """\\?\C:\srv\knot""") :
         NativeResult.success(sid.length.toLong())
     }
 
+    override fun ownerSid(handle: Long, buffer: ByteBuffer, length: Int): NativeResult = checked("ownerSid") {
+        WindowsBuffers.write(buffer, sid.take(length))
+        NativeResult.success(sid.length.toLong())
+    }
+
     private fun opened(directory: WindowsNode.Directory, text: String, request: OpenRequest): NativeResult {
         if (text.isEmpty()) return handleOf(directory)
         return child(directory, text, request)

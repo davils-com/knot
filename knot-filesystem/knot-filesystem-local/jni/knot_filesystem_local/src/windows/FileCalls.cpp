@@ -23,6 +23,7 @@
 #include "knot/native/windows/LocalMemory.h"
 #include "knot/native/windows/Win32Result.h"
 
+#include <aclapi.h>
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -366,16 +367,42 @@ jlong FileCalls::userSid(const DirectBuffer& target, jint characters) {
         return Win32Result::lastError();
     }
     const auto* const user = reinterpret_cast<const TOKEN_USER*>(storage.data());
+    return sidText(user->User.Sid, target, characters);
+}
+
+jlong FileCalls::ownerSid(jlong handle, const DirectBuffer& target, jint characters) noexcept {
+    return native::guarded([&]() -> jlong { return owner(handle, target, characters); });
+}
+
+jlong FileCalls::owner(jlong handle, const DirectBuffer& target, jint characters) {
+    std::shared_ptr<FileObject> holder;
+    auto* const file = handleOf(handle, holder);
+    const jlong bytes = static_cast<jlong>(characters) * static_cast<jlong>(sizeof(wchar_t));
+    if (file == nullptr || characters <= 0 || !target.fits(bytes)) {
+        return NativeResult::error(file == nullptr ? ERROR_INVALID_HANDLE : ERROR_INVALID_PARAMETER);
+    }
+    PSID sid = nullptr;
+    LocalMemory descriptor;
+    const DWORD queried = GetSecurityInfo(file, SE_FILE_OBJECT, OWNER_SECURITY_INFORMATION, &sid, nullptr, nullptr,
+                                          nullptr, descriptor.receive());
+    if (queried != ERROR_SUCCESS) {
+        return NativeResult::error(queried);
+    }
+    return sidText(sid, target, characters);
+}
+
+jlong FileCalls::sidText(PSID sid, const DirectBuffer& target, jint characters) {
+    const jlong bytes = static_cast<jlong>(characters) * static_cast<jlong>(sizeof(wchar_t));
     LocalMemory text;
-    if (ConvertSidToStringSidW(user->User.Sid, reinterpret_cast<LPWSTR*>(text.receive())) == FALSE) {
+    if (ConvertSidToStringSidW(sid, reinterpret_cast<LPWSTR*>(text.receive())) == FALSE) {
         return Win32Result::lastError();
     }
-    const std::wstring sid(static_cast<const wchar_t*>(text.get()));
-    if (sid.size() >= static_cast<std::size_t>(characters)) {
+    const std::wstring converted(static_cast<const wchar_t*>(text.get()));
+    if (converted.size() >= static_cast<std::size_t>(characters)) {
         return NativeResult::error(ERROR_INSUFFICIENT_BUFFER);
     }
-    std::memcpy(target.bytes(bytes).data(), sid.data(), sid.size() * sizeof(wchar_t));
-    return NativeResult::of(sid.size());
+    std::memcpy(target.bytes(bytes).data(), converted.data(), converted.size() * sizeof(wchar_t));
+    return NativeResult::of(converted.size());
 }
 
 }

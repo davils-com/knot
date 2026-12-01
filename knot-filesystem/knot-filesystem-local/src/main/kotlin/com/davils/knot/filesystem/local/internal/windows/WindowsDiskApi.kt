@@ -60,8 +60,10 @@ internal class WindowsDiskApi(
     }
 
     override fun attributes(parent: DirectoryNode, name: String): HostResult<NodeAttributes> {
-        val opened = opened(parent, name, Requests.attributes)
-        return opened.then { handle -> handle.use(calls::attributes) }
+        val owned = opened(parent, name, Requests.attributesWithOwner)
+        val isDenied = (owned as? HostResult.Failed)?.failure == HostFailure.AccessDenied
+        if (isDenied) return opened(parent, name, Requests.attributes).then { handle -> handle.use(calls::attributes) }
+        return owned.then { handle -> handle.use(calls::ownedAttributes) }
     }
 
     override fun openDirectory(parent: DirectoryNode, name: String): HostResult<DirectoryNode> {

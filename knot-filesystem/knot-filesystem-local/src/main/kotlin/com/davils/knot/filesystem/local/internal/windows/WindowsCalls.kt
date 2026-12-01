@@ -27,6 +27,7 @@ import com.davils.knot.filesystem.local.internal.host.done
 import com.davils.knot.filesystem.local.internal.host.failed
 import com.davils.knot.filesystem.local.internal.host.map
 import com.davils.knot.filesystem.local.internal.host.then
+import com.davils.knot.filesystem.local.internal.host.valueOrNull
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.platform.NativeResult
 import java.nio.ByteBuffer
@@ -83,6 +84,11 @@ internal class WindowsCalls(val api: WindowsFileApi) {
     fun attributes(handle: NativeHandle): HostResult<NodeAttributes> =
         stat(handle).then { stat -> identity(handle).map { identity -> stat.toAttributes(identity) } }
 
+    fun ownedAttributes(handle: NativeHandle): HostResult<NodeAttributes> {
+        val owner = owner(handle).valueOrNull()
+        return attributes(handle).map { found -> found.copy(owner = owner) }
+    }
+
     fun finalPath(handle: NativeHandle): HostResult<String> {
         val buffer = ByteBuffer.allocateDirect(PATH_CHARACTERS * Char.SIZE_BYTES)
         val result = api.finalPath(handle.value, buffer, PATH_CHARACTERS)
@@ -91,9 +97,14 @@ internal class WindowsCalls(val api: WindowsFileApi) {
         return HostResult.Ok(WideText.decode(buffer, offset = 0, characters = result.value.toInt()))
     }
 
-    fun userSid(): HostResult<String> {
+    fun userSid(): HostResult<String> = sidOf { buffer -> api.currentUserSid(buffer, SID_CHARACTERS) }
+
+    fun owner(handle: NativeHandle): HostResult<String> =
+        sidOf { buffer -> api.ownerSid(handle = handle.value, buffer = buffer, length = SID_CHARACTERS) }
+
+    private fun sidOf(read: (ByteBuffer) -> NativeResult): HostResult<String> {
         val buffer = ByteBuffer.allocateDirect(SID_CHARACTERS * Char.SIZE_BYTES)
-        val result = api.currentUserSid(buffer, SID_CHARACTERS)
+        val result = read(buffer)
         val isFitting = result.isSuccess && result.value in 1 until SID_CHARACTERS
         if (!isFitting) return (failureOf(result).takeIf { !result.isSuccess } ?: HostFailure.Io).failed()
         return HostResult.Ok(WideText.decode(buffer, offset = 0, characters = result.value.toInt()))

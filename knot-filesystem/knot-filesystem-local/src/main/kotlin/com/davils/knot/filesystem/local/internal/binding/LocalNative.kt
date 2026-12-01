@@ -92,4 +92,7 @@ internal object LocalNative {
 
     @JvmStatic
     external fun currentUserSid(buffer: ByteBuffer, length: Int): Long
+
+    @JvmStatic
+    external fun ownerSid(handle: Long, buffer: ByteBuffer, length: Int): Long
 }

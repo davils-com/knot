@@ -118,6 +118,28 @@ class WindowsDiskTest : FunSpec({
         }
     }
 
+    context("the owner of a file") {
+        test("is named by its security identifier") {
+            val windows = WindowsFixture()
+            windows.api.file(windows.api.root, NOTES, content = HELLO)
+
+            windows.stat(NOTES).owner shouldBe SID
+            windows.api.openHandles shouldBe 1
+        }
+
+        test("is left out when it cannot be read and the file is still stat-ed") {
+            val windows = WindowsFixture()
+            windows.api.file(windows.api.root, NOTES, content = HELLO)
+
+            windows.api.fail("ownerSid", ACCESS_DENIED)
+            windows.stat(NOTES).owner shouldBe null
+            windows.api.fail("openBeneath", ACCESS_DENIED)
+            windows.stat(NOTES).owner shouldBe null
+            windows.stat(NOTES).kind shouldBe NodeKind.File
+            windows.api.openHandles shouldBe 1
+        }
+    }
+
     context("the owner only") {
         test("protects new directories and staged files with a descriptor of the user") {
             val windows = WindowsFixture(HostOptions(isOwnerOnly = true, isCreatingRoot = true))

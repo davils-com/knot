@@ -31,6 +31,13 @@ internal object Requests {
         objectAttributes = 0,
     )
 
+    val attributesWithOwner: OpenRequest = OpenRequest(
+        access = READ_ATTRIBUTES or WindowsConstants.READ_CONTROL,
+        disposition = WindowsConstants.FILE_OPEN,
+        options = LINK or SYNC,
+        objectAttributes = 0,
+    )
+
     val attributesWritable: OpenRequest = OpenRequest(
         access = READ_ATTRIBUTES or WindowsConstants.FILE_WRITE_ATTRIBUTES,
         disposition = WindowsConstants.FILE_OPEN,
