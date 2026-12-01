@@ -37,6 +37,10 @@ extern "C" NTSTATUS NTAPI NtQueryInformationFile(HANDLE fileHandle, PIO_STATUS_B
                                                  PVOID fileInformation, ULONG length,
                                                  FILE_INFORMATION_CLASS fileInformationClass);
 
+extern "C" NTSTATUS NTAPI NtSetInformationFile(HANDLE fileHandle, PIO_STATUS_BLOCK ioStatusBlock,
+                                               PVOID fileInformation, ULONG length,
+                                               FILE_INFORMATION_CLASS fileInformationClass);
+
 namespace knot::filesystem::local::windows {
 
 using native::DirectBuffer;
@@ -50,8 +54,8 @@ namespace {
 constexpr DWORD shareAll = FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE;
 constexpr DWORD rootAccess = FILE_LIST_DIRECTORY | FILE_TRAVERSE | FILE_READ_ATTRIBUTES | SYNCHRONIZE;
 constexpr int fileStatInformation = 68;
+constexpr int fileRenameInformationEx = 65;
 constexpr auto fileDispositionInfoEx = static_cast<FILE_INFO_BY_HANDLE_CLASS>(21);
-constexpr auto fileRenameInfoEx = static_cast<FILE_INFO_BY_HANDLE_CLASS>(22);
 constexpr DWORD renameReplaceIfExists = 0x1;
 constexpr DWORD renamePosixSemantics = 0x2;
 constexpr DWORD dispositionDelete = 0x1;
@@ -245,8 +249,10 @@ jlong FileCalls::renamed(jlong handle, jlong targetParent, const std::wstring& n
     std::memcpy(bytes.subspan(offsetof(FILE_RENAME_INFO, RootDirectory)).data(), root, sizeof(target));
     std::memcpy(bytes.subspan(offsetof(FILE_RENAME_INFO, FileNameLength)).data(), &nameLength, sizeof(nameLength));
     std::memcpy(bytes.subspan(offsetof(FILE_RENAME_INFO, FileName)).data(), name.data(), nameBytes);
-    return Win32Result::ofSuccess(
-        SetFileInformationByHandle(file, fileRenameInfoEx, storage.data(), static_cast<DWORD>(size)));
+    IO_STATUS_BLOCK status{};
+    const auto informationClass = static_cast<FILE_INFORMATION_CLASS>(fileRenameInformationEx);
+    return Win32Result::ofStatus(
+        NtSetInformationFile(file, &status, storage.data(), static_cast<ULONG>(size), informationClass));
 }
 
 jlong FileCalls::dispose(jlong handle) noexcept {

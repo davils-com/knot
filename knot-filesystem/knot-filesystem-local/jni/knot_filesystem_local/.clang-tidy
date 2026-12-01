@@ -38,7 +38,7 @@ CheckOptions:
   - key: readability-identifier-naming.FunctionCase
     value: camelBack
   - key: readability-identifier-naming.FunctionIgnoredRegexp
-    value: '^(Java_.*|NtQueryInformationFile)$'
+    value: '^(Java_.*|NtQueryInformationFile|NtSetInformationFile)$'
   - key: readability-identifier-naming.MethodCase
     value: camelBack
   - key: readability-identifier-naming.VariableCase
