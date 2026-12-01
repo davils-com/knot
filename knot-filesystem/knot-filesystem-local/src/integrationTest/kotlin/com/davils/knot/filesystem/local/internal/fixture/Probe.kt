@@ -51,11 +51,11 @@ internal object Probe {
     }
 
     private fun rewriting(host: LocalHost, name: String, marker: Path) {
-        Files.writeString(marker, "rewriting")
         var round = 0
         while (round >= 0) {
             val letter = 'B'.takeIf { round % 2 == 1 } ?: 'A'
-            host.write(listOf(name), ByteArray(CONTENT_BYTES) { letter.code.toByte() })
+            host.write(listOf(name), ByteArray(CONTENT_BYTES) { letter.code.toByte() }).value()
+            if (round == 0) Files.writeString(marker, "rewriting")
             round += 1
         }
     }
