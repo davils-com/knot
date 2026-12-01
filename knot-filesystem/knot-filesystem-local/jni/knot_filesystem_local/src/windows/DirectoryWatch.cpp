@@ -71,6 +71,10 @@ jlong DirectoryWatch::open(const std::wstring& path, jint bufferBytes) noexcept 
     }
     try {
         auto watch = std::make_shared<DirectoryWatch>(opened, signal, static_cast<std::size_t>(bufferBytes));
+        const DWORD armedFailure = watch->arm();
+        if (armedFailure != ERROR_SUCCESS) {
+            return NativeResult::error(armedFailure);
+        }
         const auto id = table().insert(std::move(watch));
         if (!id.has_value()) {
             return NativeResult::error(native::errors::tooManyHandles);
