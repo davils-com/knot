@@ -33,6 +33,10 @@
 #include <winioctl.h>
 #include <winternl.h>
 
+extern "C" NTSTATUS NTAPI NtQueryInformationFile(HANDLE fileHandle, PIO_STATUS_BLOCK ioStatusBlock,
+                                                 PVOID fileInformation, ULONG length,
+                                                 FILE_INFORMATION_CLASS fileInformationClass);
+
 namespace knot::filesystem::local::windows {
 
 using native::DirectBuffer;
