@@ -36,6 +36,7 @@ public class MigrationSample internal constructor(name: String, version: Int, in
      *
      * @since 1.4.0
      */
+    @Suppress("CanBePrimaryConstructorProperty")
     public val name: String = name
 
     /**
@@ -43,6 +44,7 @@ public class MigrationSample internal constructor(name: String, version: Int, in
      *
      * @since 1.4.0
      */
+    @Suppress("CanBePrimaryConstructorProperty")
     public val version: Int = version
 
     /**

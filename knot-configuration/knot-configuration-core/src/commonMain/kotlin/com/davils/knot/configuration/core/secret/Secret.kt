@@ -39,9 +39,7 @@ import kotlinx.serialization.Serializable
  * @since 1.4.0
  */
 @Serializable(with = SecretSerializer::class)
-public class Secret(value: String) {
-    private val value: String = value
-
+public class Secret(private val value: String) {
     /**
      * Returns the secret value. Never log, show or store it.
      *

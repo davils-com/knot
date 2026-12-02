@@ -62,7 +62,7 @@ public class SecretReference(public val scheme: String, public val locator: Stri
      * @since 1.4.0
      */
     public companion object {
-        private const val OPEN: String = "\${"
+        private const val OPEN: String = $$"${"
 
         private const val CLOSE: String = "}"
 

@@ -112,8 +112,8 @@ internal class Recovery(private val context: StoreContext, private val id: Strin
     }
 
     private suspend fun setAside(quarantine: Quarantine): Commit.Failed? {
-        val moved = Quarantines.moved(storage = storage, quarantine = quarantine, millis = context.now())
-        if (moved == null) return Commit.Failed(journal, StorageFailure.Corrupt)
+        Quarantines.moved(storage = storage, quarantine = quarantine, millis = context.now())
+            ?: return Commit.Failed(journal, StorageFailure.Corrupt)
         context.telemetry.quarantined()
         reported(CONFLICTED)
         return null

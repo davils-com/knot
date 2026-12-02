@@ -29,7 +29,7 @@ import com.davils.knot.configuration.core.compatibility.SchemaChangeKind
 
 private const val ANY_TOKEN: String = "*"
 
-private const val DEFS_PREFIX: String = "#/\$defs/"
+private const val DEFS_PREFIX: String = $$"#/$defs/"
 
 private const val TYPE: String = "type"
 
@@ -188,7 +188,7 @@ internal class SchemaDiff(private val oldRoot: JsonSchemaObject, private val new
     }
 
     private fun variantsOf(sealed: JsonSchemaObject): Map<String, JsonSchemaObject> {
-        val variants = sealed.oneOf.mapNotNull { variant -> variant as? JsonSchemaObject }
+        val variants = sealed.oneOf.filterIsInstance<JsonSchemaObject>()
         return variants.associateBy { variant -> discriminatorOf(variant) }
     }
 
@@ -250,7 +250,7 @@ internal class SchemaDiff(private val oldRoot: JsonSchemaObject, private val new
     private fun isSet(schema: JsonSchemaObject, keyword: String): Boolean = schema.extensions[keyword].boolean() == true
 
     private fun nonNull(schema: JsonSchemaObject): JsonSchemaObject {
-        val branches = schema.anyOf.mapNotNull { branch -> branch as? JsonSchemaObject }
+        val branches = schema.anyOf.filterIsInstance<JsonSchemaObject>()
         val isNullable = branches.size == 2 && branches.any { branch -> branch.types == listOf(JsonSchemaType.Null) }
         val inner = branches.firstOrNull { branch -> branch.types != listOf(JsonSchemaType.Null) }
         return inner?.takeIf { isNullable } ?: schema

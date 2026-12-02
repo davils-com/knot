@@ -64,7 +64,11 @@ public class KeyValueContract(
             isWatched = isWatched,
             isListingLimitChecked = isListingLimitChecked,
         )
-        return KeyValueChecks(fixture).checks() + locking.checks() + storage.checks()
+        return buildList {
+            addAll(KeyValueChecks(fixture).checks())
+            addAll(locking.checks())
+            addAll(storage.checks())
+        }
     }
 
     /**

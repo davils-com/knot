@@ -26,9 +26,9 @@ import com.davils.kaml.schema.model.JsonSchemaObject
 import com.davils.kaml.schema.model.JsonSchemaParsing
 import com.davils.knot.configuration.core.ConfigDefinition
 
-private const val DEFS_PREFIX: String = "#/\$defs/"
+private const val DEFS_PREFIX: String = $$"#/$defs/"
 
-private const val DEFS: String = "\$defs"
+private const val DEFS: String = $$"$defs"
 
 private const val PROPERTIES: String = "properties"
 

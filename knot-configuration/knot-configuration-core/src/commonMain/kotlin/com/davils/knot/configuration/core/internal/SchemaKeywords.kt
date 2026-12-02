@@ -47,7 +47,11 @@ internal object SchemaKeywords : JsonSchemaExtension {
         val restart = listOf(
             RESTART to yamlScalar(true),
         ).filter { annotations.any { annotation -> annotation is RequiresRestart } }
-        return (secret + restart + merges).toMap()
+        return buildMap {
+            putAll(secret)
+            putAll(restart)
+            putAll(merges)
+        }
     }
 
     private fun holdsSecret(descriptor: SerialDescriptor): Boolean = when (Shapes.kindOf(descriptor)) {

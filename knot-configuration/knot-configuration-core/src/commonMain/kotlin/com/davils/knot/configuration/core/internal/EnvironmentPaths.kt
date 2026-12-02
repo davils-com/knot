@@ -18,11 +18,9 @@ package com.davils.knot.configuration.core.internal
 
 import com.davils.kaml.document.pointer.JsonPointer
 import com.davils.knot.configuration.core.ConfigurationLimits
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.SerialDescriptor
 
-@OptIn(ExperimentalSerializationApi::class)
 internal class EnvironmentPaths(private val root: SerialDescriptor) {
     fun pointerOf(tokens: List<String>): Position? {
         var position: Position? = Position(JsonPointer.ROOT, root, null)

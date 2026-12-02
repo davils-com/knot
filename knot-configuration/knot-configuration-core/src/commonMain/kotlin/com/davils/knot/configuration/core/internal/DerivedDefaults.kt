@@ -23,12 +23,10 @@ import com.davils.kaml.core.node.yamlScalar
 import com.davils.kaml.core.node.yamlSequence
 import com.davils.kaml.serialization.YamlDecoding
 import com.davils.knot.configuration.core.ConfigDefinition
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.SerialKind
 
-@OptIn(ExperimentalSerializationApi::class)
 internal object DerivedDefaults {
     private val SCALARS: Map<SerialKind, YamlNode> = mapOf(
         PrimitiveKind.STRING to yamlScalar(""),

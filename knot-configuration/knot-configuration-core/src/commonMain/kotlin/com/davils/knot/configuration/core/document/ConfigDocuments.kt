@@ -51,14 +51,14 @@ public object ConfigDocuments {
      *
      * @since 1.4.0
      */
-    public const val VERSION_KEY: String = "\$version"
+    public const val VERSION_KEY: String = $$"$version"
 
     /**
      * The reserved key of the includes of a text.
      *
      * @since 1.4.0
      */
-    public const val INCLUDE_KEY: String = "\$include"
+    public const val INCLUDE_KEY: String = $$"$include"
 
     private const val LIMIT_PREFIX: String = "kaml.limit."
 

@@ -22,14 +22,12 @@ import com.davils.kaml.core.node.string
 import com.davils.kaml.document.pointer.JsonPointer
 import com.davils.knot.configuration.core.ConfigurationLimits
 import com.davils.kore.core.text.closeMatches
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.elementNames
 import kotlinx.serialization.encoding.CompositeDecoder
 
 private const val SUGGESTION_DISTANCE: Int = 2
 
-@OptIn(ExperimentalSerializationApi::class)
 internal class ShapeWalk(private val root: SerialDescriptor, private val discriminator: String) {
     val start: Position get() = Position(JsonPointer.ROOT, root, null)
 

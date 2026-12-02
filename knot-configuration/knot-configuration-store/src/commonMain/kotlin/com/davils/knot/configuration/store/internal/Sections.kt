@@ -104,12 +104,13 @@ internal class Sections(private val definition: ConfigDefinition<*>) {
         val mapping = node as? YamlNode.Mapping
         if (head == null || mapping == null) return node
         val rest = tokens.drop(1)
-        val entries = mapping.entries.mapNotNull { entry ->
-            val isTarget = keyOf(entry) == head
-            val nested = YamlEntry(key = entry.key, value = without(entry.value, rest)).takeIf { rest.isNotEmpty() }
-            nested.takeIf { isTarget } ?: entry.takeUnless { isTarget }
-        }
+        val entries = mapping.entries.mapNotNull { entry -> entryWithout(entry, head, rest) }
         return yamlMapping(entries)
+    }
+
+    private fun entryWithout(entry: YamlEntry, head: String, rest: List<String>): YamlEntry? {
+        if (keyOf(entry) != head) return entry
+        return YamlEntry(key = entry.key, value = without(entry.value, rest)).takeIf { rest.isNotEmpty() }
     }
 
     private fun keyOf(entry: YamlEntry): String? = (entry.key as? YamlNode.Scalar)?.value

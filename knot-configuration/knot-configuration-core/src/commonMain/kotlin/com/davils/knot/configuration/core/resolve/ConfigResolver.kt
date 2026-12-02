@@ -99,27 +99,27 @@ public class ConfigResolver<T> internal constructor(
         val secrets = SecretPass(definition, byScheme, timeout).resolved(origins, walked.secrets)
         val excess = listOf(tooMany(layers.size)).filter { layers.size > ConfigurationLimits.MAX_LAYERS }
         val unwritable = listOf(Writing.UNWRITABLE).filter { defaults != null && defaultsNode == null }
-        val problems = excess +
-            unwritable +
-            merge.diagnostics +
-            findings.unknown(walked.unknown) +
-            secrets.diagnostics +
-            findings.located(definition.schemaCheck.check(origins.node))
+        val problems = buildList {
+            addAll(excess)
+            addAll(unwritable)
+            addAll(merge.diagnostics)
+            addAll(findings.unknown(walked.unknown))
+            addAll(secrets.diagnostics)
+            addAll(findings.located(definition.schemaCheck.check(origins.node)))
+        }
         val resolving = Resolving(origins = origins, findings = findings, walked = walked, problems = problems)
         if (problems.any(ConfigDiagnostic::isError)) return Resolution.Rejected(problems, origins)
         return decoded(resolving, secrets)
     }
 
-    private fun decoded(resolving: Resolving, secrets: SecretPass.SecretOutcome): Resolution<T> {
-        val decoding = definition.revealing.decodeOrFailure(definition.serializer, secrets.node)
-        return when (decoding) {
+    private fun decoded(resolving: Resolving, secrets: SecretPass.SecretOutcome): Resolution<T> =
+        when (val decoding = definition.revealing.decodeOrFailure(definition.serializer, secrets.node)) {
             is YamlDecoding.Failed -> resolving.rejected(
                 resolving.findings.decoding(resolving.walked, decoding.diagnostics),
             )
 
             is YamlDecoding.Decoded -> validated(resolving, secrets, decoding.value)
         }
-    }
 
     private fun validated(resolving: Resolving, secrets: SecretPass.SecretOutcome, value: T): Resolution<T> {
         val checked = contained { definition.violationsOf(value) }

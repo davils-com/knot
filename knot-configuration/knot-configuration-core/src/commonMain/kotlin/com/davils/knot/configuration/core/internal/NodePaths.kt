@@ -99,7 +99,11 @@ internal object NodePaths {
         val index = size.takeIf { token == APPEND } ?: indexOf(token)
         check(index != null && index <= size) { "No item of the sequence can be set there" }
         val item = with(sequence.items.getOrNull(index), rest, value)
-        val items = sequence.items.take(index) + item + sequence.items.drop(index + 1)
+        val items = buildList {
+            addAll(sequence.items.take(index))
+            add(item)
+            addAll(sequence.items.drop(index + 1))
+        }
         return rebuilt(sequence, items)
     }
 
@@ -124,7 +128,12 @@ internal object NodePaths {
     private fun withoutItem(sequence: YamlNode.Sequence, token: String, rest: List<String>): YamlNode {
         val index = indexOf(token)?.takeIf { found -> found < sequence.items.size } ?: return sequence
         val replacement = listOf(without(sequence.items[index], rest)).filter { rest.isNotEmpty() }
-        return rebuilt(sequence, sequence.items.take(index) + replacement + sequence.items.drop(index + 1))
+        val items = buildList {
+            addAll(sequence.items.take(index))
+            addAll(replacement)
+            addAll(sequence.items.drop(index + 1))
+        }
+        return rebuilt(sequence, items)
     }
 
     fun indexOf(token: String): Int? {

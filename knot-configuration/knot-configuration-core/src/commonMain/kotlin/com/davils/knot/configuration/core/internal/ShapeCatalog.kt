@@ -20,26 +20,21 @@ import com.davils.kaml.document.merge.YamlSequenceMerge
 import com.davils.kaml.document.pointer.JsonPointer
 import com.davils.knot.configuration.core.annotation.MergeAppend
 import com.davils.knot.configuration.core.annotation.MergeByKey
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.descriptors.SerialDescriptor
 
 private const val ANY: String = "*"
 
-@OptIn(ExperimentalSerializationApi::class)
 internal class ShapeCatalog(root: SerialDescriptor) {
-    private val merges: MutableMap<String, YamlSequenceMerge> = linkedMapOf()
-
-    private val clashes: MutableList<JsonPointer> = mutableListOf()
-
-    private val unsafe: MutableList<JsonPointer> = mutableListOf()
-
     val required: List<JsonPointer> = requiredOf(root)
 
-    val sequenceMerges: Map<String, YamlSequenceMerge> get() = merges
+    val sequenceMerges: Map<String, YamlSequenceMerge>
+        field = linkedMapOf<String, YamlSequenceMerge>()
 
-    val collisions: List<JsonPointer> get() = clashes
+    val collisions: List<JsonPointer>
+        field = mutableListOf<JsonPointer>()
 
-    val unsafeComments: List<JsonPointer> get() = unsafe
+    val unsafeComments: List<JsonPointer>
+        field = mutableListOf<JsonPointer>()
 
     init {
         visit(Step(descriptor = root, tokens = emptyList(), visited = emptySet(), isMapFree = true, isReachable = true))
@@ -70,10 +65,11 @@ internal class ShapeCatalog(root: SerialDescriptor) {
         names.forEachIndexed { index, name ->
             val child = childOf(inside, record.getElementDescriptor(index), name)
             remember(child, record.getElementAnnotations(index))
-            if (!Comments.areWritable(record.getElementAnnotations(index))) unsafe += JsonPointer.of(child.tokens)
+            val isWritable = Comments.areWritable(record.getElementAnnotations(index))
+            if (!isWritable) unsafeComments += JsonPointer.of(child.tokens)
             val word = words[index]
             val isClash = !Words.isValidWord(word) || words.count { other -> other == word } > 1
-            if (isClash && step.isReachable) clashes += JsonPointer.of(child.tokens)
+            if (isClash && step.isReachable) collisions += JsonPointer.of(child.tokens)
             visit(child)
         }
     }
@@ -82,11 +78,12 @@ internal class ShapeCatalog(root: SerialDescriptor) {
         if (!step.isMapFree) return
         val pattern = JsonPointer.of(step.tokens).text
         annotations.filterIsInstance<MergeByKey>().forEach { keyed ->
-            merges[pattern] = YamlSequenceMerge.ByKey(
+            sequenceMerges[pattern] = YamlSequenceMerge.ByKey(
                 keyed.key,
             )
         }
-        if (annotations.any { annotation -> annotation is MergeAppend }) merges[pattern] = YamlSequenceMerge.Append
+        val isAppended = annotations.any { annotation -> annotation is MergeAppend }
+        if (isAppended) sequenceMerges[pattern] = YamlSequenceMerge.Append
     }
 
     private fun childOf(step: Step, descriptor: SerialDescriptor, token: String): Step =

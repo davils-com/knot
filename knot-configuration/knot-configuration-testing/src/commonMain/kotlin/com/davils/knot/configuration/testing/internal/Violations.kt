@@ -36,6 +36,11 @@ internal object Violations {
         val shown = lines.take(TestingLimits.MAX_SHOWN_FAILURES)
         val hidden = lines.size - shown.size + omitted
         val more = listOf("... and $hidden more").filter { hidden > 0 }
-        return (listOf(header) + shown.map { line -> "- $line" } + more).joinToString("\n")
+        val listing = buildList {
+            add(header)
+            shown.mapTo(this) { line -> "- $line" }
+            addAll(more)
+        }
+        return listing.joinToString("\n")
     }
 }

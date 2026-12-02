@@ -23,12 +23,12 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
 internal object SchemaNormalization {
-    private val ANNOTATIONS: Set<String> = setOf("description", "title", "examples", "\$comment", "deprecated")
+    private val ANNOTATIONS: Set<String> = setOf("description", "title", "examples", $$"$comment", "deprecated")
 
     private val SCHEMA_MAPS: Set<String> = setOf(
         "properties",
         "patternProperties",
-        "\$defs",
+        $$"$defs",
         "definitions",
         "dependentSchemas",
     )

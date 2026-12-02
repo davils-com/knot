@@ -18,7 +18,6 @@
 
 package com.davils.knot.configuration.testing.internal
 
-import com.davils.knot.configuration.store.storage.ResourceLock
 import com.davils.knot.configuration.store.storage.ResourceLocking
 import com.davils.knot.configuration.store.storage.StorageFailure
 import com.davils.kore.core.annotation.DavilsInternal
@@ -45,14 +44,12 @@ internal class NamedMutexes {
             return ResourceLocking.Failed(StorageFailure.Locked)
         }
         val once = OnceFlag()
-        return ResourceLocking.Locked(
-            ResourceLock {
-                if (once.trySet()) {
-                    entry.mutex.unlock()
-                    released(name, entry)
-                }
-            },
-        )
+        return ResourceLocking.Locked {
+            if (once.trySet()) {
+                entry.mutex.unlock()
+                released(name, entry)
+            }
+        }
     }
 
     private fun released(name: String, entry: Entry) {

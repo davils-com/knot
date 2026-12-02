@@ -292,7 +292,7 @@ public class ConfigPlanner<T> internal constructor(
 
         const val NO_TARGET: String = "No writable text of the scope can hold the value"
 
-        const val PLAINTEXT: String = "The secret would be written in plain text; set a reference such as \${env:NAME}"
+        const val PLAINTEXT: String = $$"The secret would be written in plain text; set a reference such as ${env:NAME}"
 
         val SEVERITIES: Map<OnPlaintextSecret, Severity> = mapOf(
             OnPlaintextSecret.Warn to Severity.Warning,

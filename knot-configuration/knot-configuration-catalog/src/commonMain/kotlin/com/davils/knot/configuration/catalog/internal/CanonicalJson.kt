@@ -25,7 +25,6 @@ import com.davils.kaml.core.node.isNull
 import com.davils.kaml.core.node.string
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.text.SafeText
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -73,7 +72,6 @@ internal object CanonicalJson {
 
     private fun truthOf(scalar: YamlNode.Scalar): JsonPrimitive? = scalar.boolean()?.let(::JsonPrimitive)
 
-    @OptIn(ExperimentalSerializationApi::class)
     private fun numberOf(scalar: YamlNode.Scalar): JsonPrimitive? {
         val isNumber = scalar.tag in NUMERIC && JsonNumbers.isNumber(scalar.value)
         return scalar.value.takeIf { isNumber }?.let(::JsonUnquotedLiteral)

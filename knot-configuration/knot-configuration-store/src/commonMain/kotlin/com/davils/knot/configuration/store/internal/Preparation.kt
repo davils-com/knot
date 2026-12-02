@@ -64,7 +64,11 @@ internal class Preparation<T>(
         val (units, final) = cleanedOnce(repaired.first, extra, repaired.second)
         val resolution = final as? Resolution.Resolved<T>
             ?: return Prepared.Refused(Loading.Invalid(final.diagnostics))
-        val warnings = loading.diagnostics + reading.flatMap { found -> found.diagnostics } + resolution.diagnostics
+        val warnings = buildList {
+            addAll(loading.diagnostics)
+            reading.flatMapTo(this) { found -> found.diagnostics }
+            addAll(resolution.diagnostics)
+        }
         val state = State(
             units = units,
             watched = loading.watched,

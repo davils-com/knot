@@ -21,7 +21,7 @@ import com.davils.knot.configuration.catalog.CatalogFile
 import com.davils.knot.configuration.catalog.CatalogPaths
 
 internal object Rendering {
-    private const val MODELINE: String = "# yaml-language-server: \$schema=./"
+    private const val MODELINE: String = $$"# yaml-language-server: $schema=./"
     private const val SCHEMA: String = ".schema.json"
     private const val LINE: String = "\n"
 

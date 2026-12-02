@@ -44,7 +44,7 @@ internal object BrowserWebLocks : NamedLocks {
     }
 
     private suspend fun isGranted(request: JsAny, timeout: Duration): Boolean = try {
-        withTimeoutOrNull(timeout) { isTrue(lockGranted(request).await<JsAny?>()) } ?: false
+        withTimeoutOrNull(timeout) { isTrue(lockGranted(request).await()) } ?: false
     } catch (cancelled: CancellationException) {
         abortLock(request)
         throw cancelled

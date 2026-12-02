@@ -39,6 +39,7 @@ public class Migration internal constructor(
      *
      * @since 1.4.0
      */
+    @Suppress("CanBePrimaryConstructorProperty")
     public val from: Int = from
 
     /**

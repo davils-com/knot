@@ -125,8 +125,7 @@ internal class MigrationVerifier<T>(
         }
 
         private fun parsed(text: String): YamlNode? {
-            val parsing = ConfigDocuments.parse(definition, origin, text)
-            val document = when (parsing) {
+            val document = when (val parsing = ConfigDocuments.parse(definition, origin, text)) {
                 is DocumentParsing.Parsed -> parsing.document
                 is DocumentParsing.Failed -> rejected(parsing.diagnostics, sample.version)
             } ?: return null
@@ -162,8 +161,7 @@ internal class MigrationVerifier<T>(
         private fun idempotent(content: YamlNode, upgraded: YamlNode) {
             val again = up(MigrationCheck.Idempotence, content, sample.version) ?: return
             differed(MigrationCheck.Idempotence, sample.version, Trees.Pair(expected = upgraded, actual = again))
-            val rendering = ConfigTexts.rendering(definition = definition, document = null, content = upgraded)
-            when (rendering) {
+            when (val rendering = ConfigTexts.rendering(definition = definition, document = null, content = upgraded)) {
                 is TextRendering.Rendered -> reread(rendering.text, upgraded)
                 is TextRendering.Refused -> failed(MigrationCheck.Idempotence, current, rendering.diagnostic)
             }

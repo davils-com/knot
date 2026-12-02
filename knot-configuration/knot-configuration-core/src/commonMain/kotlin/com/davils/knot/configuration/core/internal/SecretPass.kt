@@ -135,6 +135,6 @@ internal class SecretPass(
     private companion object {
         const val UNTRUSTED_MESSAGE: String = "A secret reference is only trusted in a configuration text"
 
-        const val PLAINTEXT: String = "The secret is stored in plain text; store a reference such as \${env:NAME}"
+        const val PLAINTEXT: String = $$"The secret is stored in plain text; store a reference such as ${env:NAME}"
     }
 }

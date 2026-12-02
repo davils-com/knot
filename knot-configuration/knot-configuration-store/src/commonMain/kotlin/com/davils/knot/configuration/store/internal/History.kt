@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-@file:OptIn(DavilsInternal::class)
-
 package com.davils.knot.configuration.store.internal
 
 import com.davils.knot.configuration.core.change.ConfigChangeCause
@@ -29,7 +27,6 @@ import com.davils.knot.configuration.store.storage.ResourceRead
 import com.davils.knot.configuration.store.storage.ResourceStamp
 import com.davils.knot.configuration.store.storage.ResourceWrite
 import com.davils.knot.configuration.store.storage.StorageFailure
-import com.davils.kore.core.annotation.DavilsInternal
 import kotlinx.serialization.serializer
 import kotlin.time.Instant
 
@@ -187,8 +184,8 @@ internal class History(private val context: StoreContext, private val id: String
     }
 
     private suspend fun quarantined(quarantine: Quarantine): Attempt<ManifestRecord> {
-        val moved = Quarantines.moved(storage = storage, quarantine = quarantine, millis = context.now())
-        if (moved == null) return Attempt.Refused(manifest, StorageFailure.Corrupt)
+        Quarantines.moved(storage = storage, quarantine = quarantine, millis = context.now())
+            ?: return Attempt.Refused(manifest, StorageFailure.Corrupt)
         context.telemetry.quarantined()
         context.telemetry.emit(ConfigEvent.ManifestQuarantined(id))
         return Attempt.Ok(ManifestRecord(emptyList()))

@@ -97,7 +97,12 @@ public class FrozenReport internal constructor(
         val unfrozenLines = unfrozen.filter { isLockRequired }.map { decision ->
             "${SafeText.quoted(decision.id)} version ${decision.version} is not frozen in versions.lock yet"
         }
-        return (lockLines + refusalLines + unfrozenLines).immutableList()
+        val all = buildList {
+            addAll(lockLines)
+            addAll(refusalLines)
+            addAll(unfrozenLines)
+        }
+        return all.immutableList()
     }
 
     private fun lineOf(decision: CatalogDecision.Refused, refusal: CatalogRefusal): String {

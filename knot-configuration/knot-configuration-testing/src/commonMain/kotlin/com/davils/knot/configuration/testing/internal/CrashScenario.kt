@@ -47,7 +47,7 @@ internal object CrashScenario {
     val OUTCOMES: Set<Pair<String, Int>> = setOf(OLD.facts, NEW.facts)
 
     suspend fun seeded(storage: ConfigStorage) {
-        storage.put(ROOT, listOf("\$include:", "  - ${BASE.name}", "host: $OLD_HOST", "").joinToString("\n"))
+        storage.put(ROOT, listOf($$"$include:", "  - ${BASE.name}", "host: $OLD_HOST", "").joinToString("\n"))
         storage.put(BASE, "port: 1\n")
     }
 
@@ -64,7 +64,7 @@ internal object CrashScenario {
         val isCrashed = try {
             write()
             false
-        } catch (expected: StorageCrash) {
+        } catch (_: StorageCrash) {
             true
         }
         if (!isCrashed) throw ContractViolation("A write should crash with the storage, but did not")

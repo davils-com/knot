@@ -40,7 +40,7 @@ internal object VersionsLock {
     private const val DIGITS: String = "0123456789"
     private const val INTRODUCTION: String =
         "# The frozen versions of the configuration catalog: the SHA-256 of the normalized schema of every exported " +
-            "version, without description, title, examples, \$comment and deprecated."
+            $$"version, without description, title, examples, $comment and deprecated."
     private const val FORMAT_NOTE: String =
         "# Each line reads <id> <version> <sha256>. A released version never changes; never edit this file."
     private const val TOO_LARGE: String = "The lock is longer than the limit"

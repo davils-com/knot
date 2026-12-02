@@ -22,7 +22,6 @@ import com.davils.knot.configuration.store.storage.Resource
 import com.davils.knot.configuration.store.storage.ResourceArea
 import com.davils.knot.configuration.store.storage.ResourceChange
 import com.davils.knot.configuration.store.storage.ResourceListing
-import com.davils.knot.configuration.store.storage.ResourceLock
 import com.davils.knot.configuration.store.storage.ResourceLocking
 import com.davils.knot.configuration.store.storage.ResourceRead
 import com.davils.knot.configuration.store.storage.ResourceStamp
@@ -123,7 +122,7 @@ internal class FileStorage(private val fileSystem: FileSystem, private val root:
         return when (val locked = fileSystem.lock(path = path, timeout = bounded)) {
             is FileResult.Success -> {
                 val once = OnceFlag()
-                ResourceLocking.Locked(ResourceLock { if (once.trySet()) locked.value.release() })
+                ResourceLocking.Locked { if (once.trySet()) locked.value.release() }
             }
 
             is FileResult.Failure -> {

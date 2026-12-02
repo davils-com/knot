@@ -16,7 +16,6 @@
 
 package com.davils.knot.configuration.core.annotation
 
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialInfo
 
 /**
@@ -35,7 +34,6 @@ import kotlinx.serialization.SerialInfo
  * @property key the property of an item that identifies it, such as `name`.
  * @since 1.4.0
  */
-@OptIn(ExperimentalSerializationApi::class)
 @SerialInfo
 @Target(AnnotationTarget.PROPERTY)
 public annotation class MergeByKey(val key: String)

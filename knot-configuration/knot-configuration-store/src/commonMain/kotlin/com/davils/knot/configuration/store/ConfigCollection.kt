@@ -77,6 +77,7 @@ public class ConfigCollection<T> internal constructor(
      *
      * @since 1.4.0
      */
+    @Suppress("CanBePrimaryConstructorProperty")
     public val definition: ConfigDefinition<T> = definition
 
     /**
@@ -84,6 +85,7 @@ public class ConfigCollection<T> internal constructor(
      *
      * @since 1.4.0
      */
+    @Suppress("CanBePrimaryConstructorProperty")
     public val directory: String = directory
 
     private val mutex: Mutex = Mutex()

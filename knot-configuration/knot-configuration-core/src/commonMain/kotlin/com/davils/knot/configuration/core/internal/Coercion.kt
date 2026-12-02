@@ -19,12 +19,10 @@ package com.davils.knot.configuration.core.internal
 import com.davils.kaml.core.node.YamlNode
 import com.davils.kaml.core.node.yamlNull
 import com.davils.kaml.core.node.yamlScalar
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.SerialKind
 
-@OptIn(ExperimentalSerializationApi::class)
 internal object Coercion {
     private const val TRUE: String = "true"
 
