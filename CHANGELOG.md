@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.0.0 - 2026-12-02
+
+### Removed
+
+- **`knot-telemetry` is gone.** Its only declaration, `hostResource`, built the OTLP resource of the process for
+  kollect; no Davils library called it. The modules that report telemetry, `knot-shutdown`, `knot-failure`,
+  `knot-filesystem-core` and `knot-configuration-store`, keep their meters, spans and health of kollect in the module
+  itself. An application that depended on `com.davils:knot-telemetry` drops the dependency; `knot-bom` no longer
+  constrains it.
+
+### Changed
+
+- **Knot builds on Kore 2.5.2, Konfetti 1.1.3, Kollect 1.1.2, Kontinuity 1.2.1, kaml 1.1.1, Kreate 5.6.3 and Gradle
+  9.9.3.** The new releases keep their API; nothing the remaining modules read, write or refuse changes.
+- **The code and the tests are free of IDE inspection warnings.** The KDoc of `knot-shutdown` links `eventFlow`, the
+  property it always meant, and the `module-info` of every module drops a suppression javac no longer needs; the API
+  of every remaining module is unchanged from 1.4.0.
+
 ## 1.4.0 - 2026-11-30
 
 ### Added
