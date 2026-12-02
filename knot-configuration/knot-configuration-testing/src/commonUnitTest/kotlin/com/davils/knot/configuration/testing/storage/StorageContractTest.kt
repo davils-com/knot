@@ -52,7 +52,7 @@ class StorageContractTest : FunSpec({
 
     context("a storage that fails everything") {
         test("breaks every check of the contract") {
-            val checks = StorageContract(StorageFixture { test -> test(DeadStorage()) }).checks()
+            val checks = StorageContract(fixture = { test -> test(DeadStorage()) }).checks()
             checks.forEach { check ->
                 val violation = shouldThrow<ContractViolation> { check.run() }
                 violation.message.orEmpty() shouldContain "should"
@@ -61,7 +61,7 @@ class StorageContractTest : FunSpec({
 
         test("breaks every check of the key-value contract") {
             val checks = KeyValueContract(
-                KeyValueFixture { test -> test(DeadKeyValueStore()) },
+                fixture = { test -> test(DeadKeyValueStore()) },
                 isWatched = true,
             ).checks()
             checks.forEach { check -> shouldThrow<ContractViolation> { check.run() } }

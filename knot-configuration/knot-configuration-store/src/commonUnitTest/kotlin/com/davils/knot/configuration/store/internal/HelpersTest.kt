@@ -16,7 +16,6 @@
 
 package com.davils.knot.configuration.store.internal
 
-import com.davils.knot.configuration.core.change.ConfigChange
 import com.davils.knot.configuration.store.ConfigUpdate
 import com.davils.knot.configuration.store.fixture.firstOf
 import com.davils.knot.configuration.store.fixture.linesOf
@@ -40,7 +39,7 @@ class HelpersTest : FunSpec({
             val fanout = Fanout(capacity = 1)
             val updates = coroutineScope {
                 val collected = async(start = CoroutineStart.UNDISPATCHED) { fanout.subscribe().firstOf(UPDATES) }
-                val changed = ConfigUpdate.Changed(emptyList<ConfigChange>())
+                val changed = ConfigUpdate.Changed(emptyList())
                 fanout.publish(changed)
                 fanout.publish(changed)
                 fanout.publish(changed)

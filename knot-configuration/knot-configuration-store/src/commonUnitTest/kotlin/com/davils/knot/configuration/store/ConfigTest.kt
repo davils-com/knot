@@ -146,7 +146,7 @@ class ConfigTest : FunSpec({
                 val config = store.opened(SERVER_V2)
                 config.value.value.host shouldBe "old.example"
                 val text = storage.textOf(config(SERVER_YAML)).orEmpty()
-                text shouldContain "\$version: 2"
+                text shouldContain $$"$version: 2"
                 text shouldContain "host: old.example"
                 text shouldContain "# the server"
                 config.history().single().cause shouldBe ConfigChangeCause.Migrated
@@ -155,7 +155,7 @@ class ConfigTest : FunSpec({
 
         test("refuses a newer text by default and opens it read-only on request") {
             val storage = memoryStorage()
-            storage.put(config(SERVER_YAML), linesOf("\$version: 2", "port: $NEWER_PORT"))
+            storage.put(config(SERVER_YAML), linesOf($$"$version: 2", "port: $NEWER_PORT"))
             withStore(storage) { store ->
                 val tooNew = store.open(SERVER).shouldBeInstanceOf<Opening.TooNew>()
                 tooNew.stored shouldBe 2

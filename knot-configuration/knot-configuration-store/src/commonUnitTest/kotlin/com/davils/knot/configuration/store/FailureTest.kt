@@ -32,6 +32,7 @@ import com.davils.knot.configuration.store.fixture.state
 import com.davils.knot.configuration.store.fixture.textOf
 import com.davils.knot.configuration.store.fixture.valueOf
 import com.davils.knot.configuration.store.fixture.withStore
+import com.davils.knot.configuration.store.storage.Resource
 import com.davils.knot.configuration.store.storage.ResourceArea
 import com.davils.knot.configuration.store.storage.ResourceListing
 import com.davils.knot.configuration.store.storage.ResourceLocking
@@ -140,10 +141,10 @@ class FailureTest : FunSpec({
                         port = 2,
                     )
                 } shouldBe ConfigResult.Failed(SERVER_YAML, StorageFailure.Failed)
-                var journals = 0
+                val journals = mutableListOf<Resource>()
                 storage.writes = { resource ->
-                    if (resource == state(JOURNAL)) journals += 1
-                    FAILED.takeIf { resource == state(JOURNAL) && journals == 2 }
+                    if (resource == state(JOURNAL)) journals += resource
+                    FAILED.takeIf { resource == state(JOURNAL) && journals.size == 2 }
                 }
                 config.update { server ->
                     server.copy(
@@ -159,10 +160,10 @@ class FailureTest : FunSpec({
             val storage = seeded().withSeed()
             withStore(storage, block = { isWatching = false }) { store ->
                 val config = store.opened(SERVER)
-                var journals = 0
+                val journals = mutableListOf<Resource>()
                 storage.writes = { resource ->
-                    if (resource == state(JOURNAL)) journals += 1
-                    val isSecond = journals == 2
+                    if (resource == state(JOURNAL)) journals += resource
+                    val isSecond = journals.size == 2
                     val isMarker = resource == state(JOURNAL) && isSecond
                     val isUndo = resource == config(SERVER_YAML) && isSecond
                     FAILED.takeIf { isMarker || isUndo }

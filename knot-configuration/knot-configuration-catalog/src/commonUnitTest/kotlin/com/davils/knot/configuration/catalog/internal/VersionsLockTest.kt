@@ -49,10 +49,10 @@ private const val CRLF: String = "\r\n"
 
 private fun codesOf(text: String): List<ViolationCode> = VersionsLock.parse(text).problems.map(LockProblem::code)
 
-private fun paddedTo(length: Int): String = buildString {
+private fun longestLock(): String = buildString {
     append(HEADER)
-    while (this.length < length) {
-        val room = minOf(a = length - this.length, b = FILLER)
+    while (length < CatalogLimits.MAX_LOCK_SIZE) {
+        val room = minOf(a = CatalogLimits.MAX_LOCK_SIZE - length, b = FILLER)
         when (room == 1) {
             true -> append('\n')
             false -> append("#".padEnd(length = room - 1, padChar = 'x')).append('\n')
@@ -126,10 +126,10 @@ class VersionsLockTest : FunSpec({
 
     context("the limits") {
         test("take a lock of the longest length and refuse a longer one") {
-            val longest = paddedTo(CatalogLimits.MAX_LOCK_SIZE)
+            val longest = longestLock()
             longest.length shouldBe CatalogLimits.MAX_LOCK_SIZE
             codesOf(longest).shouldBeEmpty()
-            codesOf(longest + "#") shouldContainExactly listOf(CatalogViolationCodes.LOCK_TOO_LARGE)
+            codesOf("$longest#") shouldContainExactly listOf(CatalogViolationCodes.LOCK_TOO_LARGE)
         }
 
         test("take the most lines and refuse one more") {
@@ -147,7 +147,12 @@ class VersionsLockTest : FunSpec({
         test("report the most problems and stop after one more") {
             val most = List(CatalogLimits.MAX_LOCK_PROBLEMS) { "bad" }
             codesOf(lockOfLines(most)).size shouldBe CatalogLimits.MAX_LOCK_PROBLEMS
-            val past = codesOf(lockOfLines(most + "bad" + "bad"))
+            val lines = buildList {
+                addAll(most)
+                add("bad")
+                add("bad")
+            }
+            val past = codesOf(lockOfLines(lines))
             past.size shouldBe CatalogLimits.MAX_LOCK_PROBLEMS + 1
             past.last() shouldBe CatalogViolationCodes.LOCK_TOO_MANY_PROBLEMS
         }

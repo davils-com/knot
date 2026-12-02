@@ -30,7 +30,7 @@ import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 
-private const val DEFS: String = "\$defs"
+private const val DEFS: String = $$"$defs"
 private const val SERVER_NAME: String = "com.davils.knot.configuration.core.fixture.Server"
 private const val PROPERTIES: String = "properties"
 private const val DEFAULT: String = "default"

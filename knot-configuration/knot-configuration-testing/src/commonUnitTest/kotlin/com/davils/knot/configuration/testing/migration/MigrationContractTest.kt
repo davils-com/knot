@@ -59,10 +59,10 @@ private const val MINIMAL: String = "minimal"
 private const val CURRENT: String = "current"
 private const val SECOND: String = "second"
 private const val V1_TEXT: String = "address: example.com\nport: 81\n"
-private val V2_TEXT: String = listOf("\$version: 2", "host: example.com", "port: 81", "").joinToString("\n")
+private val V2_TEXT: String = listOf($$"$version: 2", "host: example.com", "port: 81", "").joinToString("\n")
 private const val SECRET_VALUE: String = "very-secret-password"
 private const val CHATTY_SAMPLES: Int = 30
-private val INCLUDING: String = listOf("\$include:", "  - other.yaml", "address: a", "").joinToString("\n")
+private val INCLUDING: String = listOf($$"$include:", "  - other.yaml", "address: a", "").joinToString("\n")
 private const val LONG: Int = 65
 private const val FIVE: Int = 5
 private const val THIRD: Int = 3
@@ -113,7 +113,7 @@ class MigrationContractTest : FunSpec({
         test("resolves the secrets of a sample with its resolvers") {
             val report = VAULT.shouldHonourMigrationContract {
                 secrets(fakeSecretResolver("vault") { secret(locator = "db", value = SECRET_VALUE) })
-                text(version = 1, name = "referenced", yaml = "password: \${vault:db}\n")
+                text(version = 1, name = "referenced", yaml = $$"password: ${vault:db}\n")
             }
             report.isPassed shouldBe true
             report.toString() shouldNotContain SECRET_VALUE
@@ -299,7 +299,7 @@ class MigrationContractTest : FunSpec({
                     text(version = 2, name = MINIMAL, yaml = V2_TEXT)
                     text(version = 0, name = "", yaml = V1_TEXT)
                     value(version = 1, name = "unencodable", value = "x", serializer = Unencodable)
-                    unknownKey = "\$probe"
+                    unknownKey = $$"$probe"
                 }
             }
             codesOf(refusal) shouldBe listOf(

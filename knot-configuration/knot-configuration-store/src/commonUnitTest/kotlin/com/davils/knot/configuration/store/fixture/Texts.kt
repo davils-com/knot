@@ -25,7 +25,6 @@ import com.davils.knot.configuration.store.storage.ConfigStorage
 import com.davils.knot.configuration.store.storage.Resource
 import com.davils.knot.configuration.store.storage.ResourceArea
 import com.davils.knot.configuration.store.storage.ResourceRead
-import com.davils.knot.configuration.store.storage.ResourceStamp
 import com.davils.knot.configuration.store.storage.ResourceWrite
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
@@ -44,9 +43,6 @@ internal suspend fun ConfigStorage.textOf(resource: Resource): String? =
 internal suspend fun ConfigStorage.put(resource: Resource, text: String) {
     write(resource = resource, text = text, ifUnchanged = null, isPrivate = false) shouldBe ResourceWrite.Written
 }
-
-internal suspend fun ConfigStorage.stampOf(resource: Resource): ResourceStamp =
-    (read(resource, MAX_SIZE) as? ResourceRead.Present)?.stamp ?: ResourceStamp.ABSENT
 
 internal fun <T> Opening<T>.opened(): Config<T> = shouldBeInstanceOf<Opening.Opened<T>>().config
 

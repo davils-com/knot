@@ -114,7 +114,14 @@ class ConfigResolverTest : FunSpec({
 
             resolvedOf(listOf(system, user, profile)).value.port shouldBe PROFILE_PORT
             resolvedOf(listOf(system, user, profile) + environment).value.port shouldBe ENVIRONMENT_PORT
-            val all = resolvedOf(overrides + listOf(system, user, profile) + environment)
+            val everything = buildList {
+                addAll(overrides)
+                add(system)
+                add(user)
+                add(profile)
+                addAll(environment)
+            }
+            val all = resolvedOf(everything)
             all.value.port shouldBe OVERRIDE_PORT
             all.value.host shouldBe "user"
             all.origins.originOf(PORT_POINTER) shouldBe ConfigOrigin.Override

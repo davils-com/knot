@@ -51,19 +51,19 @@ import io.kotest.property.Arb
 import io.kotest.property.arbitrary.string
 import io.kotest.property.checkAll
 
-private const val INCLUDE_TEXT: String = "\$include:"
+private const val INCLUDE_TEXT: String = $$"$include:"
 private const val HOST_A_TEXT: String = "host: a\n"
 private const val DATABASE_TEXT: String = "database"
 private const val SERVER_ID: String = "server"
 private const val HOST_TEXT: String = "host: "
 private const val LABELS_TEXT: String = "labels:"
 private const val HOST_A_TEXT_2: String = "host: a"
-private const val VERSION_1_TEXT: String = "\$version: 1"
+private const val VERSION_1_TEXT: String = $$"$version: 1"
 private const val PORT_1_TEXT: String = "port: 1"
 private const val HOST_B_TEXT: String = "host: b"
 
 private const val SMALL: Int = 32
-private const val VERSIONED: String = "\$version: 2\nhost: a\n"
+private const val VERSIONED: String = $$"$version: 2\nhost: a\n"
 
 private val ORIGIN: ConfigOrigin.Document = ConfigOrigin.Document(SERVER_TEXT, ConfigScope.User)
 private val VERSIONED_SERVER = configuration<Server>(SERVER_ID) {
@@ -78,7 +78,7 @@ class ConfigDocumentsTest : FunSpec({
     context("parse") {
         test("reads the content, the version and the includes of a text") {
             val text = linesOf(
-                "\$version: 2",
+                $$"$version: 2",
                 INCLUDE_TEXT,
                 "  - shared.yaml",
                 "  - path: db.yaml",
@@ -129,14 +129,14 @@ class ConfigDocumentsTest : FunSpec({
         test("refuses a text that holds no mapping, a malformed version or malformed includes") {
             val cases = mapOf(
                 "- a\n- b\n" to ConfigurationViolationCodes.NOT_A_MAPPING,
-                "\$version: zero\n" to ConfigurationViolationCodes.VERSION,
-                "\$version: 0\n" to ConfigurationViolationCodes.VERSION,
-                "\$include: shared.yaml\n" to ConfigurationViolationCodes.INCLUDE,
-                "\$include:\n  - [a]\n" to ConfigurationViolationCodes.INCLUDE,
+                $$"$version: zero\n" to ConfigurationViolationCodes.VERSION,
+                $$"$version: 0\n" to ConfigurationViolationCodes.VERSION,
+                $$"$include: shared.yaml\n" to ConfigurationViolationCodes.INCLUDE,
+                $$"$include:\n  - [a]\n" to ConfigurationViolationCodes.INCLUDE,
                 linesOf(INCLUDE_TEXT, "  - path: a", "    at: nopointer") to ConfigurationViolationCodes.INCLUDE,
                 linesOf(INCLUDE_TEXT, "  - path: a", "    optional: maybe") to ConfigurationViolationCodes.INCLUDE,
-                "\$include:\n  - at: /a\n" to ConfigurationViolationCodes.INCLUDE,
-                "\$include:\n  - ~\n" to ConfigurationViolationCodes.INCLUDE,
+                $$"$include:\n  - at: /a\n" to ConfigurationViolationCodes.INCLUDE,
+                $$"$include:\n  - ~\n" to ConfigurationViolationCodes.INCLUDE,
                 linesOf("a: 1", "---", "b: 2") to ConfigurationViolationCodes.TOO_LARGE,
             )
 
@@ -149,8 +149,8 @@ class ConfigDocumentsTest : FunSpec({
 
         test("takes as many includes as allowed and refuses one more") {
             val limited = configuration<Server>(SERVER_ID) { limits { maxIncludes = 2 } }
-            val atLimit = "\$include: [a.yaml, b.yaml]\n"
-            val beyond = "\$include: [a.yaml, b.yaml, c.yaml]\n"
+            val atLimit = $$"$include: [a.yaml, b.yaml]\n"
+            val beyond = $$"$include: [a.yaml, b.yaml, c.yaml]\n"
 
             documentOf(limited, atLimit).includes.size shouldBe 2
             failureOf(beyond, limited).diagnostics.single().code shouldBe ConfigurationViolationCodes.INCLUDE
@@ -225,11 +225,11 @@ class ConfigDocumentsTest : FunSpec({
         }
 
         test("adds the version to a text without one and keeps its includes") {
-            val document = documentOf(SERVER, "\$include: [a.yaml]\nhost: a\n")
+            val document = documentOf(SERVER, $$"$include: [a.yaml]\nhost: a\n")
             val plain = documentOf(SERVER, HOST_A_TEXT)
             val marked = documentOf(SERVER, "---\nhost: a\n")
 
-            textOf(SERVER, plain, plain.content) shouldBe "\$version: 1\nhost: a\n"
+            textOf(SERVER, plain, plain.content) shouldBe $$"$version: 1\nhost: a\n"
             textOf(
                 definition = SERVER,
                 document = document,
@@ -240,7 +240,7 @@ class ConfigDocumentsTest : FunSpec({
         }
 
         test("writes a new text when there is none") {
-            textOf(SERVER, null, documentOf(SERVER, HOST_A_TEXT).content) shouldBe "\$version: 1\nhost: a\n"
+            textOf(SERVER, null, documentOf(SERVER, HOST_A_TEXT).content) shouldBe $$"$version: 1\nhost: a\n"
         }
     }
 
@@ -253,7 +253,7 @@ class ConfigDocumentsTest : FunSpec({
                 ),
             )
 
-            template shouldContain "\$version: 1\n"
+            template shouldContain $$"$version: 1\n"
             template shouldContain "# The name the server answers to\nhost: localhost\n"
             template shouldContain "  # The user the server logs in as\n  user: app\n"
             template shouldContain "password: \"****\""
@@ -277,7 +277,7 @@ class ConfigDocumentsTest : FunSpec({
         test("leave out what cannot be derived") {
             val sealed = configuration<Drawing>("drawing")
 
-            templateOf(sealed) shouldBe "# Required, without a default: /shape\n\$version: 1\n"
+            templateOf(sealed) shouldBe $$"# Required, without a default: /shape\n$version: 1\n"
         }
     }
 
@@ -290,7 +290,7 @@ class ConfigDocumentsTest : FunSpec({
                 SERVER,
                 linesOf("%FUTURE directive", "---", HOST_A_TEXT_2),
             ).version shouldBe null
-            failureOf("\$version: ${ConfigurationLimits.MAX_VERSION + 1}\n").diagnostics.single().code shouldBe
+            failureOf($$"$version: $${ConfigurationLimits.MAX_VERSION + 1}\n").diagnostics.single().code shouldBe
                 ConfigurationViolationCodes.VERSION
         }
 
@@ -342,9 +342,9 @@ class ConfigDocumentsTest : FunSpec({
                     "shaped",
                 ),
             ) shouldBe
-                linesOf("# Required, without a default: /list, /map, /record, /letter", "\$version: 1", "optional: 3")
+                linesOf("# Required, without a default: /list, /map, /record, /letter", $$"$version: 1", "optional: 3")
             templateOf(configuration<Strict>("strict")) shouldBe
-                "# Required, without a default: /inner\n\$version: 1\n"
+                $$"# Required, without a default: /inner\n$version: 1\n"
         }
     }
 })

@@ -61,7 +61,7 @@ import kotlinx.coroutines.currentCoroutineContext
 private const val SECRETS_ROOT: String = "memory://secrets"
 
 private const val SERVER_YAML: String = "server.yaml"
-private const val REFERENCE: String = "\${env:DB_PASSWORD}"
+private const val REFERENCE: String = $$"${env:DB_PASSWORD}"
 private const val ITERATIONS: Int = 12
 private const val SECRET_SIZE: Long = 16L
 private const val MIN_LENGTH: Int = 8

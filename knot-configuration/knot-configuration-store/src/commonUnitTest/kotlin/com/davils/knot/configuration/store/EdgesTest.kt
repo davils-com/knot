@@ -208,7 +208,7 @@ class EdgesTest : FunSpec({
             val storage = FaultyStorage(memoryStorage())
             withStore(storage, block = { isWatching = false }) { store ->
                 val config = store.opened(SERVER)
-                storage.put(config(SERVER_YAML), linesOf("\$version: 9"))
+                storage.put(config(SERVER_YAML), linesOf($$"$version: 9"))
                 config.reload().shouldBeInstanceOf<ConfigResult.ReadOnly>()
                 storage.put(config(SERVER_YAML), linesOf("port: many"))
                 config.reload().shouldBeInstanceOf<ConfigResult.Rejected>()
@@ -241,11 +241,11 @@ class EdgesTest : FunSpec({
 
         test("stops following once it was downgraded") {
             val storage = memoryStorage()
-            storage.put(config(SERVER_YAML), linesOf("\$version: 2", "host: a.example"))
+            storage.put(config(SERVER_YAML), linesOf($$"$version: 2", "host: a.example"))
             withStore(storage) { store ->
                 val config = store.opened(SERVER_V2)
                 config.downgrade(1).shouldBeInstanceOf<ConfigResult.Applied>()
-                storage.put(config(SERVER_YAML), linesOf("\$version: 2", "host: b.example"))
+                storage.put(config(SERVER_YAML), linesOf($$"$version: 2", "host: b.example"))
                 delay(1.seconds)
                 config.value.value.host shouldBe "a.example"
                 config.reload().shouldBeInstanceOf<ConfigResult.Applied>()
@@ -334,7 +334,7 @@ class EdgesTest : FunSpec({
                 store.open(SERVER) { onCorrupt = OnCorrupt.Reset }.shouldBeInstanceOf<Opening.Corrupt>()
             }
             storage.isForcedReadOnly = null
-            storage.put(config(SERVER_YAML), linesOf("\$include:", "  - base.yaml"))
+            storage.put(config(SERVER_YAML), linesOf($$"$include:", "  - base.yaml"))
             storage.put(config(BASE_YAML), BROKEN)
             withStore(storage) { store ->
                 store.open(SERVER) { onCorrupt = OnCorrupt.Reset }.shouldBeInstanceOf<Opening.Corrupt>()

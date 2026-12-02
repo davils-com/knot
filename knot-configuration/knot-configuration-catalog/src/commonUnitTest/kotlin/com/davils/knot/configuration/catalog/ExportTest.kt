@@ -30,6 +30,7 @@ import com.davils.knot.configuration.catalog.fixture.Gateway
 import com.davils.knot.configuration.catalog.fixture.HOSTILE
 import com.davils.knot.configuration.catalog.fixture.HOSTILE_COMMENT
 import com.davils.knot.configuration.catalog.fixture.HOSTILE_DEFAULT
+import com.davils.knot.configuration.catalog.fixture.Mode
 import com.davils.knot.configuration.catalog.fixture.VAULT
 import com.davils.knot.configuration.catalog.fixture.Vault
 import com.davils.knot.configuration.catalog.fixture.hashOf
@@ -73,9 +74,10 @@ class ExportTest : FunSpec({
             val schema = export[CatalogPaths.schemaOf(GATEWAY_ID, 1)].orEmpty()
             hashOf(schema) shouldBe GOLDEN_SCHEMA_SHA256
             Json.parseToJsonElement(schema).toString() shouldBe GOLDEN_SCHEMA_COMPACT
+            schema shouldContain Mode.Safe.name
             schema.lines().take(
                 SCHEMA_HEAD,
-            ) shouldContainExactly listOf("{", """    "${'$'}defs": {""", """        "Gateway": {""")
+            ) shouldContainExactly listOf("{", $$"""    "$defs": {""", """        "Gateway": {""")
             export[CatalogPaths.documentationOf(GATEWAY_ID, 1)] shouldBe GOLDEN_DOCUMENTATION
             export[CatalogPaths.INDEX] shouldBe GOLDEN_INDEX
             export[CatalogPaths.LOCK] shouldBe GOLDEN_LOCK
@@ -156,7 +158,7 @@ class ExportTest : FunSpec({
             val schema = plan.export[HOSTILE_SCHEMA].orEmpty()
             isSafeToShow(schema.replace(oldValue = "\n", newValue = "")) shouldBe true
             val root = Json.parseToJsonElement(schema).jsonObject
-            val definitions = root.getValue("\$defs").jsonObject
+            val definitions = root.getValue($$"$defs").jsonObject
             val hostile = definitions.getValue("Hostile").jsonObject
             val properties = hostile.getValue("properties").jsonObject
             val note = properties.getValue("note").jsonObject

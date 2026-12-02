@@ -87,7 +87,7 @@ class UnwritableTextsTest : FunSpec({
             val content = yamlMapping { "host" to LONE }
 
             ConfigTexts.rendering(SERVER, null, content).shouldBeInstanceOf<TextRendering.Refused>()
-            ConfigTexts.rendering(SERVER, null, yamlMapping { "host" to "a" }).text shouldBe "\$version: 1\nhost: a\n"
+            ConfigTexts.rendering(SERVER, null, yamlMapping { "host" to "a" }).text shouldBe $$"$version: 1\nhost: a\n"
         }
 
         test("reject a plan, report a change of everything and hold everything") {

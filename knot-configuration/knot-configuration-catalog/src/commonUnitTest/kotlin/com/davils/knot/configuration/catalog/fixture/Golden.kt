@@ -19,8 +19,8 @@ package com.davils.knot.configuration.catalog.fixture
 internal fun lines(vararg lines: String): String = lines.joinToString(separator = "") { line -> line + "\n" }
 
 internal val GOLDEN_DEFAULTS: String = lines(
-    """# yaml-language-server: ${'$'}schema=./gateway.schema.json""",
-    """${'$'}version: 1""",
+    $$"""# yaml-language-server: $schema=./gateway.schema.json""",
+    $$"""$version: 1""",
     "# The name the gateway answers to",
     "host: localhost",
     "port: 8080",
@@ -85,7 +85,7 @@ internal val GOLDEN_INDEX: String = lines(
 
 internal val GOLDEN_LOCK: String = lines(
     "# The frozen versions of the configuration catalog: the SHA-256 of the normalized schema of every exported " +
-        """version, without description, title, examples, ${'$'}comment and deprecated.""",
+        $$"""version, without description, title, examples, $comment and deprecated.""",
     "# Each line reads <id> <version> <sha256>. A released version never changes; never edit this file.",
     "format 1",
     "gateway 1 $GOLDEN_SCHEMA_NORMALIZED_SHA256",
@@ -97,7 +97,7 @@ internal const val GOLDEN_SCHEMA_NORMALIZED_SHA256: String =
 internal const val GOLDEN_SCHEMA_SHA256: String = "1e49234bf6f888119c8316672b6039684e8ce71b4e9fbb44feda931f3c746c17"
 
 internal const val GOLDEN_SCHEMA_COMPACT: String =
-    """{"${'$'}defs":{"Gateway":{"properties":{"host":{"default":"localhost","desc""" +
+    $$"""{"$defs":{"Gateway":{"properties":{"host":{"default":"localhost","desc""" +
         """ription":"The name the gateway answers to","type":"string"},"mode":{"d""" +
         """efault":"Fast","enum":["Fast","Safe"]},"password":{"default":"****","t""" +
         """ype":"string","x-knot-secret":true},"port":{"default":8080,"maximum":2""" +
@@ -105,9 +105,9 @@ internal const val GOLDEN_SCHEMA_COMPACT: String =
         """art":true},"ratio":{"default":0.5,"type":"number"},"tags":{"default":[""" +
         """],"items":{"type":"string"},"type":"array"},"timeout":{"anyOf":[{"maxi""" +
         """mum":9223372036854775807,"minimum":-9223372036854775808,"type":"intege""" +
-        """r"},{"type":"null"}],"default":null},"upstream":{"${'$'}ref":"#/${'$'}defs/Upstr""" +
+        $$"""r"},{"type":"null"}],"default":null},"upstream":{"$ref":"#/$defs/Upstr""" +
         """eam","default":{"retries":3,"url":"https://example.org"}}},"type":"obj""" +
         """ect"},"Upstream":{"properties":{"retries":{"maximum":2147483647,"minim""" +
         """um":-2147483648,"type":"integer"},"url":{"type":"string"}},"type":"obj""" +
-        """ect"}},"${'$'}ref":"#/${'$'}defs/Gateway","${'$'}schema":"https://json-schema.org/dra""" +
+        $$"""ect"}},"$ref":"#/$defs/Gateway","$schema":"https://json-schema.org/dra""" +
         """ft/2020-12/schema"}"""

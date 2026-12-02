@@ -129,7 +129,7 @@ class UnwritableTest : FunSpec({
 
         test("refuses a downgrade whose text cannot be written") {
             val storage = memoryStorage()
-            val current = linesOf("\$version: 2", "host: a.example")
+            val current = linesOf($$"$version: 2", "host: a.example")
             storage.put(config(SERVER_YAML), current)
             withStore(storage, block = { isWatching = false }) { store ->
                 val config = store.opened(migrating(DOWNGRADED))

@@ -39,8 +39,8 @@ import kotlin.time.Duration.Companion.seconds
 
 private const val SERVER_YAML: String = "server.yaml"
 private const val HEAD_KEY: String = "config:c:server.yaml:h"
-private val OLD_TEXT: String = linesOf("\$version: 1", "port: 1", "host: old.example")
-private val NEW_TEXT: String = linesOf("\$version: 1", "port: 2", "host: new.example", "tags: [a, b]")
+private val OLD_TEXT: String = linesOf($$"$version: 1", "port: 1", "host: old.example")
+private val NEW_TEXT: String = linesOf($$"$version: 1", "port: 2", "host: new.example", "tags: [a, b]")
 
 private suspend fun ConfigStorage.read(name: String): ResourceRead = read(config(name), MAX_SIZE)
 
@@ -58,7 +58,7 @@ class KeyValueStorageTest : FunSpec({
             val keys = values.values.keys
                 .filter { key -> ":g:" in key }
                 .map { key -> key.substringAfterLast(':') }
-            keys shouldContainExactly listOf("\$24version", "port", "host", "tags")
+            keys shouldContainExactly listOf("$24version", "port", "host", "tags")
             val read = storage.read(SERVER_YAML).shouldBeInstanceOf<ResourceRead.Present>()
             read.stamp shouldBe ResourceStamp.of(NEW_TEXT)
             read.text shouldContain "port: 2"
@@ -288,7 +288,7 @@ class KeyValueStorageTest : FunSpec({
                 val job = async { storage.watch().firstOf(2) }
                 yield()
                 values.emit(KeyValueChange.Changed("config:c:server.yaml:g:x:port"))
-                values.emit(KeyValueChange.Changed("config:s:server${'$'}2Fjournal:h"))
+                values.emit(KeyValueChange.Changed("config:s:server$2Fjournal:h"))
                 values.emit(KeyValueChange.Changed("other:c:server.yaml:h"))
                 values.emit(KeyValueChange.Changed("config:c::h"))
                 values.emit(KeyValueChange.Changed(HEAD_KEY))

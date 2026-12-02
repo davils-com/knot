@@ -62,7 +62,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.currentCoroutineContext
 
 private const val LOCAL: String = "local"
-private const val INCLUDE: String = "\$include:"
+private const val INCLUDE: String = $$"$include:"
 private const val PORT_LINE: String = "port: 1"
 private const val SYSTEM_YAML: String = "system.yaml"
 private const val UI_YAML: String = "ui.yaml"
@@ -155,7 +155,7 @@ class VariantsTest : FunSpec({
                 }
             }
             val storage = memoryStorage()
-            storage.put(config(SERVER_YAML), linesOf("\$version: 2", PORT_LINE))
+            storage.put(config(SERVER_YAML), linesOf($$"$version: 2", PORT_LINE))
             withStore(storage) { store ->
                 val config = store.opened(failing)
                 config.downgrade(1).shouldBeInstanceOf<ConfigResult.Rejected>()

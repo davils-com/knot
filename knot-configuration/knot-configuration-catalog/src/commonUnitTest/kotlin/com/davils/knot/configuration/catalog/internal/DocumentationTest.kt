@@ -38,7 +38,7 @@ private fun schemaOf(text: String): JsonSchemaObject {
     return parsing.schema.shouldBeInstanceOf<JsonSchemaObject>()
 }
 
-private const val SHAPES: String = """
+private const val SHAPES: String = $$"""
 {
   "type": "object",
   "required": ["must"],
@@ -57,7 +57,7 @@ private const val SHAPES: String = """
     "odd": {"type": "array", "x-knot-merge": "other"},
     "flagged": {"type": "string", "x-knot-secret": true, "x-knot-requires-restart": true, "default": "hidden"}
   },
-  "${'$'}defs": {"Other": {"type": "string"}, "Open": true}
+  "$defs": {"Other": {"type": "string"}, "Open": true}
 }
 """
 
@@ -99,7 +99,7 @@ class DocumentationTest : FunSpec({
         }
 
         test("documents the root itself when its reference leads nowhere") {
-            val missing = Documentation.render(HEADER, schemaOf("""{"${'$'}ref": "#/${'$'}defs/Missing"}"""))
+            val missing = Documentation.render(HEADER, schemaOf($$"""{"$ref": "#/$defs/Missing"}"""))
             missing.lines() shouldContainInOrder listOf("## Properties", "", "Type: Missing")
         }
     }

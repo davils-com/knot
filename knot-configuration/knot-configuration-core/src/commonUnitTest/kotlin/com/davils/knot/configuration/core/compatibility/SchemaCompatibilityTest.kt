@@ -215,16 +215,16 @@ class SchemaCompatibilityTest : FunSpec({
         test("follows references into the definitions once, also when they recur") {
             val old = schemaOf(
                 linesOf(
-                    "\$ref: \"#/\$defs/node\"",
-                    "\$defs:",
-                    "  node: {type: object, properties: {next: {\$ref: \"#/\$defs/node\"}, name: {type: string}}}",
+                    $$"$ref: \"#/$defs/node\"",
+                    $$"$defs:",
+                    $$"  node: {type: object, properties: {next: {$ref: \"#/$defs/node\"}, name: {type: string}}}",
                 ),
             )
             val new = schemaOf(
                 linesOf(
-                    "\$ref: \"#/\$defs/node\"",
-                    "\$defs:",
-                    "  node: {type: object, properties: {next: {\$ref: \"#/\$defs/node\"}, name: {type: integer}}}",
+                    $$"$ref: \"#/$defs/node\"",
+                    $$"$defs:",
+                    $$"  node: {type: object, properties: {next: {$ref: \"#/$defs/node\"}, name: {type: integer}}}",
                 ),
             )
 
@@ -233,7 +233,7 @@ class SchemaCompatibilityTest : FunSpec({
                 .changes
                 .single()
                 .pointer shouldBe JsonPointer.of("name")
-            kindsOf(old = property("\$ref: \"#/unknown\""), new = property("\$ref: \"#/unknown\"")).shouldBeEmpty()
+            kindsOf(old = property($$"$ref: \"#/unknown\""), new = property($$"$ref: \"#/unknown\"")).shouldBeEmpty()
             kindsOf(old = property("true"), new = property(STRING)) shouldBe listOf(SchemaChangeKind.TypeChanged)
         }
     }
@@ -337,7 +337,7 @@ class SchemaCompatibilityTest : FunSpec({
             val anything = property("true")
             val map = property(TYPE_OBJECT_TEXT, "additionalProperties: {type: string}")
             val choice = property("anyOf: [{type: string}, {type: integer}]")
-            val missing = property("\$ref: \"#/\$defs/missing\"")
+            val missing = property($$"$ref: \"#/$defs/missing\"")
             val untagged = property("oneOf: [{type: object}, true]")
 
             kindsOf(old = property(STRING), new = anything) shouldBe listOf(SchemaChangeKind.TypeWidened)

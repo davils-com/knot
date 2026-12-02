@@ -57,7 +57,7 @@ private const val HOST_A_TEXT: String = "host: a\n"
 private val COMMENTED: String = linesOf("# The server", "host: a.example # where it lives", "", "port: 1 # the port")
 private const val SYSTEM_TEXT: String = "system.yaml"
 private const val PASSWORD: String = "hunter2-secret"
-private const val REFERENCE: String = "\${env:DB_PASSWORD}"
+private const val REFERENCE: String = $$"${env:DB_PASSWORD}"
 private val SECRET_TEXT: String = linesOf(
     "tokens:",
     "  - $REFERENCE",
@@ -87,7 +87,7 @@ class ConfigPlannerTest : FunSpec({
 
             val write = plan.writes.single()
             write.text shouldBe linesOf(
-                "\$version: 1",
+                $$"$version: 1",
                 "# The server",
                 "host: b.example # where it lives",
                 "",
@@ -179,7 +179,7 @@ class ConfigPlannerTest : FunSpec({
             val plan = SERVER.planner().update(resolution, ConfigScope.User, after)
 
             plan.writes.single().index shouldBe 0
-            plan.writes.single().text shouldBe "\$version: 1\npool: 3\n"
+            plan.writes.single().text shouldBe $$"$version: 1\npool: 3\n"
         }
 
         test("writes a new text for a layer that was never read") {
@@ -192,7 +192,7 @@ class ConfigPlannerTest : FunSpec({
 
             val plan = SERVER.planner().update(resolution, ConfigScope.User, resolution.value.copy(host = "b"))
 
-            plan.writes.single().text shouldBe "\$version: 1\nhost: b\n"
+            plan.writes.single().text shouldBe $$"$version: 1\nhost: b\n"
         }
 
         test("is rejected when no layer of the scope can hold a value") {
@@ -293,7 +293,7 @@ class ConfigPlannerTest : FunSpec({
             val plan = SERVER.planner().reset(resolution.origins, ConfigScope.User, HOST_POINTER)
             val nothing = SERVER.planner().reset(resolution.origins, ConfigScope.User, JsonPointer.of("mode"))
 
-            plan.writes.single().text shouldBe "\$version: 1\nport: 1\n"
+            plan.writes.single().text shouldBe $$"$version: 1\nport: 1\n"
             plan.changed shouldContainExactly listOf(HOST_POINTER)
             nothing.isEmpty shouldBe true
             nothing.changed.shouldBeEmpty()
@@ -309,10 +309,15 @@ class ConfigPlannerTest : FunSpec({
             val variables = environmentOf(mapOf(APP_PORT_TEXT to "1"))
             val layers = listOf(system) + ConfigLayers.environment(SERVER, "APP", variables).layers
             val resolution = resolvedOf(SERVER, layers)
+            val dropped = buildList {
+                addAll(resolution.unknown)
+                add(PORT_POINTER)
+                add(HOST_POINTER)
+            }
 
-            val plan = SERVER.planner().drop(resolution.origins, resolution.unknown + PORT_POINTER + HOST_POINTER)
+            val plan = SERVER.planner().drop(resolution.origins, dropped)
 
-            plan.writes.single().text shouldBe "\$version: 1\n"
+            plan.writes.single().text shouldBe $$"$version: 1\n"
             plan.changed shouldContainExactly listOf(JsonPointer.of("hots"))
             SERVER.planner().toString() shouldContain "isDefaultElided=true"
         }
@@ -329,7 +334,8 @@ class ConfigPlannerTest : FunSpec({
                 )
             }
             val root = layerOf(SERVER, HOST_A_TEXT)
-            val profile = layerOf(definition = SERVER, text = "mode: Safe\n", name = "server.dev.yaml").let { layer ->
+            val safe = "mode: ${Mode.Safe.name}\n"
+            val profile = layerOf(definition = SERVER, text = safe, name = "server.dev.yaml").let { layer ->
                 ConfigLayer(
                     origin = layer.origin,
                     role = LayerRole.Profile,
@@ -347,7 +353,7 @@ class ConfigPlannerTest : FunSpec({
             val plan = SERVER.planner().update(resolution, ConfigScope.User, after)
 
             plan.writes.map { write -> write.index } shouldContainExactly listOf(1, 2)
-            plan.writes.first().text shouldBe linesOf("\$version: 1", "host: a", "port: 9999", "isSecure: true")
+            plan.writes.first().text shouldBe linesOf($$"$version: 1", "host: a", "port: 9999", "isSecure: true")
         }
 
         test("leaves a value out that equals what lies beneath, even when a later layer set it") {
@@ -378,7 +384,7 @@ class ConfigPlannerTest : FunSpec({
 
             val plan = SERVER.planner().drop(resolution.origins, resolution.unknown)
 
-            plan.writes.single().text shouldBe "\$version: 1\nhost: b\n"
+            plan.writes.single().text shouldBe $$"$version: 1\nhost: b\n"
         }
     }
 })

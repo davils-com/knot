@@ -82,7 +82,7 @@ class SectionsTest : FunSpec({
 
         test("writes the whole text anew when its edit cannot be applied") {
             val text = sections.replace(
-                linesOf("editor:", "  font: serif", "window:", "  \$version: 1"),
+                linesOf("editor:", "  font: serif", "window:", $$"  $version: 1"),
                 WINDOW_AT,
                 SECTION,
             )

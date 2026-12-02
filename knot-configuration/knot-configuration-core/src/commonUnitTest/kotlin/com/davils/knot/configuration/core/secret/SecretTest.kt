@@ -65,27 +65,27 @@ class SecretTest : FunSpec({
 
     context("a reference") {
         test("reads a scheme and a locator and writes them back") {
-            val written = "\${env:$VARIABLE}"
+            val written = $$"${env:$$VARIABLE}"
             val reference = SecretReference.parseOrNull(written).shouldNotBeNull()
 
             reference shouldBe SecretReference(scheme = "env", locator = VARIABLE)
             reference.text shouldBe written
             reference.toString() shouldBe written
             reference.hashCode() shouldBe SecretReference(scheme = "env", locator = VARIABLE).hashCode()
-            SecretReference.parseOrNull("\${env:a:b}")?.locator shouldBe "a:b"
+            SecretReference.parseOrNull($$"${env:a:b}")?.locator shouldBe "a:b"
         }
 
         test("is refused for malformed text") {
             val texts = listOf(
                 "",
                 "env:X",
-                "\${env:X",
-                "\${:X}",
-                "\${env:}",
-                "\${Env:X}",
-                "\${env}",
-                "\${env:a}b}",
-                "\${env:" + "x".repeat(ConfigurationLimits.MAX_REFERENCE_LENGTH) + "}",
+                $$"${env:X",
+                $$"${:X}",
+                $$"${env:}",
+                $$"${Env:X}",
+                $$"${env}",
+                $$"${env:a}b}",
+                $$"${env:" + "x".repeat(ConfigurationLimits.MAX_REFERENCE_LENGTH) + "}",
             )
 
             texts.forEach { text -> SecretReference.parseOrNull(text).shouldBeNull() }

@@ -51,7 +51,7 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
 private const val PASSWORD: String = "hunter2-secret"
-private const val REFERENCE: String = "\${env:DB_PASSWORD}"
+private const val REFERENCE: String = $$"${env:DB_PASSWORD}"
 private const val VAULT: String = "vault"
 private const val LOCATOR: String = "db"
 
@@ -93,7 +93,7 @@ class SecretReferencesTest : FunSpec({
             val vault = FakeSecrets(VAULT, mapOf(LOCATOR to PASSWORD), lease = 2.minutes)
             val resolver = SERVER.resolver { secrets(vault) }
 
-            val resolution = resolver.resolve(listOf(layerOf(SERVER, "database:\n  password: \${vault:db}\n")))
+            val resolution = resolver.resolve(listOf(layerOf(SERVER, $$"database:\n  password: ${vault:db}\n")))
 
             resolution.shouldBeInstanceOf<Resolution.Resolved<Server>>().leases shouldContainExactly
                 mapOf(PASSWORD_POINTER to 2.minutes)
@@ -112,10 +112,10 @@ class SecretReferencesTest : FunSpec({
             val vault = FakeSecrets(VAULT, mapOf(LOCATOR to PASSWORD))
             val resolver = SERVER.resolver { secrets(vault) }
             val texts = listOf(
-                "database:\n  password: \${file:db}\n",
-                "database:\n  password: \${vault:missing}\n",
-                "database:\n  password: \${vault:${FakeSecrets.BROKEN}}\n",
-                "database:\n  password: \${vault:${FakeSecrets.FAILING}}\n",
+                $$"database:\n  password: ${file:db}\n",
+                $$"database:\n  password: ${vault:missing}\n",
+                $$"database:\n  password: ${vault:$${FakeSecrets.BROKEN}}\n",
+                $$"database:\n  password: ${vault:$${FakeSecrets.FAILING}}\n",
             )
 
             texts.forEach { text ->
@@ -134,7 +134,7 @@ class SecretReferencesTest : FunSpec({
                 secretTimeout = 1.seconds
             }
 
-            val resolution = resolver.resolve(listOf(layerOf(SERVER, "database:\n  password: \${vault:db}\n")))
+            val resolution = resolver.resolve(listOf(layerOf(SERVER, $$"database:\n  password: ${vault:db}\n")))
 
             codesOf(resolution) shouldContainExactly listOf(ConfigurationViolationCodes.UNRESOLVED_REFERENCE)
         }
@@ -151,7 +151,7 @@ class SecretReferencesTest : FunSpec({
 
         test("is resolved up to the limit and the rest are refused") {
             val atLimit = "tokens:\n" + "  - $REFERENCE\n".repeat(ConfigurationLimits.MAX_SECRET_REFERENCES)
-            val beyond = atLimit + "  - $REFERENCE\n"
+            val beyond = "$atLimit  - $REFERENCE\n"
 
             resolve(atLimit).shouldBeInstanceOf<Resolution.Resolved<Server>>()
             codesOf(resolve(beyond)) shouldContainExactly listOf(ConfigurationViolationCodes.TOO_MANY)
@@ -193,13 +193,13 @@ class SecretReferencesTest : FunSpec({
             checkAll(Arb.list(Arb.string(minSize = 8, maxSize = 24), range = 1..4)) { values ->
                 val variables = values.mapIndexed { index, value -> "S$index" to "secret-$value" }.toMap()
                 val resolver = SERVER.resolver { secrets(environmentSecrets(environmentOf(variables))) }
-                val tokens = variables.keys.joinToString(separator = "") { name -> "  - \${env:$name}\n" }
-                val keys = variables.keys.joinToString(separator = "") { name -> "  $name: \${env:$name}\n" }
+                val tokens = variables.keys.joinToString(separator = "") { name -> $$"  - ${env:$$name}\n" }
+                val keys = variables.keys.joinToString(separator = "") { name -> $$"  $$name: ${env:$$name}\n" }
                 val text = linesOf(
                     "tokens:",
                     "${tokens}keys:",
                     "${keys}database:",
-                    "  password: \${env:S0}",
+                    $$"  password: ${env:S0}",
                     "port: 0x",
                 )
 

@@ -27,7 +27,6 @@ import com.davils.knot.configuration.store.storage.StorageFailure
 import com.davils.knot.configuration.testing.ContractViolation
 import com.davils.knot.configuration.testing.fixture.BlindStorage
 import com.davils.knot.configuration.testing.storage.StorageContract
-import com.davils.knot.configuration.testing.storage.StorageFixture
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
@@ -76,7 +75,7 @@ class InternalsTest : FunSpec({
 
     context("a storage that reports no change") {
         test("breaks the checks of the watch") {
-            val checks = StorageContract(StorageFixture { test -> test(BlindStorage()) }).checks()
+            val checks = StorageContract(fixture = { test -> test(BlindStorage()) }).checks()
             val watching = checks.filter { check -> check.group == "watching" }
             watching.size shouldBe 2
             watching.forEach { check -> shouldThrow<ContractViolation> { check.run() } }

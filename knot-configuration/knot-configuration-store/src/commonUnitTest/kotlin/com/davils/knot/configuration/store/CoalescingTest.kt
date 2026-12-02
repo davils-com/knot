@@ -28,6 +28,7 @@ import com.davils.knot.configuration.store.fixture.put
 import com.davils.knot.configuration.store.fixture.recorderOf
 import com.davils.knot.configuration.store.fixture.textOf
 import com.davils.knot.configuration.store.fixture.withStore
+import com.davils.knot.configuration.store.storage.Resource
 import com.davils.knot.configuration.store.storage.ResourceWrite
 import com.davils.knot.configuration.store.storage.StorageFailure
 import com.davils.knot.configuration.store.storage.memoryStorage
@@ -142,10 +143,10 @@ class CoalescingTest : FunSpec({
             val storage = FaultyStorage(memoryStorage())
             withStore(storage, block = { isWatching = false }) { store ->
                 val config = store.opened(SERVER) { coalescing { debounce = 1.seconds } }
-                var failures = 1
+                val failed = mutableListOf<Resource>()
                 storage.writes = { resource ->
-                    val isAffected = resource == config(SERVER_YAML) && failures > 0
-                    if (isAffected) failures -= 1
+                    val isAffected = resource == config(SERVER_YAML) && failed.isEmpty()
+                    if (isAffected) failed += resource
                     onlyWhen(isAffected = isAffected, result = FAILED)
                 }
                 config.update { server -> server.copy(port = 1) }

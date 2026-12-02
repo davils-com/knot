@@ -43,7 +43,7 @@ import io.kotest.property.arbitrary.alphanumeric
 import io.kotest.property.arbitrary.string
 import io.kotest.property.checkAll
 
-private const val SERVER_DEFINITION: String = "\$defs"
+private const val SERVER_DEFINITION: String = $$"$defs"
 private const val PROPERTIES: String = "properties"
 private const val SECRET_KEYWORD: String = "x-knot-secret"
 

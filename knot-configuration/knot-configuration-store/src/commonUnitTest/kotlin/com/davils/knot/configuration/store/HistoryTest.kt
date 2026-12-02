@@ -211,12 +211,12 @@ class HistoryTest : FunSpec({
     context("downgrades") {
         test("migrate the texts down along reversible migrations and retire the configuration") {
             val storage = memoryStorage()
-            storage.put(config(SERVER_YAML), linesOf("\$version: 2", "host: new.example"))
+            storage.put(config(SERVER_YAML), linesOf($$"$version: 2", "host: new.example"))
             withStore(storage) { store ->
                 val config = store.opened(SERVER_V2)
                 config.downgrade(1).shouldBeInstanceOf<ConfigResult.Applied>()
                 val text = storage.textOf(config(SERVER_YAML)).orEmpty()
-                text shouldContain "\$version: 1"
+                text shouldContain $$"$version: 1"
                 text shouldContain "address: new.example"
                 text shouldNotContain "host:"
                 config.isWritable shouldBe false

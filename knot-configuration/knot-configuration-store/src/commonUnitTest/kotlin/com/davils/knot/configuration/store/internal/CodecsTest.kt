@@ -58,11 +58,11 @@ class CodecsTest : FunSpec({
                 escaped.all { character -> character.isLetterOrDigit() || character in ".-_$" } shouldBe true
                 KeyCodec.unescaped(escaped) shouldBe text
             }
-            KeyCodec.escaped("a:b/\$") shouldBe "a$3Ab$2F$24"
+            KeyCodec.escaped("a:b/$") shouldBe "a$3Ab$2F$24"
         }
 
         test("refuse a broken escape and a character outside the grammar") {
-            listOf("a$", "a$4", "a\$G1", "a/b", "ä").forEach { text -> KeyCodec.unescaped(text) shouldBe null }
+            listOf("a$", "a$4", $$"a$G1", "a/b", "ä").forEach { text -> KeyCodec.unescaped(text) shouldBe null }
         }
 
         test("take a prefix of the grammar of at most the most characters") {

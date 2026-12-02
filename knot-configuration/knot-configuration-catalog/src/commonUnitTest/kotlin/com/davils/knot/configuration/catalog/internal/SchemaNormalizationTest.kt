@@ -23,9 +23,9 @@ import kotlinx.serialization.json.JsonElement
 
 private fun jsonOf(text: String): JsonElement = Json.parseToJsonElement(text)
 
-private const val ANNOTATED: String = """
+private const val ANNOTATED: String = $$"""
 {
-  "title": "t", "description": "d", "examples": [1], "${'$'}comment": "c", "deprecated": true,
+  "title": "t", "description": "d", "examples": [1], "$comment": "c", "deprecated": true,
   "type": "object",
   "default": {"description": "kept", "title": "kept"},
   "const": {"title": "kept"},
@@ -33,17 +33,17 @@ private const val ANNOTATED: String = """
   "x-knot-merge": {"description": "kept"},
   "properties": {"description": {"type": "string", "description": "gone"}, "title": true},
   "patternProperties": {"^a": {"title": "gone"}},
-  "${'$'}defs": {"Inner": {"description": "gone", "minimum": 1}},
+  "$defs": {"Inner": {"description": "gone", "minimum": 1}},
   "dependentSchemas": {"a": {"title": "gone"}},
   "allOf": [{"description": "gone"}, true],
   "items": {"description": "gone", "items": {"title": "gone"}},
-  "not": {"${'$'}comment": "gone"},
+  "not": {"$comment": "gone"},
   "anyOf": "not a list",
   "definitions": "not a map"
 }
 """
 
-private const val NORMALIZED: String = """
+private const val NORMALIZED: String = $$"""
 {
   "type": "object",
   "default": {"description": "kept", "title": "kept"},
@@ -52,7 +52,7 @@ private const val NORMALIZED: String = """
   "x-knot-merge": {"description": "kept"},
   "properties": {"description": {"type": "string"}, "title": true},
   "patternProperties": {"^a": {}},
-  "${'$'}defs": {"Inner": {"minimum": 1}},
+  "$defs": {"Inner": {"minimum": 1}},
   "dependentSchemas": {"a": {}},
   "allOf": [{}, true],
   "items": {"items": {}},

@@ -24,7 +24,7 @@ import kotlinx.serialization.descriptors.PrimitiveKind
 class InlineShapesTest : FunSpec({
     context("an inline value class") {
         test("is seen through to the value it wraps") {
-            val descriptor = InlineShapesTest.Label.serializer().descriptor
+            val descriptor = Label.serializer().descriptor
 
             Shapes.unwrapped(descriptor).kind shouldBe PrimitiveKind.STRING
             Shapes.kindOf(descriptor) shouldBe Shapes.Kind.Leaf

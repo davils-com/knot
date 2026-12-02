@@ -63,7 +63,7 @@ import kotlin.time.Duration.Companion.seconds
 private const val WINDOW_KEY: String = "window"
 private const val PORT_LINE: String = "port: 1"
 private const val SYSTEM_YAML: String = "system.yaml"
-private const val VERSION_TWO: String = "\$version: 2"
+private const val VERSION_TWO: String = $$"$version: 2"
 private const val A_YAML: String = "a.yaml"
 
 private const val SERVER_YAML: String = "server.yaml"

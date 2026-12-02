@@ -20,7 +20,6 @@ import com.davils.knot.configuration.store.storage.KeyValueChange
 import com.davils.knot.configuration.store.storage.KeyValueListing
 import com.davils.knot.configuration.store.storage.KeyValueRead
 import com.davils.knot.configuration.store.storage.KeyValueStore
-import com.davils.knot.configuration.store.storage.ResourceLock
 import com.davils.knot.configuration.store.storage.ResourceLocking
 import com.davils.knot.configuration.store.storage.StorageFailure
 import com.davils.kore.core.concurrency.OnceFlag
@@ -89,7 +88,7 @@ internal class FakeKeyValueStore(
         val isLocked = mutex.tryLock() || withTimeoutOrNull(timeout) { mutex.lock() } != null
         if (!isLocked) return ResourceLocking.Failed(StorageFailure.Locked)
         val once = OnceFlag()
-        return ResourceLocking.Locked(ResourceLock { if (once.trySet()) mutex.unlock() })
+        return ResourceLocking.Locked { if (once.trySet()) mutex.unlock() }
     }
 
     override fun changes(): Flow<KeyValueChange> = events

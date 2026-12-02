@@ -53,7 +53,7 @@ private val NEW: Server = Server(host = NEW_HOST, port = NEW_PORT)
 private val JOURNAL = state("server/journal")
 
 private suspend fun seeded(storage: ConfigStorage) {
-    storage.put(config(SERVER_YAML), linesOf("\$include:", "  - $BASE_YAML", "host: $OLD_HOST"))
+    storage.put(config(SERVER_YAML), linesOf($$"$include:", "  - $BASE_YAML", "host: $OLD_HOST"))
     storage.put(config(BASE_YAML), linesOf("port: 1"))
 }
 

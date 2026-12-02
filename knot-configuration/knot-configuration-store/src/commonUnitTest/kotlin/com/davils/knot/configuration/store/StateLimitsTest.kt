@@ -54,7 +54,7 @@ private const val LABEL: String = "keep"
 
 private suspend fun seeded(): ConfigStorage {
     val storage = memoryStorage()
-    storage.put(config(SERVER_YAML), linesOf("\$version: 1", "port: 1"))
+    storage.put(config(SERVER_YAML), linesOf($$"$version: 1", "port: 1"))
     return storage
 }
 
