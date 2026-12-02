@@ -64,8 +64,7 @@ class RecordingRuntime : ShutdownRuntime {
 
     fun crash(cause: Throwable) {
         val thread = Thread.currentThread()
-        val current = handler
-        if (current == null) return reportUncaught(thread, cause)
+        val current = handler ?: return reportUncaught(thread, cause)
         current.uncaughtException(thread, cause)
     }
 

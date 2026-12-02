@@ -23,7 +23,6 @@ import com.davils.knot.shutdown.process.FatalErrorPolicy
 import com.davils.knot.shutdown.process.ProcessInstallation
 import com.davils.knot.shutdown.process.install
 import com.davils.knot.shutdown.shutdown
-import com.davils.knot.shutdown.task.ShutdownContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -52,7 +51,7 @@ fun main(arguments: Array<String>) {
 private fun probeShutdown(scenario: Scenario): Shutdown = shutdown(probeScope()) {
     gracePeriod = scenario.gracePeriod
     announce { task("announce") { action { mark(ANNOUNCED) } } }
-    release { task("release") { action { release(scenario) } } }
+    release { task("release") { action { releaseFor(scenario) } } }
 }
 
 private fun probeScope(): CoroutineScope = CoroutineScope(Executors.newCachedThreadPool().asCoroutineDispatcher())
@@ -62,8 +61,8 @@ private fun installationOf(shutdown: Shutdown): ProcessInstallation = shutdown.i
     escalation = Escalation.Halt(after = 500.milliseconds, exitCode = ExitCode(HALT_CODE))
 }
 
-private suspend fun ShutdownContext.release(scenario: Scenario) {
-    if (scenario == Scenario.Hang) withContext(NonCancellable) { delay(WAIT_MILLIS) }
+private suspend fun releaseFor(scenario: Scenario) {
+    if (scenario == Scenario.Hang) withContext(NonCancellable) { delay(WAIT_MILLIS.milliseconds) }
     check(scenario != Scenario.FailedExit) { BROKEN }
     mark(RELEASED)
 }
@@ -100,6 +99,6 @@ private fun crash() {
 }
 
 private fun mark(line: String) {
-    System.out.println(line)
+    println(line)
     System.out.flush()
 }

@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalKotest::class)
-
 package com.davils.knot.shutdown
 
 import com.davils.knot.shutdown.fixture.RecordingTracer
@@ -26,7 +24,6 @@ import com.davils.knot.shutdown.fixture.withScope
 import com.davils.kollect.core.meterRegistry
 import com.davils.konfetti.testing.EventRecorder
 import com.davils.konfetti.testing.testEventBus
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf

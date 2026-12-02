@@ -19,6 +19,7 @@ package com.davils.knot.shutdown.process
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
+import kotlinx.coroutines.runInterruptible
 import java.io.ByteArrayOutputStream
 import java.io.PrintStream
 import java.util.concurrent.CountDownLatch
@@ -45,7 +46,9 @@ class JvmShutdownRuntimeTest : FunSpec({
         runtime.schedule(NAME, 1.milliseconds) { ran.countDown() }
         val cancelled = runtime.schedule(NAME, 1.minutes) { error(BROKEN) }
 
-        ran.await(WAIT_SECONDS, TimeUnit.SECONDS) shouldBe true
+        val hasRun = runInterruptible { ran.await(WAIT_SECONDS, TimeUnit.SECONDS) }
+
+        hasRun shouldBe true
         cancelled.close()
     }
 

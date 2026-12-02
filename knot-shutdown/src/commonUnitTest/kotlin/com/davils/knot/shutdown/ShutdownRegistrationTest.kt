@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalKotest::class)
-
 package com.davils.knot.shutdown
 
 import com.davils.knot.shutdown.fixture.Journal
@@ -23,7 +21,6 @@ import com.davils.knot.shutdown.fixture.virtualShutdown
 import com.davils.knot.shutdown.task.ShutdownTaskName
 import com.davils.kore.core.validation.report.ValidationException
 import io.kotest.assertions.throwables.shouldThrow
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf

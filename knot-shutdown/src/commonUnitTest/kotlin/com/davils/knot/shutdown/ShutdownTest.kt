@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalKotest::class)
-
 package com.davils.knot.shutdown
 
 import com.davils.knot.shutdown.exit.ExitCode
@@ -25,7 +23,6 @@ import com.davils.knot.shutdown.fixture.STARTED_AT
 import com.davils.knot.shutdown.fixture.virtualShutdown
 import com.davils.knot.shutdown.report.TaskOutcome
 import com.davils.knot.shutdown.task.ShutdownContext
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.core.test.testCoroutineScheduler
 import io.kotest.matchers.shouldBe
@@ -243,8 +240,9 @@ class ShutdownTest : FunSpec({
     context("closing") {
         test("closes a resource in its phase") {
             val journal = Journal()
+            val resource = AutoCloseable { journal.write("closed") }
             val shutdown = virtualShutdown {
-                release { closing("resource", AutoCloseable { journal.write("closed") }) }
+                release { closing("resource", resource) }
             }
 
             shutdown.initiate().isClean shouldBe true

@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalKotest::class)
-
 package com.davils.knot.shutdown
 
 import com.davils.knot.shutdown.fixture.RecordingTransport
@@ -26,7 +24,6 @@ import com.davils.kollect.core.export.DropReason
 import com.davils.kollect.core.export.metricExporter
 import com.davils.kollect.core.meterRegistry
 import com.davils.kollect.core.otlp.resource
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.longs.shouldBeGreaterThan
 import io.kotest.matchers.shouldBe

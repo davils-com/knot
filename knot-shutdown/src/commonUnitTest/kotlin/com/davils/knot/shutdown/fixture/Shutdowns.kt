@@ -14,15 +14,12 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalKotest::class)
-
 package com.davils.knot.shutdown.fixture
 
 import com.davils.knot.shutdown.Shutdown
 import com.davils.knot.shutdown.ShutdownBuilder
 import com.davils.knot.shutdown.shutdown
 import com.davils.kore.testing.TestClock
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.test.TestScope
 import io.kotest.core.test.testCoroutineScheduler
 import kotlin.time.Instant
