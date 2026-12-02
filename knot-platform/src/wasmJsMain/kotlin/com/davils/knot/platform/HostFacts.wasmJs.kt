@@ -33,7 +33,7 @@ private val mobileFlags: Map<Int, Boolean> = mapOf(TRUE to true, FALSE to false)
 internal actual fun observedHostProbe(): HostProbe = hostProbe { observe() }
 
 internal actual suspend fun observedHighEntropyProbe(): HostProbe {
-    val hints = highEntropyHints()?.await<JsAny?>()
+    val hints = highEntropyHints()?.await()
     return hostProbe {
         observe()
         clientHintsArchitecture = hints?.let { found -> hintOf(found, ARCHITECTURE_HINT) }

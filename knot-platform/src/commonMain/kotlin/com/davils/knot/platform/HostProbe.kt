@@ -254,7 +254,11 @@ public class HostProbe internal constructor(builder: HostProbeBuilder) {
             value?.takeIf { flag -> flag || name == MOBILE_NAME }?.let { flag -> "$name=$flag" }
         }
         val shownProcess = listOfNotNull(processId?.let { id -> "processId=$id" })
-        val shown = shownFlags + shownProcess + shownTexts
+        val shown = buildList {
+            addAll(shownFlags)
+            addAll(shownProcess)
+            addAll(shownTexts)
+        }
         return shown.joinToString(prefix = "HostProbe(", postfix = ")")
     }
 
