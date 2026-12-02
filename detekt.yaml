@@ -144,24 +144,11 @@ style:
     active: true
     excludes:
       - '**/schema/EnvironmentSchema.kt'
-  # A public class may not be a data class (ForbiddenPublicDataClass), so a public holder of a value writes equals,
-  # hashCode and toString by hand, which this rule takes for a class without functionality.
+  # A public class may not be a data class (ForbiddenPublicDataClass), so a holder of values declares them in its
+  # constructor and writes equals, hashCode and toString by hand, which this rule takes for a class without
+  # functionality.
   UseDataClass:
-    active: true
-    excludes:
-      - '**/report/*.kt'
-      - '**/exit/*.kt'
-      - '**/*Event.kt'
-      - '**/*Reason.kt'
-      - '**/*State.kt'
-      - '**/*Refusal.kt'
-      - '**/process/Escalation.kt'
-      - '**/process/FatalErrorPolicy.kt'
-      - '**/*Metrics.kt'
-      - '**/*Report.kt'
-      - '**/failure/UnexpectedFailure.kt'
-      - '**/render/RenderOptions.kt'
-      - '**/platform/HostProbe.kt'
+    active: false
   # The compiler rejects an explicit Unit return type as redundant under warnings as errors.
   OptionalUnit:
     active: false
