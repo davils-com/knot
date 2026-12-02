@@ -178,7 +178,7 @@ public class ShutdownConfiguration internal constructor(builder: ShutdownBuilder
             warn(::taskTimeout, EXCEEDS_GRACE_MESSAGE, ShutdownViolationCodes.TIMEOUT_EXCEEDS_GRACE)
         }
         val exceeding = tasks.filter { task -> task.timeout.orZero() > gracePeriod }
-        each(::tasks, exceeding.associate { task -> task.name.value to task }) {
+        each(::tasks, exceeding.associateBy { task -> task.name.value }) {
             warn(EXCEEDS_GRACE_MESSAGE, ShutdownViolationCodes.TIMEOUT_EXCEEDS_GRACE)
         }
     }

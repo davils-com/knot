@@ -25,7 +25,7 @@ import com.davils.konfetti.core.TopicKey
 import kotlin.time.Duration
 
 /**
- * What a shutdown tells while it runs, on [Shutdown.events] and on the topic [TOPIC] of a konfetti event bus.
+ * What a shutdown tells while it runs, on [Shutdown.eventFlow] and on the topic [TOPIC] of a konfetti event bus.
  *
  * Events carry names, phases, numbers, durations and reports; the `toString` of each shows the type of a failure,
  * never its message.

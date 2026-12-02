@@ -111,8 +111,8 @@ public class ShutdownBuilder internal constructor() : ShutdownPlanBuilder<Shutdo
     public var timeSource: TimeSource.WithComparableMarks = TimeSource.Monotonic
 
     /**
-     * How many events [Shutdown.events] keeps for a slow collector before it drops the oldest; 64 by default, between
-     * 1 and [ShutdownLimits.MAX_EVENT_CAPACITY].
+     * How many events [Shutdown.eventFlow] keeps for a slow collector before it drops the oldest; 64 by default,
+     * between 1 and [ShutdownLimits.MAX_EVENT_CAPACITY].
      *
      * @since 1.0.0
      */

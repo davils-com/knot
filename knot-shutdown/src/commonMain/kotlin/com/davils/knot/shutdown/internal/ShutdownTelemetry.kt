@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-@file:OptIn(DavilsInternal::class)
-
 package com.davils.knot.shutdown.internal
 
 import com.davils.knot.shutdown.RegistrationRefusal
@@ -35,7 +33,6 @@ import com.davils.kollect.core.trace.SpanOutcome
 import com.davils.konfetti.core.EventBus
 import com.davils.konfetti.core.Topic
 import com.davils.konfetti.core.publish.PublishResult
-import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.failure.contained
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow

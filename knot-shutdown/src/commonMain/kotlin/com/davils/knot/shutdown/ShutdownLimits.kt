@@ -51,7 +51,7 @@ public object ShutdownLimits {
     public const val MAX_NAME_LENGTH: Int = 128
 
     /**
-     * The most events the [Shutdown.events] flow keeps for a slow collector before it drops the oldest.
+     * The most events the [Shutdown.eventFlow] flow keeps for a slow collector before it drops the oldest.
      *
      * @since 1.0.0
      */

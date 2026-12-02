@@ -34,8 +34,7 @@ internal class FatalErrorTrigger(
     }
 
     private fun delegate(thread: Thread, cause: Throwable) {
-        val handler = previous
-        if (handler == null) return runtime.reportUncaught(thread, cause)
+        val handler = previous ?: return runtime.reportUncaught(thread, cause)
         contained { handler.uncaughtException(thread, cause) }
     }
 }

@@ -38,13 +38,13 @@ import kotlinx.coroutines.flow.StateFlow
  * [initiate] starts the shutdown and waits for its report; any later call waits for the same report. Every task of a
  * phase runs at the same time as the others, after the tasks of the same phase it waits on; a phase starts when the
  * one before it has ended. A task that throws, runs out of its budget or never ends is reported and never stops the
- * shutdown. The shutdown reports its progress through [state], [events], the topic [ShutdownEvent.TOPIC] of its event
- * bus, its meters and its spans; it never logs.
+ * shutdown. The shutdown reports its progress through [state], [eventFlow], the topic [ShutdownEvent.TOPIC] of its
+ * event bus, its meters and its spans; it never logs.
  *
- * A shutdown created by [shutdown] touches nothing outside itself. On the JVM,
- * [install][com.davils.knot.shutdown.process.install] adds the shutdown hook, the fatal error trigger and the watchdog
- * that run and enforce it when the process ends; on the `wasmJs` target, which has no such hooks, the application
- * calls [initiate] itself, for instance when a browser page is hidden or a Node.js process receives a signal.
+ * A shutdown created by [shutdown] touches nothing outside itself. On the JVM, `install` of the package `process` adds
+ * the shutdown hook, the fatal error trigger and the watchdog that run and enforce it when the process ends; on the
+ * `wasmJs` target, which has no such hooks, the application calls [initiate] itself, for instance when a browser page
+ * is hidden or a Node.js process receives a signal.
  *
  * A shutdown is safe to use from every thread and coroutine. It is a [HealthIndicator]: up while it runs, down once it
  * started.

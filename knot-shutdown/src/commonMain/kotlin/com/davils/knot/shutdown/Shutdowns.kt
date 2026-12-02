@@ -36,8 +36,8 @@ import kotlinx.coroutines.CoroutineScope
  * ```
  *
  * The scope must outlive the shutdown: the shutdown runs its tasks in children of it, so cancelling the scope cancels
- * a running shutdown. Creating a shutdown has no effect outside it; on the JVM,
- * [install][com.davils.knot.shutdown.process.install] binds it to the process.
+ * a running shutdown. Creating a shutdown has no effect outside it; on the JVM, `install` of the package `process`
+ * binds it to the process.
  *
  * @param scope the scope the shutdown and its tasks run on.
  * @param block declares the shutdown.

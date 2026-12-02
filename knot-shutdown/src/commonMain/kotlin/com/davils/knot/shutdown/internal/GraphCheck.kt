@@ -54,6 +54,6 @@ private fun ValidationScope.checkDependency(
     all: Map<ShutdownTaskName, GraphNode>,
 ) {
     val target = all[dependency]
-    if (target == null) return fail(dependencies, UNKNOWN_MESSAGE, ShutdownViolationCodes.UNKNOWN_DEPENDENCY)
+        ?: return fail(dependencies, UNKNOWN_MESSAGE, ShutdownViolationCodes.UNKNOWN_DEPENDENCY)
     if (target.phase > node.phase) fail(dependencies, LATER_MESSAGE, ShutdownViolationCodes.LATER_PHASE_DEPENDENCY)
 }
