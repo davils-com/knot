@@ -50,14 +50,14 @@ class RecordingShutdownRuntimeTest : FunSpec({
     test("fires timers, which halt, and runs hooks") {
         val runtime = RecordingShutdownRuntime()
         val handle = runtime.schedule("timer", 1.seconds) { runtime.halt(ExitCode.TIMED_OUT) }
-        var hasHookRun = false
-        val hook = runtime.addHook("hook") { hasHookRun = true }
+        val hookRuns = mutableListOf<String>()
+        val hook = runtime.addHook("hook") { hookRuns += "hook" }
 
         runtime.timerDelays shouldBe listOf(1.seconds)
         shouldThrow<ProcessHalt> { runtime.fireTimers() }.code shouldBe ExitCode.TIMED_OUT
         runtime.halts shouldBe listOf(ExitCode.TIMED_OUT)
         runtime.runHooks()
-        hasHookRun shouldBe true
+        hookRuns shouldBe listOf("hook")
         handle.close()
         hook.close()
         runtime.timerDelays shouldBe emptyList()

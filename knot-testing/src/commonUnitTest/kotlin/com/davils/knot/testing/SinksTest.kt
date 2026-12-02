@@ -14,15 +14,12 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalKotest::class)
-
 package com.davils.knot.testing
 
 import com.davils.knot.failure.FailureReport
 import com.davils.knot.failure.FailureSeverity
 import com.davils.knot.failure.failures
 import com.davils.knot.failure.sink.SinkResult
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.core.test.testCoroutineScheduler
 import io.kotest.matchers.shouldBe
