@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalKotest::class)
-
 package com.davils.knot.failure
 
 import com.davils.knot.failure.fixture.BROKEN
@@ -34,7 +32,6 @@ import com.davils.kollect.core.meterRegistry
 import com.davils.konfetti.testing.testEventBus
 import com.davils.kore.core.validation.report.ValidationException
 import io.kotest.assertions.throwables.shouldThrow
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain

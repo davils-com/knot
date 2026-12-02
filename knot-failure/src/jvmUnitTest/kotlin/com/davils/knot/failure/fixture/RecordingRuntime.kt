@@ -25,8 +25,6 @@ class RecordingRuntime : ShutdownRuntime {
     private val timers: MutableMap<String, Pair<Duration, () -> Unit>> = linkedMapOf()
     private var handler: Thread.UncaughtExceptionHandler? = null
 
-    val hookNames: Set<String> get() = hooks.keys.toSet()
-    val timerDelays: List<Duration> get() = timers.values.map { (delay, _) -> delay }
     val reported: MutableList<Throwable> = mutableListOf()
     val ends: MutableList<ProcessEnd> = mutableListOf()
 
@@ -54,18 +52,9 @@ class RecordingRuntime : ShutdownRuntime {
 
     override fun halt(code: ExitCode): Nothing = end(ProcessEnd(code, isHalt = true))
 
-    fun runHooks() {
-        hooks.values.toList().forEach { hook -> hook() }
-    }
-
-    fun fireTimers() {
-        timers.values.toList().forEach { (_, action) -> action() }
-    }
-
     fun crash(cause: Throwable) {
         val thread = Thread.currentThread()
-        val current = handler
-        if (current == null) return reportUncaught(thread, cause)
+        val current = handler ?: return reportUncaught(thread, cause)
         current.uncaughtException(thread, cause)
     }
 

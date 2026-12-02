@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalKotest::class)
-
 package com.davils.knot.failure
 
 import com.davils.knot.failure.fixture.BROKEN
@@ -28,7 +26,6 @@ import com.davils.knot.failure.sink.SinkResult
 import com.davils.knot.shutdown.ShutdownReason
 import com.davils.knot.shutdown.shutdown
 import com.davils.kore.testing.TestClock
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.core.test.testCoroutineScheduler
 import io.kotest.matchers.collections.shouldBeEmpty
@@ -36,11 +33,11 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.supervisorScope
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
@@ -176,8 +173,7 @@ class FailureHandlerTest : FunSpec({
             val handler = testHandler()
             val coroutineHandler = handler.coroutineHandler()
 
-            val job = launch(SupervisorJob() + coroutineHandler) { error(BROKEN) }
-            job.join()
+            supervisorScope { launch(coroutineHandler) { error(BROKEN) } }
 
             handler.metrics().reported shouldBe 1L
         }

@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalKotest::class)
-
 package com.davils.knot.failure
 
 import com.davils.knot.failure.fixture.ORIGIN
@@ -30,7 +28,6 @@ import com.davils.knot.shutdown.shutdown
 import com.davils.kollect.core.meterRegistry
 import com.davils.konfetti.testing.EventRecorder
 import com.davils.konfetti.testing.testEventBus
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
