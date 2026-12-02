@@ -91,16 +91,6 @@ kreate {
                 ":knot-shutdown",
                 ":knot-failure",
                 ":knot-testing",
-                ":knot-filesystem:knot-filesystem-directories",
-                ":knot-filesystem:knot-filesystem-core",
-                ":knot-filesystem:knot-filesystem-local",
-                ":knot-filesystem:knot-filesystem-archive",
-                ":knot-filesystem:knot-filesystem-web",
-                ":knot-filesystem:knot-filesystem-testing",
-                ":knot-configuration:knot-configuration-core",
-                ":knot-configuration:knot-configuration-store",
-                ":knot-configuration:knot-configuration-catalog",
-                ":knot-configuration:knot-configuration-testing",
             )
         }
 
