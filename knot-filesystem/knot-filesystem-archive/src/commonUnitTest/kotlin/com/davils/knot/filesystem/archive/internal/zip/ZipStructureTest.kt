@@ -56,8 +56,6 @@ private fun extra(id: Int, data: ByteArray): ByteArray =
 private fun littleEndian(value: Long, width: Int): ByteArray =
     ByteArray(width) { index -> (value ushr index * Byte.SIZE_BITS).toByte() }
 
-private fun unsupported(feature: UnsupportedFeature): ArchiveProblem = ArchiveProblem.Unsupported(feature)
-
 class ZipStructureTest : FunSpec({
     context("the end of central directory record") {
         test("is found behind an archive comment") {
@@ -103,8 +101,8 @@ class ZipStructureTest : FunSpec({
                 endEntriesOnDisk = 0
             }
 
-            problemOf { open(spanned) } shouldBe unsupported(UnsupportedFeature.SpannedArchive)
-            problemOf { open(split) } shouldBe unsupported(UnsupportedFeature.SpannedArchive)
+            problemOf { open(spanned) } shouldBe ArchiveProblem.Unsupported(UnsupportedFeature.SpannedArchive)
+            problemOf { open(split) } shouldBe ArchiveProblem.Unsupported(UnsupportedFeature.SpannedArchive)
         }
 
         test("refuses a central directory that starts before the archive") {
@@ -269,9 +267,9 @@ class ZipStructureTest : FunSpec({
                 zip64Disk = 1L
             }
 
-            problemOf { open(disks) } shouldBe unsupported(UnsupportedFeature.SpannedArchive)
-            problemOf { open(recordDisk) } shouldBe unsupported(UnsupportedFeature.SpannedArchive)
-            problemOf { open(directoryDisk) } shouldBe unsupported(UnsupportedFeature.SpannedArchive)
+            problemOf { open(disks) } shouldBe ArchiveProblem.Unsupported(UnsupportedFeature.SpannedArchive)
+            problemOf { open(recordDisk) } shouldBe ArchiveProblem.Unsupported(UnsupportedFeature.SpannedArchive)
+            problemOf { open(directoryDisk) } shouldBe ArchiveProblem.Unsupported(UnsupportedFeature.SpannedArchive)
         }
 
         test("takes the count of the record literally without a locator") {

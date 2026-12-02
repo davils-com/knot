@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalCoroutinesApi::class)
-
 package com.davils.knot.filesystem.core.fixture
 
 import com.davils.knot.filesystem.core.FileSystem
@@ -26,7 +24,6 @@ import com.davils.knot.filesystem.core.path.Path
 import com.davils.knot.filesystem.core.path.Scheme
 import com.davils.kore.core.random.Entropy
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.test.TestCoroutineScheduler

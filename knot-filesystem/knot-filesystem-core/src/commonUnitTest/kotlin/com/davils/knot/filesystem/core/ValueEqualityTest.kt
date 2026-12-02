@@ -114,7 +114,7 @@ class ValueEqualityTest : FunSpec({
                 checkNotNull(sourceOf { archive(Path.parse(OTHER_A_ZIP)) }),
             )
             values.forEach { value ->
-                value.equals(STRANGER) shouldBe false
+                (value == STRANGER) shouldBe false
                 value shouldBe value
                 (value.hashCode() == value.hashCode()) shouldBe true
             }
@@ -132,7 +132,7 @@ class ValueEqualityTest : FunSpec({
             val states = listOf(WatcherState.Starting, WatcherState.Watching, WatcherState.Stopped)
             states.map { state -> state.toString() } shouldBe
                 listOf("Starting", "Watching", "Stopped")
-            FileAccess.ALLOW_ALL.equals(FileAccessBuilder().build()) shouldBe true
+            (FileAccess.ALLOW_ALL == FileAccessBuilder().build()) shouldBe true
             FileFailure.Failed(object : RuntimeException() {}).toString() shouldBe "Failed()"
             val anonymous = checkNotNull(sourceOf { provider = object : FileProvider by memoryProvider() {} })
             anonymous.toString() shouldBe "Provider()"

@@ -28,8 +28,6 @@ import kotlinx.coroutines.flow.update
 internal class MemoryWebLocks : LockBackend {
     private val holdings: MutableStateFlow<Map<String, Holding>> = MutableStateFlow(emptyMap())
 
-    val held: Map<String, Int> get() = holdings.value.mapValues { (_, holding) -> holding.count }
-
     override suspend fun acquire(name: String, mode: LockMode, wait: Boolean): BrowserResult<HeldLock> {
         val isExclusive = mode == LockMode.Exclusive
         var isTaken = taken(name, isExclusive)

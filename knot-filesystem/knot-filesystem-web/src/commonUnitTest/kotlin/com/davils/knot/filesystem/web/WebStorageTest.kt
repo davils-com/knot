@@ -88,7 +88,7 @@ class WebStorageTest : FunSpec({
             val storage = storageOn(FakeStorage())
 
             storage.get("k".repeat(WebLimits.MAX_KEY_LENGTH)) shouldBe WebStorageResult.Success(null)
-            storage.get("Az09.-_\$:") shouldBe WebStorageResult.Success(null)
+            storage.get("Az09.-_$:") shouldBe WebStorageResult.Success(null)
         }
     }
 

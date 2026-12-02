@@ -19,7 +19,6 @@ package com.davils.knot.filesystem.core.internal.runtime
 import com.davils.knot.filesystem.core.file.FileFailure
 import com.davils.knot.filesystem.core.file.FileOperation
 import com.davils.knot.filesystem.core.file.Rollback
-import com.davils.knot.filesystem.core.fixture.incomplete
 import com.davils.knot.filesystem.core.limit.FileLimits
 import com.davils.knot.filesystem.core.limit.FileSystemLimits
 import com.davils.knot.filesystem.core.path.Path

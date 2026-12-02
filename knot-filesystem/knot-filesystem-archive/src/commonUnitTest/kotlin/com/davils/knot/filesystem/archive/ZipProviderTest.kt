@@ -24,7 +24,6 @@ import com.davils.knot.filesystem.core.file.FileOperation
 import com.davils.knot.filesystem.core.limit.FileLimit
 import com.davils.knot.filesystem.core.path.RelativePath
 import com.davils.knot.filesystem.core.provider.ArchiveSource
-import com.davils.knot.filesystem.core.provider.ProviderCapability
 import com.davils.knot.filesystem.core.provider.ProviderResult
 import com.davils.knot.filesystem.testing.ProviderContract
 import com.davils.knot.filesystem.testing.archive.ByteArchiveSource
@@ -80,9 +79,9 @@ private suspend fun ZipProvider.text(
 private fun List<ProviderResult<ByteString>>.joined(): String =
     joinToString(separator = "") { result -> (result as ProviderResult.Success).value.decodeToString() }
 
-private fun limitsOf(memory: Long): ZipOpener = zipOpener(
+private fun smallMemoryOpener(): ZipOpener = zipOpener(
     zipLimits {
-        maxInMemorySize = DataSize(memory)
+        maxInMemorySize = DataSize(SMALL_MEMORY)
         maxEntrySize = DataSize(TEXT.length.toLong())
     },
 )
@@ -95,7 +94,7 @@ private suspend fun opened(source: ArchiveSource): ZipProvider {
 class ZipProviderTest : FunSpec({
     context("the provider contract") {
         listOf(ZipProviderFixture(), ZipProviderFixture(isDeflated = false)).forEach { fixture ->
-            val contract = ProviderContract(fixture, capabilities = emptySet<ProviderCapability>())
+            val contract = ProviderContract(fixture, capabilities = emptySet())
             contract.checks().forEach { check ->
                 test("$fixture $check") { check.run() }
             }
@@ -219,7 +218,7 @@ class ZipProviderTest : FunSpec({
         }
 
         test("refuse a part of a deflated entry larger than the memory allows") {
-            val provider = providerOf(sample(), limitsOf(SMALL_MEMORY))
+            val provider = providerOf(sample(), smallMemoryOpener())
 
             provider.text(PACKED, offset = 1L) shouldBe listOf(
                 ProviderResult.Failure(
@@ -233,7 +232,7 @@ class ZipProviderTest : FunSpec({
         }
 
         test("refuse an entry larger than one read may be") {
-            val provider = providerOf(zip { file(name = README, text = TEXT + TEXT) }, limitsOf(SMALL_MEMORY))
+            val provider = providerOf(zip { file(name = README, text = TEXT + TEXT) }, smallMemoryOpener())
 
             provider.text(README) shouldBe listOf(
                 ProviderResult.Failure(

@@ -42,12 +42,6 @@ internal class BitWriter {
         return this
     }
 
-    fun raw(bytes: ByteArray): BitWriter {
-        align()
-        output.append(bytes)
-        return this
-    }
-
     fun bytes(): ByteArray {
         align()
         return output.toByteString().toByteArray()

@@ -38,7 +38,11 @@ private const val SLACK: Int = 8
 private fun tree(): List<String> {
     val first = List(FILES) { index -> "x$index" }
     val second = first.flatMap { parent -> List(FILES) { index -> "$parent/y$index" } }
-    return first + second + second.flatMap { parent -> List(FILES) { index -> "$parent/z$index" } }
+    return buildList {
+        addAll(first)
+        addAll(second)
+        second.flatMapTo(this) { parent -> List(FILES) { index -> "$parent/z$index" } }
+    }
 }
 
 private const val DIR_A_MD: String = "dir/a.md"

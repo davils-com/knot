@@ -23,10 +23,19 @@ import com.davils.knot.filesystem.testing.ProviderFixture
 import com.davils.knot.filesystem.testing.ProviderSeed
 import kotlinx.coroutines.Dispatchers
 import java.nio.file.Files
+import java.nio.file.Path
 import kotlin.coroutines.CoroutineContext
 
 internal class RealDiskFixture(private val dispatcher: CoroutineContext = Dispatchers.IO) : ProviderFixture {
     override suspend fun provider(seed: ProviderSeed): FileProvider {
+        val directory = seeded(seed)
+        return localProvider {
+            root = directory.toHostPath()
+            context = dispatcher
+        }
+    }
+
+    private fun seeded(seed: ProviderSeed): Path {
         val directory = Files.createTempDirectory("knot-contract").toRealPath()
         seed.directories.forEach { relative -> Files.createDirectories(directory.resolve(relative)) }
         seed.files.forEach { (relative, content) ->
@@ -34,10 +43,7 @@ internal class RealDiskFixture(private val dispatcher: CoroutineContext = Dispat
             Files.createDirectories(file.parent)
             Files.write(file, content.toByteArray())
         }
-        return localProvider {
-            root = directory.toHostPath()
-            context = dispatcher
-        }
+        return directory
     }
 
     override fun toString(): String = "RealDiskFixture"

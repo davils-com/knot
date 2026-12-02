@@ -22,5 +22,5 @@ import com.davils.knot.filesystem.core.provider.FileProvider
 import com.davils.knot.filesystem.core.provider.ProviderResult
 
 class ThrowingOpener : ArchiveOpener {
-    override suspend fun open(source: ArchiveSource): ProviderResult<FileProvider>? = error("broken")
+    override suspend fun open(source: ArchiveSource): ProviderResult<FileProvider> = error("broken")
 }

@@ -212,8 +212,8 @@ class PathTest : FunSpec({
             val names = List(LONG_NAMES) { "a".repeat(FileSystemLimits.MAX_NAME_LENGTH - 1) }
             val relative = RelativePath.of(names)
             shouldThrow<IllegalArgumentException> { Path.of(Scheme.of("m"), relative) }
-            var path = Path.root(Scheme.of("m"))
-            shouldThrow<IllegalArgumentException> { names.forEach { name -> path = path.child(name) } }
+            val root = Path.root(Scheme.of("m"))
+            shouldThrow<IllegalArgumentException> { names.fold(root) { path, name -> path.child(name) } }
         }
 
         test("refuse a file path whose first name only looks like a root") {

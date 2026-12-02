@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-@file:OptIn(DavilsInternal::class)
-
 package com.davils.knot.filesystem.local.internal
 
 import com.davils.knot.filesystem.directories.PathStyle
@@ -34,7 +32,6 @@ import com.davils.knot.filesystem.local.internal.watch.JdkWatcher
 import com.davils.knot.filesystem.local.internal.watch.fixture.FakeNativeWatchApis
 import com.davils.knot.filesystem.local.internal.watch.fixture.FakeWatchServiceApi
 import com.davils.knot.platform.HostSystem
-import com.davils.kore.core.annotation.DavilsInternal
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf

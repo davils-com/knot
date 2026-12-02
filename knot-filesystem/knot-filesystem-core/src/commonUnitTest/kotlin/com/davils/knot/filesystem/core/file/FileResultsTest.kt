@@ -74,10 +74,10 @@ class FileResultsTest : FunSpec({
         }
 
         test("calls back on the matching side only") {
-            var seen = ""
+            val seen = mutableListOf<String>()
             SUCCESS.onSuccess { seen += "s" }.onFailure { seen += "f" }
             FAILURE.onSuccess { seen += "s" }.onFailure { seen += "f" }
-            seen shouldBe "sf"
+            seen shouldBe listOf("s", "f")
         }
     }
 

@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalKotest::class, ExperimentalCoroutinesApi::class)
-
 package com.davils.knot.filesystem.local.internal.host
 
 import com.davils.knot.filesystem.local.LocalLimits
@@ -25,11 +23,9 @@ import com.davils.knot.filesystem.local.internal.host.fixture.LOCK
 import com.davils.knot.filesystem.local.internal.host.fixture.LockFixture
 import com.davils.knot.filesystem.local.internal.host.fixture.failure
 import com.davils.knot.filesystem.local.internal.host.fixture.value
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.core.test.testCoroutineScheduler
 import io.kotest.matchers.shouldBe
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -164,10 +160,10 @@ class LocksTest : FunSpec({
         test("retries when the file was swapped while it was opened") {
             val locks = LockFixture(testCoroutineScheduler.timeSource)
             locks.disk.isIdentifyingFiles = true
-            var isSwapped = false
-            locks.disk.before(DiskCall.OpenFile) {
-                if (!isSwapped) locks.disk.file(locks.root, LOCK)
-                isSwapped = true
+            val opened = mutableListOf<String>()
+            locks.disk.before(DiskCall.OpenFile) { name ->
+                if (opened.isEmpty()) locks.disk.file(locks.root, LOCK)
+                opened += name
             }
 
             locks.lock().value().isHeld shouldBe true
@@ -202,10 +198,10 @@ class LocksTest : FunSpec({
 
         test("retries when the identity of the opened file cannot be read") {
             val locks = LockFixture(testCoroutineScheduler.timeSource)
-            var isFailed = false
-            locks.disk.before(DiskCall.OpenFile) {
-                if (!isFailed) locks.disk.fail(DiskCall.Attributes, HostFailure.Io, name = LOCK)
-                isFailed = true
+            val opened = mutableListOf<String>()
+            locks.disk.before(DiskCall.OpenFile) { name ->
+                if (opened.isEmpty()) locks.disk.fail(DiskCall.Attributes, HostFailure.Io, name = LOCK)
+                opened += name
             }
 
             locks.lock().value().isHeld shouldBe true

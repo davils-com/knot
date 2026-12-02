@@ -54,7 +54,7 @@ private val A: RelativePath = RelativePath.parse("a.md")
 private val TREE: RelativePath = RelativePath.parse("tree")
 private val HELLO = "hello".encodeToByteString()
 
-private fun contentOf(size: Int): ByteArray = ByteArray(size) { index -> index.toByte() }
+private fun sampleContent(): ByteArray = ByteArray(SIZE) { index -> index.toByte() }
 
 private suspend fun OpfsProvider.put(path: RelativePath): ProviderResult<*> =
     write(path = path, chunks = flowOf(HELLO), mode = WriteMode.Replace, maxSize = LIMIT)
@@ -70,7 +70,7 @@ private suspend fun OpfsProvider.hintWhile(action: suspend () -> Unit): Provider
 class OpfsEdgesTest : FunSpec({
     context("a copy of a file") {
         test("carries the content into the target") {
-            val source = FakeFile().apply { content = contentOf(SIZE) }
+            val source = FakeFile().apply { content = sampleContent() }
             val target = FakeFile()
 
             OpfsTransfers.copy(source = source, target = target) shouldBe BrowserResult.Ok(Unit)
@@ -79,11 +79,11 @@ class OpfsEdgesTest : FunSpec({
 
         test("aborts on a refused read, a change, a refused write or a missing source") {
             val unreadable = FakeFile().apply {
-                content = contentOf(SIZE)
+                content = sampleContent()
                 readFailure = BrowserFailure.NotAllowed
             }
             val changing = FakeFile().apply {
-                content = contentOf(SIZE)
+                content = sampleContent()
                 changeAtRead = 1
             }
             val unstated = FakeFile().apply { factsFailure = BrowserFailure.NotFound }
@@ -93,7 +93,7 @@ class OpfsEdgesTest : FunSpec({
             OpfsTransfers.copy(unreadable, target) shouldBe BrowserResult.Failed(BrowserFailure.NotAllowed)
             OpfsTransfers.copy(changing, target) shouldBe BrowserResult.Failed(BrowserFailure.Changed)
             OpfsTransfers.copy(unstated, target) shouldBe BrowserResult.Failed(BrowserFailure.NotFound)
-            OpfsTransfers.copy(source = FakeFile().apply { content = contentOf(SIZE) }, target = unwritable) shouldBe
+            OpfsTransfers.copy(source = FakeFile().apply { content = sampleContent() }, target = unwritable) shouldBe
                 BrowserResult.Failed(BrowserFailure.QuotaExceeded)
             target.writable.isAborted shouldBe true
             target.content.size shouldBe 0
@@ -101,7 +101,7 @@ class OpfsEdgesTest : FunSpec({
 
         test("aborts when the read throws") {
             val source = FakeFile().apply {
-                content = contentOf(SIZE)
+                content = sampleContent()
                 isThrowing = true
             }
             val target = FakeFile()
@@ -114,7 +114,7 @@ class OpfsEdgesTest : FunSpec({
     context("a ranged read") {
         test("stops at a chunk shorter than asked for") {
             val file = FakeFile().apply {
-                content = contentOf(SIZE)
+                content = sampleContent()
                 shortBy = 1
             }
             val chunks = flow {

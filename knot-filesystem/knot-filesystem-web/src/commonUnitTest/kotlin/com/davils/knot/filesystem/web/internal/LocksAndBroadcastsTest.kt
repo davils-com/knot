@@ -49,11 +49,11 @@ class LocksAndBroadcastsTest : FunSpec({
 
         test("that is not granted runs nothing") {
             val locks = FakeLocks().apply { failure = BrowserFailure.Busy }
-            var runs = 0
+            val runs = mutableListOf<String>()
 
-            locks.withLock(name = LOCK, mode = LockMode.Exclusive, wait = false) { runs += 1 } shouldBe
+            locks.withLock(name = LOCK, mode = LockMode.Exclusive, wait = false) { runs += RESULT } shouldBe
                 BrowserResult.Failed(BrowserFailure.Busy)
-            runs shouldBe 0
+            runs shouldBe emptyList()
             locks.releases shouldBe 0
         }
     }

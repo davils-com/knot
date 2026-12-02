@@ -135,7 +135,7 @@ class ArchiveFileSystemTest : FunSpec({
     context("the manifest of a JAR") {
         test("is read and parsed") {
             usingFiles { files ->
-                files.put(JAR, jar("Main-Class: com.example.Main" + LF))
+                files.put(JAR, jar("Main-Class: com.example.Main$LF"))
 
                 files.manifest(Path.parse(JAR)).getOrThrow()?.mainClass shouldBe "com.example.Main"
             }

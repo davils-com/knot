@@ -171,8 +171,8 @@ internal class MemoryDisk(
     }
 
     private fun directoryOf(node: MemoryNode?): HostResult<DirectoryNode> {
-        val directory = node as? MemoryNode.Directory
-        if (directory == null) return (HostFailure.NotFound.takeIf { node == null } ?: HostFailure.Io).failed()
+        val refusal = HostFailure.NotFound.takeIf { node == null } ?: HostFailure.Io
+        val directory = node as? MemoryNode.Directory ?: return refusal.failed()
         return HostResult.Ok(handleOf(directory, isRoot = false))
     }
 
