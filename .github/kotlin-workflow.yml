@@ -46,7 +46,6 @@ check:
       - ":knot-environment:clean"
       - ":knot-shutdown:clean"
       - ":knot-failure:clean"
-      - ":knot-telemetry:clean"
       - ":knot-testing:clean"
       - ":knot-filesystem:knot-filesystem-directories:clean"
       - ":knot-filesystem:knot-filesystem-core:clean"
@@ -63,7 +62,6 @@ check:
       - ":knot-environment:jvmJar"
       - ":knot-shutdown:jvmJar"
       - ":knot-failure:jvmJar"
-      - ":knot-telemetry:jvmJar"
       - ":knot-testing:jvmJar"
       - ":knot-filesystem:knot-filesystem-directories:jvmJar"
       - ":knot-filesystem:knot-filesystem-core:jvmJar"
@@ -80,7 +78,6 @@ check:
       - "knot-environment/build/libs/*.jar"
       - "knot-shutdown/build/libs/*.jar"
       - "knot-failure/build/libs/*.jar"
-      - "knot-telemetry/build/libs/*.jar"
       - "knot-testing/build/libs/*.jar"
       - "knot-filesystem/knot-filesystem-directories/build/libs/*.jar"
       - "knot-filesystem/knot-filesystem-core/build/libs/*.jar"
@@ -123,7 +120,6 @@ publish:
     - ":knot-environment:publishAllPublicationsToDavilsRepository"
     - ":knot-shutdown:publishAllPublicationsToDavilsRepository"
     - ":knot-failure:publishAllPublicationsToDavilsRepository"
-    - ":knot-telemetry:publishAllPublicationsToDavilsRepository"
     - ":knot-testing:publishAllPublicationsToDavilsRepository"
     - ":knot-filesystem:knot-filesystem-directories:publishAllPublicationsToDavilsRepository"
     - ":knot-filesystem:knot-filesystem-core:publishAllPublicationsToDavilsRepository"
@@ -182,15 +178,6 @@ release:
       - path: com/davils/knot-failure
         artifact: knot-failure
         task: ":knot-failure:publishKotlinMultiplatformPublicationToDavilsRepository"
-      - path: com/davils/knot-telemetry-jvm
-        artifact: knot-telemetry-jvm
-        task: ":knot-telemetry:publishJvmPublicationToDavilsRepository"
-      - path: com/davils/knot-telemetry-wasm-js
-        artifact: knot-telemetry-wasm-js
-        task: ":knot-telemetry:publishWasmJsPublicationToDavilsRepository"
-      - path: com/davils/knot-telemetry
-        artifact: knot-telemetry
-        task: ":knot-telemetry:publishKotlinMultiplatformPublicationToDavilsRepository"
       - path: com/davils/knot-testing-jvm
         artifact: knot-testing-jvm
         task: ":knot-testing:publishJvmPublicationToDavilsRepository"
@@ -309,8 +296,6 @@ release:
       - "knot-shutdown/build/libs/*.klib"
       - "knot-failure/build/libs/*.jar"
       - "knot-failure/build/libs/*.klib"
-      - "knot-telemetry/build/libs/*.jar"
-      - "knot-telemetry/build/libs/*.klib"
       - "knot-testing/build/libs/*.jar"
       - "knot-testing/build/libs/*.klib"
       - "knot-filesystem/knot-filesystem-directories/build/libs/*.jar"

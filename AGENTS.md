@@ -19,7 +19,6 @@ with security first.
 | `knot-environment` | `com.davils:knot-environment` | Environment variables: the live process environment, the `environment { }` DSL with layers, dotenv texts, overrides, defaults, aliases, filters, scopes and expansion, typed reads and declarative `EnvironmentSchema`s |
 | `knot-shutdown` | `com.davils:knot-shutdown` | The coordinated shutdown: phases, ordered tasks, budgets, reports, exit codes and telemetry in common code, and on the JVM the shutdown hook, the fatal error trigger and the watchdog in package `process` |
 | `knot-failure` | `com.davils:knot-failure` | The failure handler: classification, the storm guard, crash reports rendered as text or JSON and handed to `FailureSink`s of the application, and on the JVM the handler of uncaught exceptions |
-| `knot-telemetry` | `com.davils:knot-telemetry` | The OpenTelemetry resource of the process: the host facts of `knot-platform`, `OTEL_SERVICE_NAME` and `OTEL_RESOURCE_ATTRIBUTES` read through `knot-environment`, bounded and validated, as a `Resource` of kollect |
 | `knot-filesystem/knot-filesystem-directories` | `com.davils:knot-filesystem-directories` | The storage directories of the operating system (XDG, macOS, Windows, a portable root) as `HostPath`s, usable with `java.nio` or `node:fs` without a file system of Knot; reads no disk |
 | `knot-filesystem/knot-filesystem-core` | `com.davils:knot-filesystem-core` | The virtual file system: paths, globs, mounts, the provider SPI, the snapshot, change events, access and ignore rules, limits, telemetry and a provider in memory |
 | `knot-filesystem/knot-filesystem-local` | `com.davils:knot-filesystem-local` | The provider of the local disk, JVM only: confinement below its root without a race, atomic and durable writes, locks of the operating system and the watchers of Linux, macOS (FSEvents) and Windows, with the C++ library in `jni/` |
@@ -35,8 +34,7 @@ with security first.
 | `build-logic` | - | One convention plugin per Kreate concern, composed by `knot.kotlin-library` for a library module, `knot.bom` for the BOM and `knot.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
 `knot-platform` and `knot-environment` build on `kore-core` alone. `knot-shutdown` builds on `kore-core`,
-`konfetti-core`, `kollect-core` and `kotlinx-coroutines-core`, `knot-failure` on `knot-shutdown`, and `knot-telemetry`
-on `knot-platform`, `knot-environment` and `kollect-core`. `knot-testing`
+`konfetti-core`, `kollect-core` and `kotlinx-coroutines-core`, and `knot-failure` on `knot-shutdown`. `knot-testing`
 builds on every library module outside `knot-filesystem`, `kore-testing` and `konfetti-testing`.
 `knot-filesystem-directories` builds on `knot-platform` and `knot-environment`, `knot-filesystem-core` on `kore-core`,
 `konfetti-core`, `kollect-core`, `kotlinx-coroutines-core`, `kotlinx-io-bytestring`, `knot-shutdown`,

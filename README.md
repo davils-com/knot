@@ -12,7 +12,6 @@ meters, spans and health in [kollect](https://github.com/davils-com/kollect), is
 | `knot-environment` | `com.davils:knot-environment` | Environment variables: the `environment { }` DSL, dotenv texts, expansion, typed reads and declarative schemas |
 | `knot-shutdown` | `com.davils:knot-shutdown` | The coordinated shutdown: phases, ordered tasks, budgets and, on the JVM, the shutdown hook, the fatal error trigger and the watchdog |
 | `knot-failure` | `com.davils:knot-failure` | The failure handler: classification, storm protection, crash reports for sinks of the application and, on the JVM, uncaught exceptions |
-| `knot-telemetry` | `com.davils:knot-telemetry` | The OpenTelemetry resource of the process for kollect: host facts, `OTEL_SERVICE_NAME` and `OTEL_RESOURCE_ATTRIBUTES` |
 | `knot-filesystem-directories` | `com.davils:knot-filesystem-directories` | The storage directories of every operating system as host paths, usable without a file system |
 | `knot-filesystem-core` | `com.davils:knot-filesystem-core` | The virtual file system: paths, globs, mounts, providers, a snapshot, change events, access rules, limits and a provider in memory |
 | `knot-filesystem-local` | `com.davils:knot-filesystem-local` | The local disk (JVM): confined without a race, atomic and durable writes, locks and native watchers |
