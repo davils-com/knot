@@ -2,10 +2,9 @@
 
 Binding rules for every agent and every person working in this repository. Knot holds the system building blocks of
 Davils applications, the system modules of kide published as a library: the host and runtime a program runs on, its
-environment variables, its coordinated shutdown, the handling of its unexpected failures, its file system, with the
-storage directories of the operating system, the local disk, archives and the storage of the browser, and its
-configuration, versioned, migrated and stored on files, on key-value storage or in memory, for Kotlin on the JVM and on
-WebAssembly (`wasmJs`). It reports through events on
+environment variables, its coordinated shutdown and the handling of its unexpected failures, for Kotlin on the JVM and
+on WebAssembly (`wasmJs`). The file system lives in [katalog](https://github.com/davils-com/katalog) and the
+configuration in [konfig](https://github.com/davils-com/konfig), both built on Knot. It reports through events on
 [konfetti](https://github.com/davils-com/konfetti) topics and meters, spans and health in
 [kollect](https://github.com/davils-com/kollect), is built on
 [Kore](https://github.com/davils-com/kore), follows the rules of Kore and is published under the Apache License 2.0,
@@ -19,43 +18,18 @@ with security first.
 | `knot-environment` | `com.davils:knot-environment` | Environment variables: the live process environment, the `environment { }` DSL with layers, dotenv texts, overrides, defaults, aliases, filters, scopes and expansion, typed reads and declarative `EnvironmentSchema`s |
 | `knot-shutdown` | `com.davils:knot-shutdown` | The coordinated shutdown: phases, ordered tasks, budgets, reports, exit codes and telemetry in common code, and on the JVM the shutdown hook, the fatal error trigger and the watchdog in package `process` |
 | `knot-failure` | `com.davils:knot-failure` | The failure handler: classification, the storm guard, crash reports rendered as text or JSON and handed to `FailureSink`s of the application, and on the JVM the handler of uncaught exceptions |
-| `knot-filesystem/knot-filesystem-directories` | `com.davils:knot-filesystem-directories` | The storage directories of the operating system (XDG, macOS, Windows, a portable root) as `HostPath`s, usable with `java.nio` or `node:fs` without a file system of Knot; reads no disk |
-| `knot-filesystem/knot-filesystem-core` | `com.davils:knot-filesystem-core` | The virtual file system: paths, globs, mounts, the provider SPI, the snapshot, change events, access and ignore rules, limits, telemetry and a provider in memory |
-| `knot-filesystem/knot-filesystem-local` | `com.davils:knot-filesystem-local` | The provider of the local disk, JVM only: confinement below its root without a race, atomic and durable writes, locks of the operating system and the watchers of Linux, macOS (FSEvents) and Windows, with the C++ library in `jni/` |
-| `knot-filesystem/knot-filesystem-archive` | `com.davils:knot-filesystem-archive` | ZIP and JAR archives as read-only mounts, read by an own reader and inflater in common code, without staging on a disk |
-| `knot-filesystem/knot-filesystem-web` | `com.davils:knot-filesystem-web` | The storage of the browser: the origin private file system as a provider and Web Storage as key-value areas with a prefix |
-| `knot-filesystem/knot-filesystem-testing` | `com.davils:knot-filesystem-testing` | Test support of the file system: the contract every provider passes, the fixture of the memory provider, a fake of the watch capability and a writer of valid and hostile ZIP archives |
-| `knot-configuration/knot-configuration-core` | `com.davils:knot-configuration-core` | Configuration without I/O: definitions of `@Serializable` models with versions and migrations, policies, layers, environment overrides, secret references and their resolvers, the schema of kaml-schema, validation, compatibility of two schemas, restart holding and the planner that writes texts with their comments |
-| `knot-configuration/knot-configuration-store` | `com.davils:knot-configuration-store` | The store: live `Config`s, the `ConfigStorage` SPI with files on a file system of Knot, key-value storage such as Web Storage and memory, crash-safe journaled writes, history, backup, rollback and downgrade, collections, watching, telemetry and shutdown |
-| `knot-configuration/knot-configuration-catalog` | `com.davils:knot-configuration-catalog` | The catalog of an application: exported defaults, schemas and documentation, `index.json` and the `versions.lock` that freezes every released version, and the typed decision whether a new version may ship |
-| `knot-configuration/knot-configuration-testing` | `com.davils:knot-configuration-testing` | Test support of the configuration: the migration contract, the frozen-version contract, the storage contract every `ConfigStorage` passes, fakes of secret resolvers and key-value storage and fault-injecting storage |
 | `knot-testing` | `com.davils:knot-testing` | Test support: host probes of every runtime, recording, failing and slow sinks, test failures, ready shutdown reports and, on the JVM, a recording shutdown runtime |
 | `knot-bom` | `com.davils:knot-bom` | The bill of materials of every module |
 | `build-logic` | - | One convention plugin per Kreate concern, composed by `knot.kotlin-library` for a library module, `knot.bom` for the BOM and `knot.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
 `knot-platform` and `knot-environment` build on `kore-core` alone. `knot-shutdown` builds on `kore-core`,
 `konfetti-core`, `kollect-core` and `kotlinx-coroutines-core`, and `knot-failure` on `knot-shutdown`. `knot-testing`
-builds on every library module outside `knot-filesystem`, `kore-testing` and `konfetti-testing`.
-`knot-filesystem-directories` builds on `knot-platform` and `knot-environment`, `knot-filesystem-core` on `kore-core`,
-`konfetti-core`, `kollect-core`, `kotlinx-coroutines-core`, `kotlinx-io-bytestring`, `knot-shutdown`,
-`knot-filesystem-directories` and, internally, `kontinuity-bulkhead` and `kontinuity-time-limiter`.
-`knot-filesystem-local`, `-archive` and `-web` build on `knot-filesystem-core`, and `knot-filesystem-testing` on
-`-core`, `-archive` and `kore-testing`. `knot-filesystem-directories` never depends on `knot-filesystem-core`, so the directories of the
-operating system stay usable without the file system.
-`knot-configuration-core` builds on `kore-core`, `knot-environment`, `kotlinx-coroutines-core`,
-`kotlinx-serialization-core`, `kaml-core`, `kaml-serialization`, `kaml-document` and `kaml-schema`; it does no I/O.
-`knot-configuration-store` builds on `-core`, `knot-filesystem-core`, `knot-filesystem-web`, `knot-shutdown`,
-`konfetti-core` and `kollect-core`, `knot-configuration-catalog` on `-core`, `knot-filesystem-core` and, internally,
-`kotlinx-serialization-json`, and `knot-configuration-testing` on `-core`, `-store`, `-catalog` and `kore-testing`.
-Configuration is usable without a file system: the store takes any `ConfigStorage`, such as memory or key-value
-storage.
+builds on every library module, `kore-testing` and `konfetti-testing`.
 
-The root package of a module is `com.davils.knot.<module without knot->`, such as `com.davils.knot.shutdown`; a module
-of a group lies in a folder named after the group and its root package names both, such as
-`com.davils.knot.filesystem.core` for `knot-filesystem/knot-filesystem-core`. Its Java module has the same name. Every
-multiplatform library module declares it in `src/jvmMain/java/module-info.java` and exports only packages with public
-API, never an `internal` package. `knot-testing` has no `module-info.java`, because
-`kore-testing` is an automatic module, and neither have `knot-filesystem-testing` and `knot-configuration-testing`.
+The root package of a module is `com.davils.knot.<module without knot->`, such as `com.davils.knot.shutdown`. Its
+Java module has the same name. Every library module declares it in `src/jvmMain/java/module-info.java` and exports only
+packages with public API, never an `internal` package. `knot-testing` has no `module-info.java`, because
+`kore-testing` is an automatic module.
 
 Knot uses Kore wherever Kore has the building block: `ValidatingBuilder` and `@DavilsDsl`, validation and violation
 codes, `Limits`, `SafeText`, `immutableList()`, `Converters`, `contained` and `attempted`, the UUID generators, the
@@ -64,20 +38,14 @@ short critical sections, `TestClock`
 of `kore-testing` and the `Davils*` annotations. Never write a second version of something Kore has; what Knot needs from Kore and Kore does not
 offer yet is added to Kore.
 
-Knot is ported from the `kide-common-system`, `kide-common-filesystem` and `kide-common-configuration` modules of
-kide. A module is ported, not
-redesigned, but it follows every rule below and fixes every weakness of kide it meets: names lose their `Kide` prefix,
-public API gets KDoc, input is bounded, every message escapes what it shows and only the providers of
-`knot-filesystem` touch storage.
+Knot is ported from the `kide-common-system` module of kide. A module is ported, not redesigned, but it follows every
+rule below and fixes every weakness of kide it meets: names lose their `Kide` prefix, public API gets KDoc, input is
+bounded, every message escapes what it shows and no module touches storage.
 
 ## Targets
 
 Every library module is Kotlin Multiplatform with two targets, `jvm` and `wasmJs`, like Kore. The Wasm tests run under
-Node.js; the published klib runs in the browser, in web workers, under Deno and under Bun as well. The only exception is
-`knot-filesystem-local`: it is a plain JVM library, built with `knot.jvm-native-library`, because the disk of the
-operating system, its locks, its watchers and native code exist only there. Its code lives in `src/main/kotlin`, its
-C++ in `jni/`, its tests in `src/unitTest/kotlin` and, where they need a real disk or a child process, in
-`src/integrationTest/kotlin`, gated on the operating system they need.
+Node.js; the published klib runs in the browser, in web workers, under Deno and under Bun as well.
 
 - Code lives in `src/commonMain/kotlin` unless it needs the JVM. What only the JVM offers lives in
   `src/jvmMain/kotlin`: the `process` package of `knot-shutdown`, `installUncaughtHandler` and `exitThrough` of
@@ -108,7 +76,7 @@ finding. The gate reads OSV.dev and deps.dev and Trivy downloads its database, s
 runs on JDK 25; `gradle/gradle-daemon-jvm.properties` pins the daemon to it and toolchains are never downloaded.
 
 Every configuration is locked strictly, so a local checkout substituted with `--include-build` is refused as
-missing from the lock state. A change Knot needs from Kore, konfetti, kollect, kontinuity or kaml is released there
+missing from the lock state. A change Knot needs from Kore, konfetti or kollect is released there
 first, and Knot moves to that release.
 
 ## Code rules
@@ -146,8 +114,7 @@ not analyse them.
   `immutableSet()` or `immutableMap()` of Kore, never stored from `toList()` or `+`. `immutableSet()` keeps no order:
   what is shown in order is sorted first.
 - **No public `data class`.** It freezes `copy` and `componentN` into the binary API. Write a regular class with
-  `equals`, `hashCode` and `toString` and list it in the `UseDataClass` excludes of `detekt.yaml`; `value class` stays
-  allowed.
+  `equals`, `hashCode` and `toString`, its values declared in the constructor; `value class` stays allowed.
 - **Explicit return types** on public functions with an expression body or a result; a block body that returns
   nothing omits `: Unit`, which the compiler rejects as redundant.
 - **Kotlin first**, Java only where Kotlin offers no equivalent, and only in `jvmMain`. Suspending calls are the
@@ -158,8 +125,6 @@ not analyse them.
   - the host and the platform of the running program, read once into `Host.current`, `Platform.current` and
     `OperatingSystem.current`;
   - the live process environment of `Environment.SYSTEM`;
-  - the table of locks of `knot-filesystem-local`, one per process, because POSIX releases every lock of a file when
-    any channel of the process on that file closes, and the native library it loads once;
   - `ShutdownRuntime.Jvm` in the `process` package of `knot-shutdown`, the one place that adds the shutdown hook
     thread, the daemon timer of the watchdog, the default handler of uncaught exceptions and calls `exit` and `halt`,
     and only after `install` or `installUncaughtHandler` asked for it. Detekt's `ExitOutsideMain`,
@@ -169,7 +134,7 @@ not analyse them.
   Creating a shutdown or a failure handler has no effect outside it. Its work runs in children of the scope the
   caller hands it; Knot never chooses a dispatcher of its own.
 - **No logging.** Knot has no logger and no log types. Telemetry runs only through the events on the topics
-  `knot.shutdown`, `knot.failure`, `knot.filesystem` and `knot.configuration`, the meters, spans and health of kollect and the flows and reports of each
+  `knot.shutdown` and `knot.failure`, the meters, spans and health of kollect and the flows and reports of each
   instance; an application maps them to its own logs.
 
 ## Security rules
@@ -196,37 +161,12 @@ failures and messages that reach a failure handler. Knot is built so that a mist
   report or a schema description; a `toString` shows the names and `SafeText.REDACTED` in place of every value.
 - **No raw input in exceptions.** Messages are constant text plus escaped, bounded fields; a refused name is reported
   without the name.
-- **Configuration touches storage only through a `ConfigStorage` the application hands it.** `knot-configuration-core`
-  does no I/O; the store reads and writes only the resources, keys and state area of its storage, and the catalog only
-  the target the application names. Every read is bounded before it happens, every write of several resources runs
-  under the lock of the storage with a write-ahead journal, and recovery rolls back only what matches the journal;
-  anything else is a conflict, never a blind overwrite. A failed lock, a corrupt file and an unknown newer version
-  fail closed, and a corrupt manifest is set aside, never deleted with its history.
-- **Configuration secrets never leave their field.** A `Secret` is masked in every `toString`, diagnostic, event,
-  `inspect` and schema; a reference such as `${env:NAME}` is trusted only from a text, never from the environment, an
-  override or defaults, and only on a secret field. A resolved value never reaches a written text, a history blob or
-  the catalog: the planner writes the unresolved tree. Every sink has a property test that no resolved value appears.
-- **Released configuration versions are frozen.** The `versions.lock` of the catalog records every released version
-  of a definition; a schema change that is not Compatible needs a raised version and a migration that passes the
-  migration contract of `knot-configuration-testing`. A field that stops being secret is always Breaking.
-- **Only the providers of `knot-filesystem` touch storage.** `knot-filesystem-local` reads and writes the disk, and
-  only below the roots the application mounts; `knot-filesystem-web` reads and writes only the origin private file
-  system and the Web Storage of its origin. Every other module never reads or writes a file, a directory or a path:
-  `knot-filesystem-directories` only computes paths, `knot-filesystem-archive` reads an archive through the provider
-  it is mounted on and never stages it on a disk. A dotenv text is a string the application read; a crash report reaches a
-  file, a log or a remote service only through a `FailureSink` of the application, which also owns its retention.
-- **Storage fails closed.** A path never leaves its mount: every name is checked, `..` never climbs out of a root, and
-  `knot-filesystem-local` resolves every path component by component from an open handle of its root, so swapping a
-  directory for a link never redirects an operation; an error of that check denies the operation. A write of a whole
-  file is atomic and, unless the mount says otherwise, durable: staged next to its target, flushed, renamed and the
-  directory flushed. Locks are keyed by the identity of a file and every wait for one is bounded. An archive is
-  checked entry by entry against its limits, its central directory against its local headers and every entry against
-  its CRC; a hostile entry is skipped and reported, never extracted outside its archive.
+- **No module touches storage.** A dotenv text is a string the application read; a crash report reaches a file, a log
+  or a remote service only through a `FailureSink` of the application, which also owns its retention.
 - **Foreign code is contained.** Shutdown tasks, sinks, renderers, classification rules and observers run inside
   `contained` or `attempted` of Kore. What they throw is counted and reported, never rethrown into the shutdown and
   never handed back to the failure handler as another failure. Fatal errors pass through.
-- **Every wait is bounded.** Every call of a provider has a timeout and a bulkhead, a lock a timeout, a shutdown a
-  grace period, every task a timeout and a cancellation grace, every sink a
+- **Every wait is bounded.** A shutdown has a grace period, every task a timeout and a cancellation grace, every sink a
   timeout, and the watchdog halts an overrunning shutdown when the installation asks for it. A fatal failure ends the
   process exactly once.
 - **Hide what Java must not reach.** Kotlin's `internal` is `public` in the bytecode, so a Java caller on the module
@@ -242,21 +182,14 @@ failures and messages that reach a failure handler. Knot is built so that a mist
 
 - Kotest `FunSpec` only, Kotest assertions only, no mocking library; fakes are environments declared with
   `environment { }`, host probes, the sinks and runtimes of `knot-testing` or live next to the tests that use them.
-  Shared test support lives in `knot-testing`, for the file system in `knot-filesystem-testing` and for the
-  configuration in `knot-configuration-testing`, never in main code. Every provider passes the contract of
-  `knot-filesystem-testing`, every `ConfigStorage` the storage contract of `knot-configuration-testing` and every
-  definition with migrations its migration contract; a fake of an internal seam of a module, such as the
-  disk of `knot-filesystem-local` or the browser of `knot-filesystem-web`, stays in the tests of that module.
+  Shared test support lives in `knot-testing`, never in main code; a fake of an internal seam of a module stays in the
+  tests of that module.
 - One `context` per behaviour or function; test names read as sentences.
 - Tests live in `src/commonUnitTest/kotlin`, which runs on the JVM and on Wasm, in the package of the code they test.
   A test that needs the JVM lives in `src/jvmUnitTest/kotlin`; a test of common code stays common wherever it can.
   `src/test` is rejected by the build. A `fixture` folder holds at least two files.
 - Time is virtual: shutdowns and failure handlers take the clock and the time source of the test scheduler of Kotest
   (`coroutineTestScope = true`).
-- Native code and the real disk are tested in the `integrationTest` suite of `knot-filesystem-local`, against a
-  temporary directory, gated on the operating system with `enabledIf`; a binding of the browser or the operating
-  system that only delegates carries `@DavilsPlatformBinding`, is excluded from coverage and is proven there or by
-  hand in a browser.
 - What ends a process is tested in a child JVM: the process tests of `knot-shutdown` start `ShutdownProbe` with a
   scenario and check its exit code and output.
 - Property tests with adversarial generators for every parser and every security invariant.
@@ -264,9 +197,7 @@ failures and messages that reach a failure handler. Knot is built so that a mist
 
 ## Build
 
-- A library module applies exactly one plugin, `id("knot.kotlin-library")`, `id("knot.serialization-library")` for a
-  module with `@Serializable` code, `id("knot.jvm-library")` or `id("knot.jvm-native-library")` for a JVM module with
-  C++, and declares nothing but its description
+- A library module applies exactly one plugin, `id("knot.kotlin-library")`, and declares nothing but its description
   and its dependencies, through the configurations of the source sets such as `commonMainApi`; the BOM applies
   `id("knot.bom")` and declares a constraint for every library module. `kore-testing` reaches every test suite through
   `knot.testing`. Detekt, Kover, Kotest, Trivy, the compiler and publishing are configured only in `build-logic`,
@@ -296,12 +227,6 @@ failures and messages that reach a failure handler. Knot is built so that a mist
   | `knot.changelog` | The changelog check |
   | `knot.license-header` | The license header check |
   | `knot.bom` | The Java platform of the BOM and its publication |
-  | `knot.jvm-library` | A plain JVM library module, composed like `knot.kotlin-library` |
-  | `knot.integration-testing` | The `integrationTest` suite of a JVM module |
-  | `knot.jni` | The C++ library of a JVM module: CMake, the generated loader, the native jars and their platforms |
-  | `knot.jvm-native-library` | `knot.jvm-library` with `knot.jni` |
-  | `knot.serialization` | The kotlinx.serialization compiler plugin |
-  | `knot.serialization-library` | `knot.kotlin-library` with `knot.serialization` |
 
   `knot.kotlin-library` composes them for a module and adds only the class paths the assurance gate reads;
   `knot.root` composes them for the root project. A new concern gets a plugin of its own, never a block in a
@@ -311,8 +236,7 @@ failures and messages that reach a failure handler. Knot is built so that a mist
   `release.publications.list` and `attest.subjects`. A module missing from the release list is silently left out of
   a release.
 - Dependencies are declared in `gradle/libs.versions.toml`. Libraries of JetBrains, Kore, konfetti and kollect may be
-  added when they are needed; kontinuity is approved for `knot-filesystem`, only as a direct
-  dependency, never as a module of its own, and kaml for `knot-configuration`; every other dependency needs the approval of a maintainer.
+  added when they are needed; every other dependency needs the approval of a maintainer.
 - Only `repo.davils.com` serves `com.davils` and its subgroups, through `exclusiveContent`. Everything else comes
   from Maven Central, except the Gradle plugins `kotlin-dsl`, `kotlinx-benchmark-plugin` and
   `kotest-framework-plugin-gradle`, which only the Gradle Plugin Portal has, and Node.js and Yarn, which come from
@@ -324,7 +248,7 @@ failures and messages that reach a failure handler. Knot is built so that a mist
   ./gradlew kreateResolveAndLockAll :build-logic:dependencies --write-locks --write-verification-metadata pgp,sha256 --export-keys --no-configuration-cache
   ```
 
-- Knot builds only with released versions of Kreate, Kore, konfetti, kollect, kontinuity and kaml. `gradle/verification-metadata.xml`
+- Knot builds only with released versions of Kreate, Kore, konfetti and kollect. `gradle/verification-metadata.xml`
   trusts `com.davils` artifacts only by the signature of the Davils release key
   `36F578E8AD2D4391E0FA6C18154C625FAD370063`; a snapshot is never put into the catalog, and no trust rule for unsigned
   snapshots is ever added.
@@ -335,27 +259,12 @@ failures and messages that reach a failure handler. Knot is built so that a mist
   `./gradlew kreateStandardsReview --standard=<id> --note="..."`. Only standards with stable, structured sources are
   tracked, such as the HTML standard, RFCs and Unicode; a repository that is released too often or not tagged is not.
 
-## Native code
-
-C++ exists only where the JDK cannot reach the operating system: the watchers of macOS (FSEvents) and Windows
-(`ReadDirectoryChangesW`) and the confined handles of Windows in `knot-filesystem-local`. It is C++20, compiled with
-every warning as an error, control flow guard, Spectre mitigation and clang-tidy on Windows, and hardened by
-`jni/<library>/cmake/Hardening.cmake`. Every resource is a `final` class that owns what it acquires through RAII, every
-member function is `noexcept`, and nothing throws across JNI. Only primitives and direct `ByteBuffer`s cross the
-boundary: a handle travels as a `jlong` of a handle table with generations, never as a raw pointer, a result as a
-`jlong` that is the value or the negated error code, and C++ never creates a Java object, calls back into Java or keeps
-a reference to one. A native function performs one operation of the operating system; decisions, loops, retries,
-timeouts, validation and the decoding of records stay in Kotlin behind an internal `<Name>Api` seam with a native
-binding and a fake. Kotlin owns every handle and closes it exactly once; cancelling and closing are idempotent. The
-CMake of a platform returns early on every other platform, so Linux builds no C++.
-
 ## Kore internals
 
 Knot opts into these `@DavilsInternal` declarations of Kore; Kore changes them only in a major version: `SafeText.text`,
 `SafeText.quoted`, `SafeText.isSafe`, `SafeText.REDACTED`, `immutableList`, `immutableSet`, `immutableMap` and, since
-1.2.0, `guard`, and, since 1.4.0, `OrderedMap`, `OrderedSet`, `DavilsPlatformBinding`, `NativeResult`, `NativeLibrary` and
-`NativeLoader`, `grownDelay`, `equalJitter` and `WorkBudget` for the file system; it uses `SingleFlight`, an
-`@DavilsExperimental` declaration, internally only. A new use is added here and to the table of Kore's `AGENTS.md`.
+1.2.0, `guard`, and, since 1.4.0, `DavilsPlatformBinding`. A new use is added here and to the table of Kore's
+`AGENTS.md`.
 
 ## Public API
 
