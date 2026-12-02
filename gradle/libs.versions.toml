@@ -10,8 +10,10 @@ coroutines = "1.11.0"
 serialization = "1.13.0"
 kotlinx-io = "0.9.3"
 
-# classpath patches to fix vulnerabilities
+# classpath patches to fix vulnerabilities, read by knot.tool-classpaths through findVersion
+#noinspection UnusedVersionCatalogEntry
 tooling-jackson = "2.23.0"
+#noinspection UnusedVersionCatalogEntry
 tooling-bouncycastle = "1.87"
 
 [libraries]
