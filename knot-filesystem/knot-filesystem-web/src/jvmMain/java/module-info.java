@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-@SuppressWarnings("module")
 module com.davils.knot.filesystem.web {
     requires transitive kotlin.stdlib;
     requires transitive com.davils.kore.core;

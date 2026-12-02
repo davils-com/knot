@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-@SuppressWarnings("module")
 module com.davils.knot.configuration.store {
     requires transitive kotlin.stdlib;
     requires transitive kotlinx.coroutines.core;
