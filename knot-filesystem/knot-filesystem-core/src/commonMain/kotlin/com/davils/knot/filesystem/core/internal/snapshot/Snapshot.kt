@@ -29,7 +29,7 @@ private const val KEEP_NUMERATOR: Int = 9
 private const val KEEP_DENOMINATOR: Int = 10
 private const val SCAN_ROUNDS: Int = 2
 
-internal class Snapshot(val maxNodes: Int, val sequence: SequenceCounter) {
+internal class Snapshot(val maxNodes: Int, sequence: SequenceCounter) {
     private val lock: Guard = guard()
     private val table: NodeTable = NodeTable()
     private val pruning: SnapshotPruning = SnapshotPruning(table)

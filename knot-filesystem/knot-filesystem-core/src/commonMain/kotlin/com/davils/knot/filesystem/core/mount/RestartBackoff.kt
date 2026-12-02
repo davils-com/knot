@@ -57,7 +57,7 @@ public class RestartBackoff internal constructor(
                 FileSystemViolationCodes.INVALID_DURATION,
             )
         }
-        if (!(multiplier >= 1.0 && multiplier <= MAX_MULTIPLIER)) {
+        if (multiplier !in 1.0..MAX_MULTIPLIER) {
             fail(::multiplier, "must lie between 1 and $MAX_MULTIPLIER", FileSystemViolationCodes.INVALID_SETTING)
         }
         inSetting(

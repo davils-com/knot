@@ -32,12 +32,16 @@ internal class RefreshCoordinator(private val scope: CoroutineScope, private val
     private var isClosed: Boolean = false
 
     fun refresh(request: RefreshRequest): Deferred<FileChangeBatch> {
+        submit(request)
+        return request.completion
+    }
+
+    fun submit(request: RefreshRequest) {
         val queue = lock.locked {
             queues.takeUnless { isClosed }?.getOrPut(request.path.scheme) { MountQueue(scope, run) }
         }
         if (queue == null) request.cancel()
         queue?.submit(request)
-        return request.completion
     }
 
     fun forget(scheme: Scheme) {

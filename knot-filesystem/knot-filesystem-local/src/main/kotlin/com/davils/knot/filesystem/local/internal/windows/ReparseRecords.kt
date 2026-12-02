@@ -40,7 +40,8 @@ internal object ReparseRecords {
     )
 
     fun encode(target: String, isRelative: Boolean): ByteBuffer? {
-        val substitute = target.takeIf { isRelative } ?: NT_PREFIX + target
+        val absolute = NT_PREFIX + target
+        val substitute = target.takeIf { isRelative } ?: absolute
         val pathBytes = (substitute.length + target.length) * Char.SIZE_BYTES
         val total = SYMLINK_PATHS + pathBytes
         if (total > MAX_SIZE) return null

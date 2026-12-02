@@ -23,7 +23,7 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * A key-value area of the Web Storage of the origin, such as the settings of an application in `localStorage`, that
- * sees only the entries whose key starts with its [prefix].
+ * sees only the entries whose key starts with its [prefix][WebStorageConfiguration.prefix].
  *
  * ```kotlin
  * val storage = webStorage(WebStorageArea.Local) { prefix = "inventory." }

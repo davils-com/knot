@@ -132,8 +132,7 @@ internal class FileSystemRuntime(val configuration: FileSystemConfiguration) {
         val refusal = FileFailure.Unavailable(CLOSED).takeIf { isClosed }
             ?: FileFailure.Unavailable(TOO_MANY_MOUNTS).takeUnless { table.reserve(declared.scheme) }
         if (refusal != null) return FileResult.Failure(root, refusal)
-        val source = sourceOf(declared)
-        val attached = when (source) {
+        val attached = when (val source = sourceOf(declared)) {
             is ProviderResult.Success -> FileResult.Success(attached(declared, source.value.first, source.value.second))
             is ProviderResult.Failure -> FileResult.Failure(root, source.failure)
         }
@@ -250,7 +249,7 @@ internal class FileSystemRuntime(val configuration: FileSystemConfiguration) {
             window = window,
             timeSource = configuration.timeSource,
             telemetry = telemetry,
-            submit = { request -> coordinator.refresh(request) },
+            submit = { request -> coordinator.submit(request) },
             onState = { watchersChanged() },
         )
         return MountWatcher(

@@ -41,7 +41,11 @@ private val DEEP: RelativePath = RelativePath.parse("deep/er/file.txt")
 private val MANY: RelativePath = RelativePath.parse("many")
 
 internal class WritingChecks(private val subject: ContractSubject) {
-    fun checks(): List<ProviderCheck> = fileChecks() + placementChecks() + directoryChecks()
+    fun checks(): List<ProviderCheck> = buildList {
+        addAll(fileChecks())
+        addAll(placementChecks())
+        addAll(directoryChecks())
+    }
 
     private fun fileChecks(): List<ProviderCheck> = listOf(
         ProviderCheck(group = GROUP, name = "writes a file that was not there") {

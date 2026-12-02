@@ -54,8 +54,7 @@ internal class RefreshRun(
     }
 
     private suspend fun refresh(request: RefreshRequest, events: MutableList<FileEvent>) {
-        val attributes = mutations.stat(request.path, FileOperation.List, isGated = false)
-        when (attributes) {
+        when (val attributes = mutations.stat(request.path, FileOperation.List, isGated = false)) {
             is FileResult.Success -> {
                 when (val observed = changes.observed(request.path, attributes.value, events)) {
                     is ProviderResult.Success -> if (observed.value.attributes.isDirectory) descend(request, events)

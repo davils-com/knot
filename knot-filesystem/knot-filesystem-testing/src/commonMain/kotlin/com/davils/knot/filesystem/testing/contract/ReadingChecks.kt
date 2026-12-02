@@ -22,6 +22,7 @@ import com.davils.knot.filesystem.core.provider.ProviderResult
 import com.davils.knot.filesystem.testing.ProviderCheck
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.launch
 
 private const val GROUP: String = "reading"
@@ -111,7 +112,7 @@ internal class ReadingChecks(private val subject: ContractSubject) {
             subject.use { provider ->
                 val chunks = provider.read(path = Seed.A, offset = 0L, length = null, chunkSize = 1)
                 val isCancelled = coroutineScope {
-                    val job = launch { chunks.collect { cancel() } }
+                    val job = launch { chunks.collect { currentCoroutineContext().cancel() } }
                     job.join()
                     job.isCancelled
                 }

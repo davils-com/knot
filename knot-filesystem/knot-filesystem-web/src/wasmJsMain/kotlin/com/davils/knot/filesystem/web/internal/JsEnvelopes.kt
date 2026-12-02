@@ -22,7 +22,7 @@ import kotlinx.coroutines.await
 import kotlin.js.Promise
 
 internal suspend fun settled(promise: Promise<JsAny?>?): BrowserResult<JsAny?> {
-    val envelope = promise?.let(::settle)?.await<JsAny?>() ?: return BrowserResult.UNAVAILABLE
+    val envelope = promise?.let(::settle)?.await() ?: return BrowserResult.UNAVAILABLE
     val failure = envelopeError(envelope)?.let(::browserFailureOf)
     return failure?.let { found -> BrowserResult.Failed(found) } ?: BrowserResult.Ok(envelopeValue(envelope))
 }

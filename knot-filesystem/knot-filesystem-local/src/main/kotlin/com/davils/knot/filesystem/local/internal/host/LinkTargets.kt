@@ -41,7 +41,8 @@ internal object LinkTargets {
 
     private fun stepped(combined: List<String>, name: String): List<String> {
         if (name == CURRENT) return combined
-        return combined.dropLast(1).takeIf { name == PARENT } ?: combined + name
+        val descended = combined + name
+        return combined.dropLast(1).takeIf { name == PARENT } ?: descended
     }
 
     private fun parsePosix(target: String): LinkTarget {

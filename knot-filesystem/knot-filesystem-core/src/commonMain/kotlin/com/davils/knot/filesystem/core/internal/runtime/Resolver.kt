@@ -73,9 +73,8 @@ internal class Resolver(
         is ProviderResult.Failure -> located
     }
 
-    private suspend fun layered(path: Path, host: Path, hostTarget: Target): ProviderResult<Target> {
-        val lease = open(host, hostTarget)
-        return when (lease) {
+    private suspend fun layered(path: Path, host: Path, hostTarget: Target): ProviderResult<Target> =
+        when (val lease = open(host, hostTarget)) {
             is ProviderResult.Success -> ProviderResult.Success(
                 Target(
                     mount = hostTarget.mount,
@@ -87,7 +86,6 @@ internal class Resolver(
 
             is ProviderResult.Failure -> lease
         }
-    }
 
     private suspend fun opened(archive: Path, attributes: FileAttributes, host: Target): ProviderResult<FileProvider> {
         val source = HostArchiveSource(archive, attributes, host.mount.limits.archive) { offset, length ->

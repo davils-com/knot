@@ -185,9 +185,8 @@ public class HostPath internal constructor(
          * [HostPathProblem] and shows the text escaped and shortened.
          * @since 1.4.0
          */
-        public fun parse(text: String, style: PathStyle = PathStyle.current): HostPath {
-            val parsed = HostPathGrammar.parse(text, style)
-            return when (parsed) {
+        public fun parse(text: String, style: PathStyle = PathStyle.current): HostPath =
+            when (val parsed = HostPathGrammar.parse(text, style)) {
                 is ParsedHostPath.Valid -> {
                     parsed.path
                 }
@@ -196,7 +195,6 @@ public class HostPath internal constructor(
                     throw IllegalArgumentException("${SafeText.quoted(text)} is no host path: ${parsed.problem}")
                 }
             }
-        }
 
         /**
          * Parses [text] as an absolute path of [style], or returns `null` if it is none.

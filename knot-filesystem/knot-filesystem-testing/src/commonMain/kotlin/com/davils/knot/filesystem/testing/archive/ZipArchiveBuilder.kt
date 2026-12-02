@@ -309,7 +309,8 @@ public class ZipArchiveBuilder internal constructor() {
         val position = out.size.toLong()
         val count = zip64Entries ?: entries.size.toLong()
         out.int(ZIP64_END_SIGNATURE)
-        out.long(zip64RecordSize ?: ZIP64_RECORD_SIZE + zip64Extensible.size)
+        val defaultRecordSize = ZIP64_RECORD_SIZE + zip64Extensible.size
+        out.long(zip64RecordSize ?: defaultRecordSize)
         out.short(ZIP64_VERSION)
         out.short(ZIP64_VERSION)
         out.int(zip64Disk.toInt())

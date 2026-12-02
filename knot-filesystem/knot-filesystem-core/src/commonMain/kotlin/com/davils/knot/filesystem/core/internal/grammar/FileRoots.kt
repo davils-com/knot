@@ -41,8 +41,7 @@ internal object FileRoots {
         segment != null && (looksLikeDrive(segment) || segment.startsWith(SHARE_PREFIX))
 
     fun parse(text: String): Parsed<List<String>, PathProblem> {
-        val local = localOf(text)
-        if (local == null) return shared(text.removePrefix(SEPARATOR.toString().repeat(2)))
+        val local = localOf(text) ?: return shared(text.removePrefix(SEPARATOR.toString().repeat(2)))
         return rootedOrPosix(local)
     }
 

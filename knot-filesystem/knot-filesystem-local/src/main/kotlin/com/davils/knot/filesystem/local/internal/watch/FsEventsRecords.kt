@@ -39,8 +39,7 @@ internal object FsEventsRecords {
         position: Int,
         found: List<FsEventsRecord>,
     ): List<FsEventsRecord>? {
-        val record = recordAt(view, length, position)
-        if (record == null) return found.takeIf { position >= length }
+        val record = recordAt(view, length, position) ?: return found.takeIf { position >= length }
         return recordsFrom(view = view, length = length, position = record.second, found = found + record.first)
     }
 

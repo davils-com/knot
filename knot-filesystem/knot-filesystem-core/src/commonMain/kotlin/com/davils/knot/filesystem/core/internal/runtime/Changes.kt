@@ -93,8 +93,7 @@ internal class Changes(
         sink: MutableList<FileEvent>? = null,
     ): ProviderResult<EntryFacts> {
         val parentPath = nodeParent(path) ?: return rootFacts(path)
-        val parent = materialise(parentPath)
-        return when (parent) {
+        return when (val parent = materialise(parentPath)) {
             is ProviderResult.Success -> observedBelow(
                 parentRef = parent.value,
                 path = path,

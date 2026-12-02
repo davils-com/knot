@@ -25,13 +25,13 @@ import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
 internal class Subscriber(capacity: Int, val filter: (FileChangeBatch) -> FileChangeBatch?) {
-    private val channel: Channel<FileChangeBatch> = Channel(capacity)
     private val lagging: AtomicBoolean = AtomicBoolean(false)
 
-    val batches: ReceiveChannel<FileChangeBatch> get() = channel
+    val batches: ReceiveChannel<FileChangeBatch>
+        field = Channel<FileChangeBatch>(capacity)
 
     fun offer(batch: FileChangeBatch): Boolean {
-        val isAccepted = channel.trySend(batch).isSuccess
+        val isAccepted = batches.trySend(batch).isSuccess
         if (!isAccepted) lagging.store(true)
         return isAccepted
     }
@@ -39,6 +39,6 @@ internal class Subscriber(capacity: Int, val filter: (FileChangeBatch) -> FileCh
     fun caughtUp(): Boolean = lagging.exchange(false)
 
     fun close() {
-        channel.close()
+        batches.close()
     }
 }

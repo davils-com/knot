@@ -39,5 +39,8 @@ internal class RestartSchedule(private val backoff: RestartBackoff, private val 
         return equalJitter(delay = grown, fraction = entropy.nextFraction())
     }
 
-    fun failuresAfter(previous: Int, lifetime: Duration): Int = 1.takeIf { lifetime >= backoff.maximum } ?: previous + 1
+    fun failuresAfter(previous: Int, lifetime: Duration): Int {
+        val next = previous + 1
+        return 1.takeIf { lifetime >= backoff.maximum } ?: next
+    }
 }

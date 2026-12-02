@@ -107,8 +107,7 @@ internal class GlobLexer(private val segment: String) {
     }
 
     private fun characterClass() {
-        val parsed = ClassParser(segment, index + 1).parse()
-        when (parsed) {
+        when (val parsed = ClassParser(segment, index + 1).parse()) {
             is ClassParser.Parsing.Done -> {
                 append(GlobElement.Single(parsed.predicate, literal = null))
                 index = parsed.end

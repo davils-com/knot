@@ -85,8 +85,11 @@ public class ProviderContract(
         return checks.toList()
     }
 
-    private fun writingChecks(): List<ProviderCheck> =
-        WritingChecks(subject).checks() + LimitChecks(subject).checks() + AtomicityChecks(subject).checks()
+    private fun writingChecks(): List<ProviderCheck> = buildList {
+        addAll(WritingChecks(subject).checks())
+        addAll(LimitChecks(subject).checks())
+        addAll(AtomicityChecks(subject).checks())
+    }
 
     /**
      * Holds the defaults.
