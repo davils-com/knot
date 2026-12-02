@@ -156,9 +156,14 @@ public class LayeredEnvironment internal constructor(private val declarations: D
         val layered = layers.flatMap { layer -> layer.names }
         val defaulted = declarations.changes.defaults.map { (name, _) -> name }
         val aliased = declarations.rules.aliases.map { (name, _) -> name }
-        (declared + layered + base.names + defaulted + aliased).forEach { name ->
-            collected.getOrPut(keyOf(name)) { name }
+        val candidates = buildList {
+            addAll(declared)
+            addAll(layered)
+            addAll(base.names)
+            addAll(defaulted)
+            addAll(aliased)
         }
+        candidates.forEach { name -> collected.getOrPut(keyOf(name)) { name } }
         return collected.values.filterTo(LinkedHashSet()) { name -> resolved(name) != null }
     }
 

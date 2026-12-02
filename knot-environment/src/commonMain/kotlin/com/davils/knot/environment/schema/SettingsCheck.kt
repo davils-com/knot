@@ -66,8 +66,7 @@ internal class SettingsCheck(
     }
 
     private fun storeDefault(setting: Setting<*>) {
-        val default = setting.default
-        if (default == null) return missing(setting)
+        val default = setting.default ?: return missing(setting)
         values[setting] = default
     }
 

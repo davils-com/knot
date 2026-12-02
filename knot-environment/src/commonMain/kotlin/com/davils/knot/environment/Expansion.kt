@@ -28,7 +28,7 @@ private const val CYCLE_REASON: String = "refers back to itself through its refe
 private const val DEEP_REASON: String =
     "follows more than ${EnvironmentLimits.MAX_EXPANSION_DEPTH} references or expands to more than " +
         "${EnvironmentLimits.MAX_EXPANDED_LENGTH} characters"
-private const val MALFORMED_REASON: String = "holds a reference that is not written as \${NAME} or \${NAME:-default}"
+private const val MALFORMED_REASON: String = $$"holds a reference that is not written as ${NAME} or ${NAME:-default}"
 
 internal class Expansion(
     private val variable: String,

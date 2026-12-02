@@ -69,13 +69,13 @@ private const val STRICT_MESSAGE: String = "A strict schema needs a prefix"
 public abstract class EnvironmentSchema(public val prefix: String = "", public val isStrict: Boolean = false) {
     private val declared: MutableList<Setting<*>> = mutableListOf()
     private val declaredNames: MutableSet<String> = mutableSetOf()
-    private val duplicatedNames: MutableSet<String> = linkedSetOf()
     internal var hasTooManySettings: Boolean = false
         private set
 
     internal val settings: List<Setting<*>> get() = declared.immutableList()
 
-    internal val duplicates: Set<String> get() = duplicatedNames
+    internal val duplicates: Set<String>
+        field = linkedSetOf<String>()
 
     init {
         require(!isStrict || prefix.isNotEmpty()) { STRICT_MESSAGE }
@@ -266,7 +266,7 @@ public abstract class EnvironmentSchema(public val prefix: String = "", public v
             hasTooManySettings = true
             return
         }
-        if (!declaredNames.add(setting.name)) duplicatedNames += setting.name
+        if (!declaredNames.add(setting.name)) duplicates += setting.name
         declared += setting
     }
 
