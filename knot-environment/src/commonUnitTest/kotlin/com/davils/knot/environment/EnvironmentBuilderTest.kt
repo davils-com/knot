@@ -252,12 +252,12 @@ class EnvironmentBuilderTest : FunSpec({
         }
 
         test("reports too many layers declared with blocks without running the extra blocks") {
-            var ran = 0
+            val ran = mutableListOf<Int>()
 
             refusalOf {
-                repeat(EnvironmentLimits.MAX_LAYERS + 1) { layer { ran += 1 } }
+                repeat(EnvironmentLimits.MAX_LAYERS + 1) { index -> layer { ran += index } }
             } shouldBe listOf(LAYERS_PATH to EnvironmentViolationCodes.TOO_MANY_LAYERS)
-            ran shouldBe EnvironmentLimits.MAX_LAYERS
+            ran.size shouldBe EnvironmentLimits.MAX_LAYERS
         }
 
         test("reports the problems of a layer declared with a block under its position") {

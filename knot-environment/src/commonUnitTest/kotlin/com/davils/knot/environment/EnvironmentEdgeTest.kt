@@ -74,12 +74,12 @@ class EnvironmentEdgeTest : FunSpec({
         test("keeps a dollar at the end and before other characters") {
             val composed = environment {
                 variable(name = HOME, value = "a$")
-                variable(name = GHOST, value = "\$b")
+                variable(name = GHOST, value = $$"$b")
                 expand()
             }
 
             composed.variable(HOME) shouldBe "a$"
-            composed.variable(GHOST) shouldBe "\$b"
+            composed.variable(GHOST) shouldBe $$"$b"
         }
     }
 

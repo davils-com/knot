@@ -30,13 +30,13 @@ private const val SECRET: String = "hunter2-secret"
 private const val NEWLINE: String = "\n"
 private const val NAME: String = "A"
 private const val MAX_FRAGMENT: Int = 64
-private const val LITERAL: String = """a \n ${'$'}{B} # not a comment"""
-private const val ESCAPED: String = """line\nnext\t\"quoted\" \\ \${'$'}"""
+private const val LITERAL: String = $$"""a \n ${B} # not a comment"""
+private const val ESCAPED: String = """line\nnext\t\"quoted\" \\ \$"""
 private const val TAB: String = "\t"
 private const val QUOTE: String = "\""
 private const val BACKSLASH: String = "\\"
 private const val UNESCAPED: String =
-    "line" + NEWLINE + "next" + TAB + QUOTE + "quoted" + QUOTE + " " + BACKSLASH + " ${'$'}"
+    "line" + NEWLINE + "next" + TAB + QUOTE + "quoted" + QUOTE + " " + BACKSLASH + " $"
 
 private fun dotenvOf(vararg lines: String): Environment = environment { dotenv(lines.joinToString(NEWLINE)) }
 
@@ -57,14 +57,14 @@ class DotenvTest : FunSpec({
                 "export DB_USER=knot",
                 "",
                 "EMPTY=",
-                "URL=http://example.com/#anchor",
+                "URL=https://example.com/#anchor",
             )
 
             parsed.variable("DB_HOST") shouldBe "localhost"
             parsed.variable("DB_PORT") shouldBe "5432"
             parsed.variable("DB_USER") shouldBe "knot"
             parsed.variable("EMPTY") shouldBe ""
-            parsed.variable("URL") shouldBe "http://example.com/#anchor"
+            parsed.variable("URL") shouldBe "https://example.com/#anchor"
         }
 
         test("keep the last value of a name assigned twice") {

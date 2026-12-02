@@ -17,6 +17,7 @@
 package com.davils.knot.environment.schema
 
 import com.davils.knot.environment.EnvironmentBuilder
+import com.davils.knot.environment.EnvironmentLimits
 import com.davils.knot.environment.EnvironmentViolationCodes
 import com.davils.knot.environment.environment
 import com.davils.knot.environment.schema.fixture.Duplicated
@@ -75,6 +76,25 @@ class EnvironmentSchemaTest : FunSpec({
             settings[ServerSettings.mode] shouldBe Mode.Safe
         }
 
+        test("reads every entry of an enum") {
+            val settings = ServerSettings.load(
+                environment {
+                    variable(name = TOKEN_NAME, value = SECRET)
+                    variable(name = "SERVER_MODE", value = "fast")
+                },
+            )
+
+            settings[ServerSettings.mode] shouldBe Mode.Fast
+        }
+
+        test("reads one of the choices of a setting") {
+            val schema = object : EnvironmentSchema() {
+                val tier: Setting<String> = choice("TIER", "gold", "silver")
+            }
+
+            schema.load(environment { variable(name = "TIER", value = "Silver") })[schema.tier] shouldBe "silver"
+        }
+
         test("gives nothing for an optional setting that is not set") {
             val settings = ServerSettings.load(environment { variable(name = TOKEN_NAME, value = SECRET) })
 
@@ -111,8 +131,8 @@ class EnvironmentSchemaTest : FunSpec({
 
         test("reports a failing expansion and a crashing rule") {
             violationsOf(Loose) {
-                variable(name = "NAME", value = "${'$'}{MISSING}")
-                variable(name = "CRASH", value = "1")
+                variable(name = "NAME", value = $$"${MISSING}")
+                variable(name = Loose.crashing.name, value = "1")
                 expand()
             } shouldContainExactlyInAnyOrder listOf(
                 """settings["NAME"]""" to EnvironmentViolationCodes.UNRESOLVED_REFERENCE,
@@ -123,6 +143,8 @@ class EnvironmentSchemaTest : FunSpec({
         test("refuses a broken schema") {
             violationsOf(Duplicated) {} shouldBe
                 listOf("""settings["NAME"]""" to EnvironmentViolationCodes.INVALID_SCHEMA)
+            Duplicated.second.name shouldBe Duplicated.first.name
+            Oversized.all.size shouldBe EnvironmentLimits.MAX_SETTINGS + 1
             violationsOf(Oversized) {}.first() shouldBe ("settings" to EnvironmentViolationCodes.INVALID_SCHEMA)
         }
 
@@ -150,6 +172,7 @@ class EnvironmentSchemaTest : FunSpec({
         test("hides the default of a secret") {
             val described = Loose.describe()
 
+            described[1].name shouldBe Loose.key.name
             described[1].defaultText shouldBe "****"
             described[1].isSecret shouldBe true
             described.toString() shouldNotContain LOOSE_SECRET

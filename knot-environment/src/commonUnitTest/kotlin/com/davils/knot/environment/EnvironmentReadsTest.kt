@@ -38,6 +38,7 @@ private const val THIRD: Int = 3
 private const val HOSTS: String = "HOSTS"
 private const val TOKEN: String = "TOKEN"
 private const val TIMEOUT: String = "TIMEOUT"
+private const val LEVEL: String = "LEVEL"
 
 private val variables: Environment = environment {
     variable(name = PORT, value = PORT_NUMBER.toString())
@@ -45,7 +46,7 @@ private val variables: Environment = environment {
     variable(name = "RATIO", value = RATIO_VALUE.toString())
     variable(name = "ENABLED", value = "true")
     variable(name = TIMEOUT, value = "30s")
-    variable(name = "LEVEL", value = "info")
+    variable(name = LEVEL, value = "info")
     variable(name = HOSTS, value = " a, b ,,c ")
     variable(name = "PORTS", value = "1,2,3")
     variable(name = "LABELS", value = "team=core, tier = gold ,team=edge")
@@ -64,7 +65,8 @@ class EnvironmentReadsTest : FunSpec({
             variables.double("RATIO") shouldBe RATIO_VALUE
             variables.boolean("ENABLED") shouldBe true
             variables.duration(TIMEOUT) shouldBe TIMEOUT_SECONDS.seconds
-            variables.enum<Level>("LEVEL") shouldBe Level.Info
+            variables.enum<Level>(LEVEL) shouldBe Level.Info
+            environment { variable(name = LEVEL, value = "debug") }.enum<Level>(LEVEL) shouldBe Level.Debug
         }
 
         test("give nothing for a variable that is not set") {

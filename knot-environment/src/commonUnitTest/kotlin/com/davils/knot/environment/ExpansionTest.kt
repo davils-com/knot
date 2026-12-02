@@ -40,8 +40,8 @@ class ExpansionTest : FunSpec({
             val composed = expanded {
                 variable(name = HOST, value = "example.com")
                 variable(name = "PORT", value = "8443")
-                variable(name = "ORIGIN", value = "${'$'}{HOST}:${'$'}{PORT}")
-                variable(name = URL, value = "https://${'$'}{ORIGIN}/")
+                variable(name = "ORIGIN", value = $$"${HOST}:${PORT}")
+                variable(name = URL, value = $$"https://${ORIGIN}/")
             }
 
             composed.variable(URL) shouldBe "https://example.com:8443/"
@@ -49,7 +49,7 @@ class ExpansionTest : FunSpec({
 
         test("use their default when the variable is not set") {
             val composed = expanded {
-                variable(name = URL, value = "${'$'}{HOST:-localhost}:${'$'}{PORT:-}")
+                variable(name = URL, value = $$"${HOST:-localhost}:${PORT:-}")
             }
 
             composed.variable(URL) shouldBe "localhost:"
@@ -59,18 +59,18 @@ class ExpansionTest : FunSpec({
             expanded {
                 variable(
                     name = "PRICE",
-                    value = "5$ and $$ and \$x",
+                    value = $$"5$ and $$ and $x",
                 )
-            }.variable("PRICE") shouldBe "5$ and $ and \$x"
+            }.variable("PRICE") shouldBe $$"5$ and $ and $x"
         }
 
         test("are not replaced without expand") {
-            environment { variable(name = URL, value = "${'$'}{HOST}") }.variable(URL) shouldBe "${'$'}{HOST}"
+            environment { variable(name = URL, value = $$"${HOST}") }.variable(URL) shouldBe $$"${HOST}"
         }
 
         test("are read through the scope from the unscoped names") {
             val composed = environment {
-                variable(name = "APP_URL", value = "${'$'}{APP_HOST}/")
+                variable(name = "APP_URL", value = $$"${APP_HOST}/")
                 variable(name = "APP_HOST", value = "example.com")
                 scope("APP_")
                 expand()
@@ -81,7 +81,7 @@ class ExpansionTest : FunSpec({
     }
 
     context("missing references") {
-        val block: EnvironmentBuilder.() -> Unit = { variable(name = URL, value = "${'$'}{HOST}/") }
+        val block: EnvironmentBuilder.() -> Unit = { variable(name = URL, value = $$"${HOST}/") }
 
         test("fail by default, naming the variable that was read") {
             val failure = failureOf(expanded(block = block), URL)
@@ -92,31 +92,31 @@ class ExpansionTest : FunSpec({
 
         test("expand to nothing or stay as written when asked to") {
             expanded(MissingReference.Empty, block).variable(URL) shouldBe "/"
-            expanded(MissingReference.Keep, block).variable(URL) shouldBe "${'$'}{HOST}/"
+            expanded(MissingReference.Keep, block).variable(URL) shouldBe $$"${HOST}/"
         }
     }
 
     context("broken references") {
         test("fail on a cycle") {
             val composed = expanded {
-                variable(name = "A", value = "${'$'}{B}")
-                variable(name = "B", value = "${'$'}{A}")
+                variable(name = "A", value = $$"${B}")
+                variable(name = "B", value = $$"${A}")
             }
 
             failureOf(composed, "A").code shouldBe EnvironmentViolationCodes.EXPANSION_CYCLE
         }
 
         test("fail on a malformed reference") {
-            failureOf(expanded { variable(name = URL, value = "${'$'}{HOST") }, URL).code shouldBe
+            failureOf(expanded { variable(name = URL, value = $$"${HOST") }, URL).code shouldBe
                 EnvironmentViolationCodes.INVALID_REFERENCE
-            failureOf(expanded { variable(name = URL, value = "${'$'}{}") }, URL).code shouldBe
+            failureOf(expanded { variable(name = URL, value = $$"${}") }, URL).code shouldBe
                 EnvironmentViolationCodes.INVALID_REFERENCE
         }
 
         test("fail on a chain deeper than the limit") {
             val depth = EnvironmentLimits.MAX_EXPANSION_DEPTH + 1
             val composed = expanded {
-                repeat(depth) { index -> variable(name = "V$index", value = "${'$'}{V${index + 1}}") }
+                repeat(depth) { index -> variable(name = "V$index", value = $$"${V$${index + 1}}") }
                 variable(name = "V$depth", value = "end")
             }
 
@@ -126,14 +126,14 @@ class ExpansionTest : FunSpec({
         test("fail on a value that grows beyond the limit, without exhausting memory") {
             val composed = expanded {
                 variable(name = "V0", value = "x".repeat(4_096))
-                repeat(12) { index -> variable(name = "V${index + 1}", value = "${'$'}{V$index}${'$'}{V$index}") }
+                repeat(12) { index -> variable(name = "V${index + 1}", value = $$"${V$$index}${V$$index}") }
             }
 
             failureOf(composed, "V12").code shouldBe EnvironmentViolationCodes.EXPANSION_TOO_LARGE
         }
 
         test("never show a value in the message") {
-            val composed = expanded { variable(name = URL, value = "$SECRET${'$'}{MISSING}") }
+            val composed = expanded { variable(name = URL, value = $$"$$SECRET${MISSING}") }
 
             failureOf(composed, URL).message.orEmpty() shouldNotContain SECRET
         }
