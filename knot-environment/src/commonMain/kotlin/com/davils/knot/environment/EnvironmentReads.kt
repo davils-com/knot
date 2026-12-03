@@ -23,7 +23,7 @@ import com.davils.kore.core.arguments.conversion.Converter
 import com.davils.kore.core.arguments.conversion.Converters
 import com.davils.kore.core.collection.immutableList
 import com.davils.kore.core.collection.immutableMap
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.identity.Uuid
 import com.davils.kore.core.size.DataSize
 import com.davils.kore.core.text.SafeText
@@ -268,7 +268,7 @@ private fun elementsOf(name: String, raw: String, separator: Char): List<String>
 }
 
 private fun <T> converted(name: String, raw: String, converter: Converter<T>): T {
-    val result = contained { converter.convert(raw) }
+    val result = isolated { converter.convert(raw) }
     val reason = "cannot be read as ${SafeText.quoted(converter.typeName)}"
     return result.getOrElse { throw unreadable(name, reason) }
 }

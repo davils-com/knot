@@ -18,7 +18,7 @@ package com.davils.knot.failure.classify
 
 import com.davils.knot.failure.FailureLimits
 import com.davils.knot.failure.FailureSeverity
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 
 /**
  * Decides how severe a failure is, as [FailureClassificationBuilder] declares it.
@@ -72,7 +72,7 @@ public class FailureClassification internal constructor(
     override fun toString(): String = "FailureClassification(fatal=${fatalRules.size}, ignore=${ignoreRules.size})"
 
     private fun matches(rule: (Throwable) -> Boolean, cause: Throwable): Boolean {
-        val matched = contained { rule(cause) }
+        val matched = isolated { rule(cause) }
         return matched.getOrDefault(false)
     }
 

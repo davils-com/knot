@@ -22,7 +22,7 @@ import com.davils.knot.environment.Environment
 import com.davils.knot.environment.EnvironmentException
 import com.davils.knot.environment.EnvironmentViolationCodes
 import com.davils.kore.core.annotation.DavilsInternal
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.text.SafeText
 import com.davils.kore.core.validation.Validatable
 import com.davils.kore.core.validation.ValidationScope
@@ -54,7 +54,7 @@ internal class SettingsCheck(
     }
 
     private fun <T : Any> read(setting: Setting<T>) {
-        val read = contained { environment.variable(setting.name) }
+        val read = isolated { environment.variable(setting.name) }
         val failure = read.exceptionOrNull()
         if (failure != null) return problem(setting, codeOf(failure), EXPANSION_MESSAGE)
         store(setting, read.getOrNull())
@@ -71,7 +71,7 @@ internal class SettingsCheck(
     }
 
     private fun <T : Any> converted(setting: Setting<T>, raw: String): T? {
-        val converted = contained { setting.converter.convert(raw) }.getOrNull()
+        val converted = isolated { setting.converter.convert(raw) }.getOrNull()
         val refusal = refusalOf(setting, converted)
         if (refusal != null) problem(setting, refusal.first, refusal.second)
         return converted.takeIf { refusal == null }
@@ -84,7 +84,7 @@ internal class SettingsCheck(
     }
 
     private fun <T : Any> isAccepted(rule: SettingRule<T>, value: T): Boolean {
-        val accepted = contained { rule.accepts(value) }
+        val accepted = isolated { rule.accepts(value) }
         return accepted.getOrDefault(false)
     }
 

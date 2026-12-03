@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.1.0 - 2026-12-03
+
+### Changed
+
+- **Knot builds on Kore 3.0.0, Konfetti 1.2.0 and Kollect 1.2.0.** Kore 3.0.0 removed `contained`: foreign code that
+  does not suspend, such as converters, rules of a schema, classification rules, fatal error policies, observers of
+  the topics and previous handlers of uncaught exceptions, now runs through `isolated`. `knot-shutdown` and
+  `knot-failure` depend on `kheck-api` 2.0.0, the logging API of kheck, which reached them through Kollect already.
+
 ## 2.0.0 - 2026-12-02
 
 ### Removed

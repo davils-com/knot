@@ -29,6 +29,7 @@ dependencies {
     commonMainApi(libs.kore.core)
     commonMainApi(libs.konfetti.core)
     commonMainApi(libs.kollect.core)
+    commonMainApi(libs.kheck.api)
     commonMainApi(libs.kotlinx.coroutines.core)
 }
 

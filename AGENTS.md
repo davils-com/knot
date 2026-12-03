@@ -32,7 +32,7 @@ packages with public API, never an `internal` package. `knot-testing` has no `mo
 `kore-testing` is an automatic module.
 
 Knot uses Kore wherever Kore has the building block: `ValidatingBuilder` and `@DavilsDsl`, validation and violation
-codes, `Limits`, `SafeText`, `immutableList()`, `Converters`, `contained` and `attempted`, the UUID generators, the
+codes, `Limits`, `SafeText`, `immutableList()`, `Converters`, `isolated` and `attempted`, the UUID generators, the
 process environment (`processVariable`, `processVariableNames`), `Deadline` for the budgets of a shutdown, `guard` for
 short critical sections, `TestClock`
 of `kore-testing` and the `Davils*` annotations. Never write a second version of something Kore has; what Knot needs from Kore and Kore does not
@@ -164,8 +164,9 @@ failures and messages that reach a failure handler. Knot is built so that a mist
 - **No module touches storage.** A dotenv text is a string the application read; a crash report reaches a file, a log
   or a remote service only through a `FailureSink` of the application, which also owns its retention.
 - **Foreign code is contained.** Shutdown tasks, sinks, renderers, classification rules and observers run inside
-  `contained` or `attempted` of Kore. What they throw is counted and reported, never rethrown into the shutdown and
-  never handed back to the failure handler as another failure. Fatal errors pass through.
+  `isolated` of Kore when they do not suspend and inside `attempted` when they do; a cancellation that code which does
+  not suspend throws is foreign and contained, too. What they throw is counted and reported, never rethrown into the
+  shutdown and never handed back to the failure handler as another failure. Fatal errors pass through.
 - **Every wait is bounded.** A shutdown has a grace period, every task a timeout and a cancellation grace, every sink a
   timeout, and the watchdog halts an overrunning shutdown when the installation asks for it. A fatal failure ends the
   process exactly once.

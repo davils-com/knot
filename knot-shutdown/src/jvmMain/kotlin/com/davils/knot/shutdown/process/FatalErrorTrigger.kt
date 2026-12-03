@@ -17,7 +17,7 @@
 package com.davils.knot.shutdown.process
 
 import com.davils.knot.shutdown.ShutdownReason
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import kotlinx.coroutines.runBlocking
 
 internal class FatalErrorTrigger(
@@ -28,13 +28,13 @@ internal class FatalErrorTrigger(
 ) : Thread.UncaughtExceptionHandler {
     override fun uncaughtException(thread: Thread, cause: Throwable) {
         delegate(thread, cause)
-        val isFatal = contained { policy.matching(cause) }.getOrDefault(false)
+        val isFatal = isolated { policy.matching(cause) }.getOrDefault(false)
         if (!isFatal || installation.shutdown.isStarted) return
         runBlocking { installation.exit(ShutdownReason.FatalError(cause = cause, origin = thread.name)) }
     }
 
     private fun delegate(thread: Thread, cause: Throwable) {
         val handler = previous ?: return runtime.reportUncaught(thread, cause)
-        contained { handler.uncaughtException(thread, cause) }
+        isolated { handler.uncaughtException(thread, cause) }
     }
 }

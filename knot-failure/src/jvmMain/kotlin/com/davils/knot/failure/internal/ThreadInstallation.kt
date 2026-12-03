@@ -19,7 +19,7 @@
 package com.davils.knot.failure.internal
 
 import com.davils.knot.shutdown.process.ShutdownRuntime
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
@@ -30,7 +30,7 @@ internal class ThreadInstallation(
     fun install(): AutoCloseable {
         val previous = runtime.uncaughtHandler()
         val own = Thread.UncaughtExceptionHandler { thread, cause ->
-            contained { handle(thread, cause) }
+            isolated { handle(thread, cause) }
             delegate(previous, thread, cause)
         }
         runtime.installUncaughtHandler(own)
@@ -43,6 +43,6 @@ internal class ThreadInstallation(
 
     private fun delegate(previous: Thread.UncaughtExceptionHandler?, thread: Thread, cause: Throwable) {
         if (previous == null) return runtime.reportUncaught(thread, cause)
-        contained { previous.uncaughtException(thread, cause) }
+        isolated { previous.uncaughtException(thread, cause) }
     }
 }

@@ -25,7 +25,7 @@ import com.davils.kollect.core.trace.SpanOutcome
 import com.davils.konfetti.core.EventBus
 import com.davils.konfetti.core.Topic
 import com.davils.konfetti.core.publish.PublishResult
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -92,7 +92,7 @@ internal class FailureTelemetry(
 
     private fun emit(event: FailureEvent) {
         val target = topic?.takeIf { listened -> listened.hasConsumers } ?: return
-        val result = contained { target.offer(event) }.getOrNull()
+        val result = isolated { target.offer(event) }.getOrNull()
         if (result is PublishResult.Published) return
         counters.rejectedEvent()
         meters?.rejectedEvent()
