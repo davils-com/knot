@@ -17,10 +17,20 @@
 package com.davils.knot.failure.internal.log
 
 import com.davils.kheck.api.record.LogEventBuilder
+import com.davils.knot.failure.FailureLimits
 import com.davils.knot.failure.UnexpectedFailure
 import com.davils.knot.failure.log.HandlerLogging
 import com.davils.knot.failure.typeNameOf
 import com.davils.knot.shutdown.log.FailureLogging
+
+private const val CUT: String = "[cut]"
+
+internal fun bounded(text: String): String {
+    if (text.length <= FailureLimits.MAX_LOGGED_TEXT_LENGTH) return text
+    val kept = FailureLimits.MAX_LOGGED_TEXT_LENGTH - CUT.length
+    val end = (kept - 1).takeIf { last -> text[last].isHighSurrogate() } ?: kept
+    return text.take(end) + CUT
+}
 
 internal fun LogEventBuilder.failure(cause: Throwable, settings: HandlerLogging) {
     field(name = FAILURE_TYPE_KEY, value = typeNameOf(cause))
@@ -29,11 +39,11 @@ internal fun LogEventBuilder.failure(cause: Throwable, settings: HandlerLogging)
 
 internal fun LogEventBuilder.unexpected(failure: UnexpectedFailure, settings: HandlerLogging) {
     field(name = ID_KEY, value = failure.id.value)
-    field(name = ORIGIN_KEY, value = failure.origin.kind)
-    field(name = SUBJECT_KEY, value = failure.origin.subject)
+    field(name = ORIGIN_KEY, value = bounded(failure.origin.kind))
+    field(name = SUBJECT_KEY, value = bounded(failure.origin.subject))
     field(name = SEVERITY_KEY, value = failure.severity.name)
     field(name = FINGERPRINT_KEY, value = failure.fingerprint.value)
     field(name = SUPPRESSED_KEY, value = failure.suppressed)
     failure(failure.cause, settings)
-    if (settings.areMessagesLogged) field(name = MESSAGE_KEY, value = failure.cause.message)
+    if (settings.areMessagesLogged) field(name = MESSAGE_KEY, value = failure.cause.message?.let(::bounded))
 }

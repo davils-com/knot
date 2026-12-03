@@ -19,6 +19,7 @@ package com.davils.knot.shutdown.internal.log
 import com.davils.kheck.api.record.LogEventBuilder
 import com.davils.kheck.api.record.LogValue
 import com.davils.knot.shutdown.RegistrationRefusal
+import com.davils.knot.shutdown.ShutdownLimits
 import com.davils.knot.shutdown.ShutdownReason
 import com.davils.knot.shutdown.ShutdownViolationCodes
 import com.davils.knot.shutdown.internal.OutcomeKind
@@ -33,10 +34,18 @@ private const val PROCESS_EXIT: String = "process_exit"
 private const val FATAL_ERROR: String = "fatal_error"
 private const val SHUTTING_DOWN: String = "shutting_down"
 private const val INVALID: String = "invalid"
+private const val CUT: String = "[cut]"
 
 internal fun LogEventBuilder.failure(cause: Throwable, failures: FailureLogging) {
     field(name = FAILURE_TYPE_KEY, value = typeNameOf(cause))
     if (failures == FailureLogging.Full) cause(cause)
+}
+
+internal fun bounded(text: String): String {
+    if (text.length <= ShutdownLimits.MAX_LOGGED_TEXT_LENGTH) return text
+    val kept = ShutdownLimits.MAX_LOGGED_TEXT_LENGTH - CUT.length
+    val end = (kept - 1).takeIf { last -> text[last].isHighSurrogate() } ?: kept
+    return text.take(end) + CUT
 }
 
 internal fun LogEventBuilder.reason(reason: ShutdownReason, failures: FailureLogging) {
@@ -72,13 +81,13 @@ internal fun LogEventBuilder.outcomes(report: PhaseReport) {
 
 private fun LogEventBuilder.requested(reason: ShutdownReason.Requested) {
     field(name = REASON_KEY, value = REQUESTED)
-    reason.source?.let { source -> field(name = SOURCE_KEY, value = source) }
+    reason.source?.let { source -> field(name = SOURCE_KEY, value = bounded(source)) }
     reason.exitCode?.let { code -> field(name = REQUESTED_CODE_KEY, value = code.value) }
 }
 
 private fun LogEventBuilder.fatalError(reason: ShutdownReason.FatalError, failures: FailureLogging) {
     field(name = REASON_KEY, value = FATAL_ERROR)
-    field(name = ORIGIN_KEY, value = reason.origin)
+    field(name = ORIGIN_KEY, value = bounded(reason.origin))
     failure(reason.cause, failures)
 }
 

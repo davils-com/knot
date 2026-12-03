@@ -572,6 +572,8 @@ final object com.davils.knot.shutdown/ShutdownLimits { // com.davils.knot.shutdo
         final fun <get-MAX_DEPENDENCIES>(): kotlin/Int // com.davils.knot.shutdown/ShutdownLimits.MAX_DEPENDENCIES.<get-MAX_DEPENDENCIES>|<get-MAX_DEPENDENCIES>(){}[0]
     final const val MAX_EVENT_CAPACITY // com.davils.knot.shutdown/ShutdownLimits.MAX_EVENT_CAPACITY|{}MAX_EVENT_CAPACITY[0]
         final fun <get-MAX_EVENT_CAPACITY>(): kotlin/Int // com.davils.knot.shutdown/ShutdownLimits.MAX_EVENT_CAPACITY.<get-MAX_EVENT_CAPACITY>|<get-MAX_EVENT_CAPACITY>(){}[0]
+    final const val MAX_LOGGED_TEXT_LENGTH // com.davils.knot.shutdown/ShutdownLimits.MAX_LOGGED_TEXT_LENGTH|{}MAX_LOGGED_TEXT_LENGTH[0]
+        final fun <get-MAX_LOGGED_TEXT_LENGTH>(): kotlin/Int // com.davils.knot.shutdown/ShutdownLimits.MAX_LOGGED_TEXT_LENGTH.<get-MAX_LOGGED_TEXT_LENGTH>|<get-MAX_LOGGED_TEXT_LENGTH>(){}[0]
     final const val MAX_NAME_LENGTH // com.davils.knot.shutdown/ShutdownLimits.MAX_NAME_LENGTH|{}MAX_NAME_LENGTH[0]
         final fun <get-MAX_NAME_LENGTH>(): kotlin/Int // com.davils.knot.shutdown/ShutdownLimits.MAX_NAME_LENGTH.<get-MAX_NAME_LENGTH>|<get-MAX_NAME_LENGTH>(){}[0]
     final const val MAX_TASKS // com.davils.knot.shutdown/ShutdownLimits.MAX_TASKS|{}MAX_TASKS[0]

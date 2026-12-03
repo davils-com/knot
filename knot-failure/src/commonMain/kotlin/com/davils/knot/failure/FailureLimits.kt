@@ -87,4 +87,13 @@ public object FailureLimits {
      * @since 1.0.0
      */
     public const val MAX_EVENT_CAPACITY: Int = 4_096
+
+    /**
+     * The longest text from a caller or from a failure that a log record carries as the value of a field, such as the
+     * kind and the subject of an origin, the name of a thread among them, and the message of a failure. A longer text
+     * is cut and ends with `[cut]`, so the record stays at this length.
+     *
+     * @since 2.1.0
+     */
+    public const val MAX_LOGGED_TEXT_LENGTH: Int = 1_024
 }

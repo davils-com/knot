@@ -231,7 +231,8 @@ name of the type; the rest start with `knot.`, such as `knot.shutdown.name`, `kn
 `knot.shutdown.elapsed`, `knot.shutdown.timeout`, `knot.shutdown.exit_code`, `knot.failure.id`,
 `knot.failure.origin`, `knot.failure.subject`, `knot.failure.severity`, `knot.failure.fingerprint`,
 `knot.failure.suppressed`, `knot.failure.sink` and `knot.failure.message`. The names of tasks, sinks and origins and
-the source of a request appear only as values of fields, never in a message.
+the source of a request appear only as values of fields, never in a message, and a field from a caller or a failure is cut
+to `ShutdownLimits.MAX_LOGGED_TEXT_LENGTH` or `FailureLimits.MAX_LOGGED_TEXT_LENGTH`, 1,024 characters, ending in `[cut]`.
 
 The defaults are safe: `Logger.None`, failures by their type only and no messages. `FailureLogging.Full` attaches the
 failure, so the logger writes its message and stack; `areMessagesLogged` adds the message of a reported failure as a

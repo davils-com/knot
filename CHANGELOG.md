@@ -23,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   classification rule that throws, a failing fatal action, on the JVM the first failure of the handler of uncaught
   exceptions and of the handler before it, once per installation, and the closing to the child `failure` of the logger. The messages of failures appear only with `areMessagesLogged` or
   `FailureLogging.Full`. The settings are `HandlerLogging` in the new package `com.davils.knot.failure.log`.
+- **`MAX_LOGGED_TEXT_LENGTH` in `ShutdownLimits` and `FailureLimits`.** Text of a caller or a failure in a log record,
+  such as the source of a request, the origin of a fatal error, the kind and subject of an origin and the message of a
+  failure, is cut to 1,024 characters and ends with `[cut]`; a surrogate pair is never split.
 - **`loggingFailures` in `ShutdownMetrics` and `FailureMetrics`.** A logger that throws, a cancellation included, is
   contained and counted; it never changes a shutdown or what a handler does with a failure. A record that a logger
   causes on its own thread by reporting into its failure handler is left out and counted, so they never recurse. A

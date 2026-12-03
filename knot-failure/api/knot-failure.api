@@ -110,6 +110,7 @@ public final class com/davils/knot/failure/FailureLimits {
 	public static final field MAX_CAUSE_DEPTH I
 	public static final field MAX_EVENT_CAPACITY I
 	public static final field MAX_FRAMES I
+	public static final field MAX_LOGGED_TEXT_LENGTH I
 	public static final field MAX_RECENT I
 	public static final field MAX_REPORT_LENGTH I
 	public static final field MAX_SINKS I

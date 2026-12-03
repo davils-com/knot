@@ -45,6 +45,10 @@ import kotlin.coroutines.cancellation.CancellationException
 
 private const val REPORTED: String = "A failure was reported"
 private const val SINK_WRITTEN: String = "A sink wrote the crash report of a failure"
+private const val SUBJECT_KEY: String = "knot.failure.subject"
+private const val CUT: String = "[cut]"
+private val LONG: String = "a".repeat(FailureLimits.MAX_LOGGED_TEXT_LENGTH + 1)
+private val CUT_LONG: String = "a".repeat(FailureLimits.MAX_LOGGED_TEXT_LENGTH - CUT.length) + CUT
 
 private val failures: List<() -> Throwable> = listOf(
     { IllegalStateException(BROKEN) },
@@ -184,6 +188,27 @@ class LoggingSafetyTest : FunSpec({
         }
     }
 
+    context("long text") {
+        test("is cut to the longest logged text and marked as cut") {
+            val logger = RecordingLogger()
+            val handler = testHandler {
+                logging {
+                    this.logger = logger
+                    areMessagesLogged = true
+                }
+            }
+
+            handler.report(failure(LONG), FailureOrigin.Component(kind = LONG, name = LONG))
+            handler.report(failure(), FailureOrigin.Thread(LONG))
+
+            val reported = logger.of(REPORTED)
+            reported[0].text("knot.failure.origin") shouldBe CUT_LONG
+            reported[0].text(SUBJECT_KEY) shouldBe CUT_LONG
+            reported[0].text("knot.failure.message") shouldBe CUT_LONG
+            reported[1].text(SUBJECT_KEY) shouldBe CUT_LONG
+        }
+    }
+
     context("hostile text") {
         test("reaches only the values of fields, never a message") {
             val logger = RecordingLogger()
@@ -202,7 +227,7 @@ class LoggingSafetyTest : FunSpec({
 
             logger.messages.toSet() shouldBe setOf(REPORTED, SINK_WRITTEN)
             val reported = logger.of(REPORTED)
-            reported.map { record -> record.text("knot.failure.subject") } shouldBe HostileFragments.all
+            reported.map { record -> record.text(SUBJECT_KEY) } shouldBe HostileFragments.all
             reported.map { record -> record.text("knot.failure.message") } shouldBe HostileFragments.all
         }
     }

@@ -18,6 +18,7 @@ package com.davils.knot.shutdown.log
 
 import com.davils.kheck.api.LogLevel
 import com.davils.kheck.api.Logger
+import com.davils.knot.shutdown.ShutdownLimits
 import com.davils.knot.shutdown.ShutdownReason
 import com.davils.knot.shutdown.fixture.BrokenLogger
 import com.davils.knot.shutdown.fixture.RecordingLogger
@@ -40,6 +41,10 @@ private const val BROKEN: String = "broken"
 private const val REFUSED: String = "A registration of shutdown tasks was refused"
 private const val STARTED: String = "A shutdown started"
 private const val ENDED: String = "A shutdown ended"
+private const val SOURCE_KEY: String = "knot.shutdown.source"
+private const val CUT: String = "[cut]"
+private val LONG: String = "a".repeat(ShutdownLimits.MAX_LOGGED_TEXT_LENGTH + 1)
+private val CUT_LONG: String = "a".repeat(ShutdownLimits.MAX_LOGGED_TEXT_LENGTH - CUT.length) + CUT
 
 private val failures: List<() -> Throwable> = listOf(
     { IllegalStateException(BROKEN) },
@@ -152,6 +157,34 @@ class LoggingSafetyTest : FunSpec({
         }
     }
 
+    context("long text") {
+        test("is cut to the longest logged text and marked as cut") {
+            val logger = RecordingLogger()
+            val exact = "b".repeat(ShutdownLimits.MAX_LOGGED_TEXT_LENGTH)
+
+            listOf(LONG, exact).forEach { text ->
+                virtualShutdown { logging { this.logger = logger } }.initiate(ShutdownReason.Requested(source = text))
+            }
+            virtualShutdown { logging { this.logger = logger } }
+                .initiate(ShutdownReason.FatalError(cause = IllegalStateException(BROKEN), origin = LONG))
+
+            val started = logger.of(STARTED)
+            started[0].text(SOURCE_KEY) shouldBe CUT_LONG
+            started[1].text(SOURCE_KEY) shouldBe exact
+            started[2].text("knot.shutdown.origin") shouldBe CUT_LONG
+        }
+
+        test("never splits a surrogate pair") {
+            val logger = RecordingLogger()
+            val kept = ShutdownLimits.MAX_LOGGED_TEXT_LENGTH - CUT.length
+            val source = "a".repeat(kept - 1) + "\uD83D\uDE00" + "a".repeat(kept)
+
+            virtualShutdown { logging { this.logger = logger } }.initiate(ShutdownReason.Requested(source = source))
+
+            logger.single(STARTED).text(SOURCE_KEY) shouldBe "a".repeat(kept - 1) + CUT
+        }
+    }
+
     context("hostile text") {
         test("reaches only the values of fields, never a message") {
             val logger = RecordingLogger()
@@ -170,7 +203,7 @@ class LoggingSafetyTest : FunSpec({
                 "A phase of a shutdown completed",
                 ENDED,
             )
-            logger.of(STARTED).map { record -> record.text("knot.shutdown.source") } shouldBe HostileFragments.all
+            logger.of(STARTED).map { record -> record.text(SOURCE_KEY) } shouldBe HostileFragments.all
         }
     }
 })

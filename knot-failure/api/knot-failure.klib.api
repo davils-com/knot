@@ -459,6 +459,8 @@ final object com.davils.knot.failure/FailureLimits { // com.davils.knot.failure/
         final fun <get-MAX_EVENT_CAPACITY>(): kotlin/Int // com.davils.knot.failure/FailureLimits.MAX_EVENT_CAPACITY.<get-MAX_EVENT_CAPACITY>|<get-MAX_EVENT_CAPACITY>(){}[0]
     final const val MAX_FRAMES // com.davils.knot.failure/FailureLimits.MAX_FRAMES|{}MAX_FRAMES[0]
         final fun <get-MAX_FRAMES>(): kotlin/Int // com.davils.knot.failure/FailureLimits.MAX_FRAMES.<get-MAX_FRAMES>|<get-MAX_FRAMES>(){}[0]
+    final const val MAX_LOGGED_TEXT_LENGTH // com.davils.knot.failure/FailureLimits.MAX_LOGGED_TEXT_LENGTH|{}MAX_LOGGED_TEXT_LENGTH[0]
+        final fun <get-MAX_LOGGED_TEXT_LENGTH>(): kotlin/Int // com.davils.knot.failure/FailureLimits.MAX_LOGGED_TEXT_LENGTH.<get-MAX_LOGGED_TEXT_LENGTH>|<get-MAX_LOGGED_TEXT_LENGTH>(){}[0]
     final const val MAX_RECENT // com.davils.knot.failure/FailureLimits.MAX_RECENT|{}MAX_RECENT[0]
         final fun <get-MAX_RECENT>(): kotlin/Int // com.davils.knot.failure/FailureLimits.MAX_RECENT.<get-MAX_RECENT>|<get-MAX_RECENT>(){}[0]
     final const val MAX_REPORT_LENGTH // com.davils.knot.failure/FailureLimits.MAX_REPORT_LENGTH|{}MAX_REPORT_LENGTH[0]

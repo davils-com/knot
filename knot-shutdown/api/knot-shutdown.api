@@ -136,6 +136,7 @@ public final class com/davils/knot/shutdown/ShutdownLimits {
 	public static final field INSTANCE Lcom/davils/knot/shutdown/ShutdownLimits;
 	public static final field MAX_DEPENDENCIES I
 	public static final field MAX_EVENT_CAPACITY I
+	public static final field MAX_LOGGED_TEXT_LENGTH I
 	public static final field MAX_NAME_LENGTH I
 	public static final field MAX_TASKS I
 	public final fun getMAX_ESCALATION_RECORD_WAIT-UwyO8pc ()J

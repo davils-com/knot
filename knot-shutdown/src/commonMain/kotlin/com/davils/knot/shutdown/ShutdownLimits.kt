@@ -74,4 +74,13 @@ public object ShutdownLimits {
      * @since 2.1.0
      */
     public val MAX_ESCALATION_RECORD_WAIT: Duration = 1.seconds
+
+    /**
+     * The longest text from a caller or from a failure that a log record carries as the value of a field, such as the
+     * source of a request or the origin of a fatal error. A longer text is cut and ends with `[cut]`, so the value
+     * stays at this length.
+     *
+     * @since 2.1.0
+     */
+    public const val MAX_LOGGED_TEXT_LENGTH: Int = 1_024
 }
