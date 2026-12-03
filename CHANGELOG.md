@@ -10,12 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Structured logging of a shutdown through kheck.** `shutdown { logging { logger = …; failures = … } }` writes
-  refused registrations, the start, the phases, every task by its outcome, the end and a broken coordination, written
-  once the callers that wait for the shutdown are released, to the child `shutdown` of a kheck `Logger`, and on the JVM the shutdown hook, a fatal error that ends the process, the
-  escalation of the watchdog, written before the halt, which follows at the latest after the new
-  `ShutdownLimits.MAX_ESCALATION_RECORD_WAIT` from a second timer even when the logger blocks or throws an `Error`, and
-  the uninstallation of a process installation. The settings
-  are `ShutdownLogging` with `FailureLogging.Type` or `Full`, in the new package `com.davils.knot.shutdown.log`.
+  refused registrations, the start with its reason, the phases, every task by its outcome, the end and a broken
+  coordination, written once the callers that wait for the shutdown are released, to the child `shutdown` of a kheck
+  `Logger`. The start tells whether the shutdown hook or a fatal error started it, with the origin and the type of the
+  error and, with `FailureLogging.Full`, the error itself. On the JVM it writes the escalation of the watchdog before
+  the halt, which follows at the latest after the new `ShutdownLimits.MAX_ESCALATION_RECORD_WAIT` from a second timer
+  even when the logger blocks or throws an `Error`, and the uninstallation of a process installation. The settings are
+  `ShutdownLogging` with `FailureLogging.Type` or `Full`, in the new package `com.davils.knot.shutdown.log`.
 - **Structured logging of a failure handler through kheck.** `failures { logging { … } }` writes reported failures,
   with the count the storm guard suppressed before each, ignored failures, the writes of the sinks, the first
   classification rule that throws, a failing fatal action, the handler of uncaught exceptions on the JVM and the
@@ -37,6 +38,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A fatal error ends the process even when the previous handler of uncaught exceptions throws an `Error`.** The
+  fatal error trigger of a process installation hands the failure on and then, in any case, runs the shutdown and
+  ends the process; before, a `VirtualMachineError` of the previous handler, which `isolated` passes through, skipped
+  the exit.
 - **A cancellation thrown by foreign code that does not suspend no longer ends the caller.** A converter or a rule of
   `knot-environment`, a classification rule of `knot-failure`, the matcher of `FatalErrorPolicy.Exit` and a previous
   handler of uncaught exceptions on the JVM that throw a `CancellationException` count as a failure of that code, as

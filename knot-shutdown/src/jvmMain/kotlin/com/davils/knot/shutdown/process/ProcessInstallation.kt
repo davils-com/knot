@@ -38,8 +38,12 @@ private const val HOOK_PREFIX: String = "knot-shutdown-"
  * halts the process when the shutdown overruns its grace period by the span of its [Escalation]. An installation is
  * safe to use from every thread.
  *
- * Since 2.1.0 the installation writes to the logger of the logging of its shutdown when the hook fires, when a fatal
- * error ends the process, when the watchdog halts it, before the halt, and when it is uninstalled.
+ * Since 2.1.0 the installation writes to the logger of the logging of its shutdown when the watchdog halts the
+ * process, before the halt, and when it is uninstalled; the record of the start of the shutdown tells whether the hook
+ * or a fatal error started it. No path that ends the process waits for the logger: a fatal error ends it even when the
+ * previous handler of uncaught exceptions throws an `Error`, and the watchdog halts at the latest
+ * [MAX_ESCALATION_RECORD_WAIT][com.davils.knot.shutdown.ShutdownLimits.MAX_ESCALATION_RECORD_WAIT] after it began to
+ * tell about its escalation.
  *
  * @property shutdown the installed shutdown.
  * @property configuration the declaration of the installation.
@@ -116,7 +120,6 @@ public class ProcessInstallation internal constructor(
     private fun hookOf(): AutoCloseable? {
         if (!configuration.hasExitHook) return null
         return runtime.addHook(HOOK_PREFIX + shutdown.configuration.name) {
-            log.hookFired()
             runBlocking { shutdown.initiate(ShutdownReason.ProcessExit) }
         }
     }

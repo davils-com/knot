@@ -37,11 +37,11 @@ internal fun LogEventBuilder.failure(cause: Throwable, failures: FailureLogging)
     if (failures == FailureLogging.Full) cause(cause)
 }
 
-internal fun LogEventBuilder.reason(reason: ShutdownReason) {
+internal fun LogEventBuilder.reason(reason: ShutdownReason, failures: FailureLogging) {
     when (reason) {
         is ShutdownReason.Requested -> requested(reason)
         ShutdownReason.ProcessExit -> field(name = REASON_KEY, value = PROCESS_EXIT)
-        is ShutdownReason.FatalError -> fatalError(reason)
+        is ShutdownReason.FatalError -> fatalError(reason, failures)
     }
 }
 
@@ -75,10 +75,10 @@ private fun LogEventBuilder.requested(reason: ShutdownReason.Requested) {
     reason.exitCode?.let { code -> field(name = REQUESTED_CODE_KEY, value = code.value) }
 }
 
-private fun LogEventBuilder.fatalError(reason: ShutdownReason.FatalError) {
+private fun LogEventBuilder.fatalError(reason: ShutdownReason.FatalError, failures: FailureLogging) {
     field(name = REASON_KEY, value = FATAL_ERROR)
     field(name = ORIGIN_KEY, value = reason.origin)
-    field(name = FAILURE_TYPE_KEY, value = typeNameOf(reason.cause))
+    failure(reason.cause, failures)
 }
 
 private fun LogEventBuilder.invalid(refusal: RegistrationRefusal.Invalid) {

@@ -27,10 +27,16 @@ internal class FatalErrorTrigger(
     val previous: Thread.UncaughtExceptionHandler?,
 ) : Thread.UncaughtExceptionHandler {
     override fun uncaughtException(thread: Thread, cause: Throwable) {
-        delegate(thread, cause)
+        try {
+            delegate(thread, cause)
+        } finally {
+            endIfFatal(thread, cause)
+        }
+    }
+
+    private fun endIfFatal(thread: Thread, cause: Throwable) {
         val isFatal = isolated { policy.matching(cause) }.getOrDefault(false)
         if (!isFatal || installation.shutdown.isStarted) return
-        installation.log.fatalError(thread = thread.name, cause = cause)
         runBlocking { installation.exit(ShutdownReason.FatalError(cause = cause, origin = thread.name)) }
     }
 

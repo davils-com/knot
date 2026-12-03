@@ -20,6 +20,7 @@ import com.davils.kheck.api.LogLevel
 import com.davils.kheck.api.Logger
 import com.davils.knot.shutdown.Shutdown
 import com.davils.knot.shutdown.ShutdownLimits
+import com.davils.knot.shutdown.ShutdownReason
 import com.davils.knot.shutdown.ShutdownState
 import com.davils.knot.shutdown.exit.ExitCode
 import com.davils.knot.shutdown.fixture.RecordingLogger
@@ -32,6 +33,7 @@ import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.shouldBe
+import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -48,7 +50,8 @@ private const val TASK: String = "task"
 private const val BROKEN: String = "broken"
 private const val NAME_KEY: String = "knot.shutdown.name"
 private const val FAILURE_TYPE_KEY: String = "error.type"
-private const val HOOK_FIRED: String = "The JVM shuts down and runs the shutdown from its hook"
+private const val STARTED: String = "A shutdown started"
+private const val REASON_KEY: String = "knot.shutdown.reason"
 private const val ESCALATED: String = "A shutdown overran its grace period and the watchdog halts the process"
 private const val WATCHDOG: String = "knot-shutdown-watchdog-orders"
 private const val BACKSTOP: String = "knot-shutdown-backstop-orders"
@@ -75,7 +78,7 @@ private fun loggedShutdown(
 
 class ProcessLoggingTest : FunSpec({
     context("the shutdown hook") {
-        test("writes that it fired at Info before the shutdown starts") {
+        test("starts a shutdown whose start tells that the process exits, with no record of its own") {
             val logger = RecordingLogger()
             val runtime = RecordingRuntime()
             val installation = loggedShutdown(logger).install(runtime)
@@ -83,11 +86,11 @@ class ProcessLoggingTest : FunSpec({
             runtime.runHooks()
             installation.shutdown.awaitTermination()
 
-            logger.lines.take(2) shouldBe listOf(
-                "Info app.shutdown: $HOOK_FIRED",
-                "Info app.shutdown: A shutdown started",
-            )
-            logger.single(HOOK_FIRED).text(NAME_KEY) shouldBe "orders"
+            val started = logger.records.first()
+            started.message shouldBe STARTED
+            started.level shouldBe LogLevel.Info
+            started.text(NAME_KEY) shouldBe "orders"
+            started.text(REASON_KEY) shouldBe "process_exit"
         }
 
         test("writes a hook that cannot be removed at Warn and still uninstalls") {
@@ -120,19 +123,26 @@ class ProcessLoggingTest : FunSpec({
     }
 
     context("a fatal error") {
-        test("writes that it ends the process at Error with its type only") {
-            val logger = RecordingLogger()
-            val runtime = RecordingRuntime()
-            loggedShutdown(logger, FailureLogging.Full).install(runtime) { fatalErrors = FatalErrorPolicy.Exit() }
+        test("starts a shutdown that tells the error by its type, and by its stack only with full failures") {
+            listOf(FailureLogging.Type, FailureLogging.Full).forEach { failures ->
+                val logger = RecordingLogger()
+                val runtime = RecordingRuntime()
+                val shutdown = loggedShutdown(logger, failures)
+                shutdown.install(runtime) { fatalErrors = FatalErrorPolicy.Exit() }
+                val error = StackOverflowError(BROKEN)
 
-            val end = shouldThrow<ProcessEnd> { runtime.crash(StackOverflowError(BROKEN)) }
+                val end = shouldThrow<ProcessEnd> { runtime.crash(error) }
 
-            end.code shouldBe ExitCode.SOFTWARE
-            val fatal = logger.single("A fatal error ends the process through the shutdown")
-            fatal.level shouldBe LogLevel.Error
-            fatal.text(FAILURE_TYPE_KEY) shouldBe "StackOverflowError"
-            fatal.text("knot.shutdown.thread") shouldBe Thread.currentThread().name
-            fatal.cause shouldBe null
+                end.code shouldBe ExitCode.SOFTWARE
+                val reason = shutdown.awaitTermination().reason.shouldBeInstanceOf<ShutdownReason.FatalError>()
+                val started = logger.single(STARTED)
+                started.level shouldBe LogLevel.Info
+                started.text(REASON_KEY) shouldBe "fatal_error"
+                started.text("knot.shutdown.origin") shouldBe reason.origin
+                started.text(FAILURE_TYPE_KEY) shouldBe "StackOverflowError"
+                started.cause shouldBe error.takeIf { failures == FailureLogging.Full }
+                logger.records.first() shouldBe started
+            }
         }
     }
 

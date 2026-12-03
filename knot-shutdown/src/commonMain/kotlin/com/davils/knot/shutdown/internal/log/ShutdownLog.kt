@@ -60,7 +60,7 @@ internal class ShutdownLog(val writer: LogWriter, val name: String) {
     fun initiated(reason: ShutdownReason, tasks: Int) {
         writer.write(logger, LogLevel.Info) {
             field(name = NAME_KEY, value = name)
-            reason(reason)
+            reason(reason, writer.settings.failures)
             field(name = TASKS_KEY, value = tasks)
             INITIATED
         }

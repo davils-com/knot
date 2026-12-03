@@ -200,6 +200,17 @@ class ProcessInstallationTest : FunSpec({
             end.code shouldBe ExitCode.SOFTWARE
         }
 
+        test("still end the process when the previous handler throws a virtual machine error") {
+            val runtime = RecordingRuntime()
+            runtime.installUncaughtHandler { _, _ -> throw OutOfMemoryError(BROKEN) }
+            val installation = quickShutdown().install(runtime) { fatalErrors = FatalErrorPolicy.Exit() }
+
+            val end = shouldThrow<ProcessEnd> { runtime.crash(StackOverflowError(BROKEN)) }
+
+            end.code shouldBe ExitCode.SOFTWARE
+            installation.shutdown.isStarted shouldBe true
+        }
+
         test("leave a running shutdown alone") {
             val runtime = RecordingRuntime()
             val installation = quickShutdown().install(runtime) { fatalErrors = FatalErrorPolicy.Exit() }

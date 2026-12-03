@@ -39,7 +39,7 @@ import com.sun.management.ThreadMXBean as AllocationBean
 private const val WARM_UP: Int = 20_000
 private const val CALLS: Int = 200_000
 private const val BUDGET_BYTES: Long = 64L * 1024L
-private const val RECORDS_PER_CALL: Long = 16L
+private const val RECORDS_PER_CALL: Long = 14L
 private const val TASKS: Int = 3
 
 private fun allocatedBy(run: (Int) -> Unit): Long {
@@ -91,9 +91,7 @@ class LoggingCostTest : FunSpec({
                 log.terminated(report)
                 log.escalated(ExitCode.TIMED_OUT, tick)
                 log.coordinationFailed(cause)
-                process.hookFired()
                 process.uninstalled()
-                process.fatalError(thread = "main", cause = cause)
                 process.hookRemovalFailed(cause)
             }
         }
