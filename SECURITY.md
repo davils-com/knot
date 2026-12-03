@@ -52,8 +52,11 @@ The following are **in scope**:
   once,
 - a log record of `knot-shutdown` or `knot-failure` that carries text of a caller, such as the name of a task, a sink
   or an origin, in its message instead of a field, that carries the message of a failure although neither
-  `areMessagesLogged` nor `FailureLogging.Full` asked for it, or a logger that throws and so changes a shutdown or what
-  a failure handler does with a failure.
+  `areMessagesLogged` nor `FailureLogging.Full` asked for it, that carries a text of a caller longer than
+  `MAX_LOGGED_TEXT_LENGTH`, or a logger that throws an `Exception`, a cancellation included, and so changes a shutdown
+  or what a failure handler does with a failure,
+- a path that ends the process, the fatal error trigger, the handler of uncaught exceptions that hands on to it and
+  the watchdog, that depends on the logger: a logger that throws an `Error` or blocks must not keep the process alive.
 
 The following are **not** vulnerabilities in Knot:
 
@@ -67,6 +70,9 @@ The following are **not** vulnerabilities in Knot:
   `RenderOptions`.
 - what a kheck logger of the application does with a record, such as where it writes it and which secrets it masks;
   with `FailureLogging.Full` or `areMessagesLogged` the messages of failures reach it as the application asked.
+- a `VirtualMachineError` or an `InterruptedException` that a logger throws and that reaches the caller, and a logger
+  that blocks the thread that writes: as everywhere Kore's `isolated` contains foreign code, these are not contained,
+  and the interrupt flag is set again; only the paths that end the process are guarded against them.
 
 ## Known Limitations
 

@@ -49,6 +49,10 @@ public class HandlerLoggingBuilder internal constructor() : ValidatingBuilder<Ha
      * the handler does with a failure and never reaches the handler as another failure. A logger that reports a
      * failure into the same handler while it writes, on the same thread, is not called again for that failure: the
      * record is left out and counted in `loggingFailures`, so the handler and the logger never recurse.
+     * As everywhere Kore's `isolated` contains foreign code, a `VirtualMachineError` and an `InterruptedException` of
+     * the logger are not contained but passed on, the interrupt flag set again, and a logger that blocks blocks the
+     * thread that reports. On the JVM the handler of uncaught exceptions hands every exception to the handler before
+     * it, which may end the process, whatever the logger does.
      *
      * @throws IllegalStateException if the builder was evaluated already.
      * @since 2.1.0
