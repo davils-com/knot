@@ -23,11 +23,13 @@ import com.davils.knot.shutdown.exit.ExitCode
 import com.davils.knot.shutdown.process.install
 import com.davils.knot.shutdown.shutdown
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.asCoroutineDispatcher
 import java.util.concurrent.Executors
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Clock
 
 private const val BROKEN: String = "broken"
@@ -51,6 +53,19 @@ class UncaughtFailuresTest : FunSpec({
             seen shouldBe listOf(cause)
             handler.metrics().reported shouldBe 1L
             reported.toString() shouldContain "Flow"
+        }
+
+        test("still reports a failure when the previous handler throws a cancellation") {
+            val runtime = RecordingRuntime()
+            runtime.installUncaughtHandler { _, _ -> throw CancellationException(BROKEN) }
+            val handler = failures(background)
+            handler.installUncaughtHandler(runtime)
+
+            runtime.crash(IllegalStateException(BROKEN))
+            handler.drain()
+
+            handler.metrics().reported shouldBe 1L
+            runtime.reported.shouldBeEmpty()
         }
 
         test("reports the failure through the runtime when there was no previous handler") {

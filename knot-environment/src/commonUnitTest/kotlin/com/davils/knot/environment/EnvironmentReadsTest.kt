@@ -23,6 +23,9 @@ import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldNotContain
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration.Companion.seconds
 
 private const val PORT: String = "PORT"
@@ -100,6 +103,13 @@ class EnvironmentReadsTest : FunSpec({
 
             failureOf { value(TOKEN, throwing) }.message.orEmpty() shouldNotContain SECRET
             failureOf { value(TOKEN, crashing) }.code shouldBe EnvironmentViolationCodes.UNREADABLE_VALUE
+        }
+
+        test("contain a cancellation that a converter of the caller throws and leave the caller running") {
+            val cancelling = Converter<Int> { throw CancellationException(FOREIGN_CANCELLATION) }
+
+            failureOf { value(TOKEN, cancelling) }.code shouldBe EnvironmentViolationCodes.UNREADABLE_VALUE
+            currentCoroutineContext().isActive shouldBe true
         }
 
         test("check the bounds of a duration") {

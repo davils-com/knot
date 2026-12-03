@@ -37,6 +37,7 @@ import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
 import java.util.concurrent.Executors
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
@@ -175,6 +176,28 @@ class ProcessInstallationTest : FunSpec({
             runtime.crash(StackOverflowError(BROKEN))
 
             installation.shutdown.isStarted shouldBe false
+        }
+
+        test("are not fatal when the matcher throws a cancellation") {
+            val runtime = RecordingRuntime()
+            val installation = quickShutdown().install(runtime) {
+                fatalErrors = FatalErrorPolicy.Exit { throw CancellationException(BROKEN) }
+            }
+
+            runtime.crash(StackOverflowError(BROKEN))
+
+            installation.shutdown.isStarted shouldBe false
+            runtime.ends.shouldBeEmpty()
+        }
+
+        test("still end the process when the previous handler throws a cancellation") {
+            val runtime = RecordingRuntime()
+            runtime.installUncaughtHandler { _, _ -> throw CancellationException(BROKEN) }
+            quickShutdown().install(runtime) { fatalErrors = FatalErrorPolicy.Exit() }
+
+            val end = shouldThrow<ProcessEnd> { runtime.crash(StackOverflowError(BROKEN)) }
+
+            end.code shouldBe ExitCode.SOFTWARE
         }
 
         test("leave a running shutdown alone") {

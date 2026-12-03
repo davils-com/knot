@@ -21,6 +21,8 @@ import com.davils.knot.failure.FailureSeverity
 import com.davils.knot.failure.fixture.BROKEN
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
 import kotlin.coroutines.cancellation.CancellationException
 
 private fun classification(block: FailureClassificationBuilder.() -> Unit = {}): FailureClassification {
@@ -66,5 +68,15 @@ class FailureClassificationTest : FunSpec({
         }
 
         rules.severityOf(IllegalArgumentException(BROKEN)) shouldBe FailureSeverity.Recoverable
+    }
+
+    test("takes a rule that throws a cancellation as no match and leaves the caller running") {
+        val rules = classification {
+            fatal { throw CancellationException(BROKEN) }
+            ignore { throw CancellationException(BROKEN) }
+        }
+
+        rules.severityOf(IllegalArgumentException(BROKEN)) shouldBe FailureSeverity.Recoverable
+        currentCoroutineContext().isActive shouldBe true
     }
 })

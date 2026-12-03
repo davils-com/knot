@@ -16,10 +16,12 @@
 
 package com.davils.knot.environment.schema
 
+import com.davils.knot.environment.CancellingEnvironment
 import com.davils.knot.environment.EnvironmentBuilder
 import com.davils.knot.environment.EnvironmentLimits
 import com.davils.knot.environment.EnvironmentViolationCodes
 import com.davils.knot.environment.environment
+import com.davils.knot.environment.schema.fixture.Cancelling
 import com.davils.knot.environment.schema.fixture.Duplicated
 import com.davils.knot.environment.schema.fixture.LOOSE_SECRET
 import com.davils.knot.environment.schema.fixture.Loose
@@ -33,6 +35,8 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldNotContain
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
 import kotlin.time.Duration.Companion.seconds
 
 private const val SECRET: String = "s3cr3t-token-value"
@@ -192,6 +196,27 @@ class EnvironmentSchemaTest : FunSpec({
             ServerSettings.port.typeName shouldBe "int"
             ServerSettings.port.description shouldBe "the port to listen on"
             ServerSettings.token.isRequired shouldBe true
+        }
+    }
+
+    context("foreign cancellations") {
+        test("reports a converter and a rule that throw a cancellation and leaves the caller running") {
+            violationsOf(Cancelling) {
+                variable(name = Cancelling.converted.name, value = "1")
+                variable(name = Cancelling.ruled.name, value = "1")
+            } shouldContainExactlyInAnyOrder listOf(
+                """settings["CONVERTED"]""" to EnvironmentViolationCodes.UNREADABLE_VALUE,
+                """settings["RULED"]""" to EnvironmentViolationCodes.REJECTED_VALUE,
+            )
+            currentCoroutineContext().isActive shouldBe true
+        }
+
+        test("reports an environment that throws a cancellation and leaves the caller running") {
+            val failure = shouldThrow<ValidationException> { Cancelling.load(CancellingEnvironment()) }
+
+            val codes = failure.report.violations.map { violation -> violation.code }
+            codes shouldBe List(size = 2) { EnvironmentViolationCodes.UNREADABLE_VALUE }
+            currentCoroutineContext().isActive shouldBe true
         }
     }
 })

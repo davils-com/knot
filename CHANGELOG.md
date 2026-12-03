@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the topics and previous handlers of uncaught exceptions, now runs through `isolated`. `knot-shutdown` and
   `knot-failure` depend on `kheck-api` 2.0.0, the logging API of kheck, which reached them through Kollect already.
 
+### Fixed
+
+- **A cancellation thrown by foreign code that does not suspend no longer ends the caller.** A converter or a rule of
+  `knot-environment`, a classification rule of `knot-failure`, the matcher of `FatalErrorPolicy.Exit` and a previous
+  handler of uncaught exceptions on the JVM that throw a `CancellationException` count as a failure of that code, as
+  every other exception does: the read is refused, the rule does not match, the failure is not fatal and the failure is
+  still reported or the process still ends. Before, the cancellation escaped and silently ended the calling coroutine
+  or the handler of uncaught exceptions.
+
 ## 2.0.0 - 2026-12-02
 
 ### Removed
