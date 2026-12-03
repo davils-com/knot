@@ -36,6 +36,7 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
@@ -194,21 +195,26 @@ class ProcessLoggingTest : FunSpec({
             shutdown.install(runtime) { escalation = Escalation.Halt(after = 2.seconds) }
 
             val running = background.async { shutdown.initiate() }
-            shutdown.state.first { state -> state is ShutdownState.ShuttingDown }
-            val watchdog = background.async { shouldThrow<ProcessEnd> { runtime.fire(WATCHDOG) } }
-            withTimeout(10.seconds) {
-                while (BACKSTOP !in runtime.timerNames) delay(10.milliseconds)
+            val watchdog = background.async(start = CoroutineStart.LAZY) {
+                shouldThrow<ProcessEnd> { runtime.fire(WATCHDOG) }
             }
-            runtime.timerDelays.last() shouldBe ShutdownLimits.MAX_ESCALATION_RECORD_WAIT
-            val halt = shouldThrow<ProcessEnd> { runtime.fire(BACKSTOP) }
-            release.countDown()
-            val late = watchdog.await()
-            gate.complete(Unit)
-            running.await()
+            try {
+                shutdown.state.first { state -> state is ShutdownState.ShuttingDown }
+                watchdog.start()
+                withTimeout(10.seconds) {
+                    while (BACKSTOP !in runtime.timerNames) delay(10.milliseconds)
+                }
+                runtime.timerDelays.last() shouldBe ShutdownLimits.MAX_ESCALATION_RECORD_WAIT
+                val halt = shouldThrow<ProcessEnd> { runtime.fire(BACKSTOP) }
 
-            halt.isHalt shouldBe true
-            halt.code shouldBe ExitCode.TIMED_OUT
-            late.isHalt shouldBe true
+                halt.isHalt shouldBe true
+                halt.code shouldBe ExitCode.TIMED_OUT
+            } finally {
+                release.countDown()
+                gate.complete(Unit)
+            }
+            watchdog.await().isHalt shouldBe true
+            running.await()
         }
     }
 })
