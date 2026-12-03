@@ -27,7 +27,8 @@ package com.davils.knot.failure
  * @property recent the failures, suppressed ones included, within the last storm window.
  * @property rejectedEvents the events the event bus did not take.
  * @property loggingFailures the times the logger of [FailureHandlerConfiguration.logging] threw, a cancellation
- * included; each failure is contained and changes nothing else. Since 2.1.0.
+ * included, and the records the handler left out because the logger, on the same thread, reported a failure back into
+ * the handler; each is contained and changes nothing else. Since 2.1.0.
  * @since 1.0.0
  */
 public class FailureMetrics internal constructor(

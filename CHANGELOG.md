@@ -23,8 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   exceptions and of the handler before it, once per installation, and the closing to the child `failure` of the logger. The messages of failures appear only with `areMessagesLogged` or
   `FailureLogging.Full`. The settings are `HandlerLogging` in the new package `com.davils.knot.failure.log`.
 - **`loggingFailures` in `ShutdownMetrics` and `FailureMetrics`.** A logger that throws, a cancellation included, is
-  contained and counted; it never changes a shutdown or what a handler does with a failure. A disabled level costs one
-  level check and allocates nothing.
+  contained and counted; it never changes a shutdown or what a handler does with a failure. A record that a logger
+  causes on its own thread by reporting into its failure handler is left out and counted, so they never recurse. A
+  disabled level costs one level check and allocates nothing.
 
 ### Changed
 

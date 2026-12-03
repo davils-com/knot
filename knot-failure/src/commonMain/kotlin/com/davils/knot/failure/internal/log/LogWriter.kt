@@ -25,6 +25,7 @@ import com.davils.kore.core.failure.isolated
 
 internal class LogWriter(val settings: HandlerLogging) {
     private val failures: Striped = stripedCounter()
+    private val reentry: Reentry = reentry()
 
     val failureCount: Long get() = failures.sum
 
@@ -37,6 +38,11 @@ internal class LogWriter(val settings: HandlerLogging) {
     }
 
     inline fun write(logger: Logger, level: LogLevel, crossinline event: LogEventBuilder.() -> String) {
-        isolated { logger.log(level, event) }.onFailure { failures.add(1L) }
+        if (!reentry.enter()) return failures.add(1L)
+        try {
+            isolated { logger.log(level, event) }.onFailure { failures.add(1L) }
+        } finally {
+            reentry.leave()
+        }
     }
 }

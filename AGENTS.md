@@ -144,7 +144,8 @@ not analyse them.
     of the logger. They make their child logger, `shutdown` or `failure`, once per instance.
   - Every call goes through the inline `log` of kheck, so a disabled level never builds a record. Every call runs
     inside `writer.write`, which contains every failure of the logger, a cancellation included, and counts it in
-    `loggingFailures` of the metrics.
+    `loggingFailures` of the metrics. The writer of a failure handler skips and counts a record that the logger
+    causes on the same thread by reporting into that handler, behind `Reentry`, a `ThreadLocal` on the JVM.
   - The logger never runs under a `guard` of Knot: what a record needs is computed under the lock and written after
     it is released.
   - Messages are constant sentences and never interpolated. Field keys come from `LogKeys.kt` and start with `knot.`,

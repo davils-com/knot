@@ -46,7 +46,9 @@ public class HandlerLoggingBuilder internal constructor() : ValidatingBuilder<Ha
      * coroutines that report failures, never under a lock of its own. A logger that throws, even a cancellation, is
      * contained and counted in
      * [FailureMetrics.loggingFailures][com.davils.knot.failure.FailureMetrics.loggingFailures]; it never changes what
-     * the handler does with a failure and never reaches the handler as another failure.
+     * the handler does with a failure and never reaches the handler as another failure. A logger that reports a
+     * failure into the same handler while it writes, on the same thread, is not called again for that failure: the
+     * record is left out and counted in `loggingFailures`, so the handler and the logger never recurse.
      *
      * @throws IllegalStateException if the builder was evaluated already.
      * @since 2.1.0

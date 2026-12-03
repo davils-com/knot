@@ -239,7 +239,9 @@ field. A failure the storm guard suppresses writes no record: the next reported 
 count in `knot.failure.suppressed`. A disabled level costs one level check and allocates nothing. The logger is never
 called under a lock of Knot. A logger that throws, a cancellation included, is contained, never changes a shutdown or
 what the handler does with a failure, and is counted in `loggingFailures` of `Shutdown.metrics()` and
-`FailureHandler.metrics()`.
+`FailureHandler.metrics()`. A logger that reports a failure into its own failure handler while it writes is not called
+again on that thread for the failure: the record is left out and counted in `loggingFailures`, so the two never
+recurse.
 
 An application that also hands its failures to the failure sink of kheck-core, `failureSink()`, logs every reported
 failure twice: once as the record of the sink, with the failure as its cause, and once as the record of

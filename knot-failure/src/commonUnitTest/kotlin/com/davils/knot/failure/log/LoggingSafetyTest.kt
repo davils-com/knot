@@ -18,10 +18,12 @@ package com.davils.knot.failure.log
 
 import com.davils.kheck.api.LogLevel
 import com.davils.kheck.api.Logger
+import com.davils.knot.failure.FailureHandler
 import com.davils.knot.failure.FailureLimits
 import com.davils.knot.failure.FailureOrigin
 import com.davils.knot.failure.fixture.BROKEN
 import com.davils.knot.failure.fixture.BrokenLogger
+import com.davils.knot.failure.fixture.FeedbackLogger
 import com.davils.knot.failure.fixture.ORIGIN
 import com.davils.knot.failure.fixture.RecordingLogger
 import com.davils.knot.failure.fixture.RecordingSink
@@ -145,6 +147,25 @@ class LoggingSafetyTest : FunSpec({
             handler.metrics().loggingFailures shouldBe 1L
             handler.report(failure(), ORIGIN)
             handler.metrics().reported shouldBe 1L
+        }
+    }
+
+    context("a logger that reports into its own handler") {
+        test("never recurses and counts the record it skips") {
+            var target: FailureHandler? = null
+            val logger = FeedbackLogger { target?.submit(failure(), ORIGIN) }
+            val handler = testHandler {
+                classify { fatal<IllegalStateException>() }
+                logging { this.logger = logger }
+            }
+            target = handler
+
+            handler.submit(failure(), ORIGIN)
+            handler.drain()
+
+            logger.emitted shouldBe 1
+            handler.metrics().reported shouldBe 2L
+            handler.metrics().loggingFailures shouldBe 1L
         }
     }
 
