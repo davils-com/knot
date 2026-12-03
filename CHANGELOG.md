@@ -43,6 +43,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The storm guard keeps the suppressed counts it can.** When `FailureLimits.MAX_TRACKED_FINGERPRINTS` windows are
+  tracked, it forgets an open window without suppressed failures before one with them; before, it forgot the oldest
+  window and its count even when a window without a count was there. Only when every window holds suppressed failures
+  is a count lost, as `FailureLimits` and `FailureStormBuilder` now document.
 - **The handler of uncaught exceptions of a failure handler always hands the exception on.** The previous handler, which
   may be the fatal error trigger of a process installation, runs in a finally block; before, a `VirtualMachineError`
   while the failure handler took the exception skipped it.

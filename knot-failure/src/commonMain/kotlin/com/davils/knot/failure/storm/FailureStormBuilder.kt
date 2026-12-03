@@ -29,8 +29,11 @@ private const val DEFAULT_MAX_REPORTS: Int = 10
  * [FailureHandlerBuilder.storm][com.davils.knot.failure.FailureHandlerBuilder.storm].
  *
  * The first failure of a fingerprint opens a window of [window]; within it, at most [maxReports] failures of that
- * fingerprint are reported and the others suppressed and counted. The next reported failure tells how many were
- * suppressed. Fatal failures are never suppressed.
+ * fingerprint are reported and the others suppressed and counted. The next reported failure of that fingerprint tells
+ * how many were suppressed, unless the guard had to forget its window because
+ * [MAX_TRACKED_FINGERPRINTS][com.davils.knot.failure.FailureLimits.MAX_TRACKED_FINGERPRINTS] windows held suppressed
+ * failures at once; [FailureMetrics.suppressed][com.davils.knot.failure.FailureMetrics.suppressed] counts every one.
+ * Fatal failures are never suppressed.
  *
  * @since 1.0.0
  */

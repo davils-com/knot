@@ -152,7 +152,8 @@ not analyse them.
     except `error.type` of OpenTelemetry; enums are written by name. Text from callers, such as the names of tasks,
     sinks and origins and the source of a request, appears only as a field value.
   - The message of a failure appears only on opt-in, through `areMessagesLogged` or `FailureLogging.Full`. A failure
-    the storm guard suppresses writes no record; the next reported one carries the count.
+    the storm guard suppresses writes no record; the next reported one carries the count, unless the guard had to
+    forget its window because every tracked window held suppressed failures.
   - A new observation or a new failure of foreign code gets its log record and a test of its level, logger and fields.
   - `LoggingCostTest` keeps the disabled path to one level check per record and free of allocations.
 

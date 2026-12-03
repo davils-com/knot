@@ -83,4 +83,20 @@ class StormGuardTest : FunSpec({
 
         guard.tracked shouldBe 1
     }
+
+    test("keeps a window with suppressed failures over one without when it must forget an open window") {
+        val guard = guard(maxReports = 1)
+        guard.admit(first, STARTED_AT, isForced = false)
+        guard.admit(first, STARTED_AT, isForced = false)
+        repeat(FailureLimits.MAX_TRACKED_FINGERPRINTS - 1) { index ->
+            val other = FailureFingerprint("a" + index.toString().padStart(WIDTH - 1, '0'))
+            guard.admit(other, STARTED_AT, isForced = false)
+        }
+
+        guard.admit(FailureFingerprint("ffffffffffffffff"), STARTED_AT, isForced = false)
+
+        guard.tracked shouldBe FailureLimits.MAX_TRACKED_FINGERPRINTS
+        guard.admit(first, STARTED_AT + 2.minutes, isForced = false) shouldBe
+            StormVerdict(isAdmitted = true, suppressed = 1)
+    }
 })

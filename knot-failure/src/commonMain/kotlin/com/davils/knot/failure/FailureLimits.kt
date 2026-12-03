@@ -26,7 +26,9 @@ package com.davils.knot.failure
  */
 public object FailureLimits {
     /**
-     * The most fingerprints whose storm window the handler keeps at once; beyond it, the oldest window is forgotten.
+     * The most fingerprints whose storm window the handler keeps at once. Beyond it, the handler forgets the expired
+     * windows without suppressed failures, else the oldest window without suppressed failures, and only when every
+     * window holds suppressed failures the oldest one, whose count then no reported failure carries.
      *
      * @since 1.0.0
      */
