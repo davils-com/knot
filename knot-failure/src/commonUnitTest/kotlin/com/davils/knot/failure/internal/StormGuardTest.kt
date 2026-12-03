@@ -29,6 +29,7 @@ private const val WIDTH: Int = 16
 
 private val first: FailureFingerprint = FailureFingerprint("0000000000000001")
 private val second: FailureFingerprint = FailureFingerprint("0000000000000002")
+private val last: FailureFingerprint = FailureFingerprint("ffffffffffffffff")
 
 private fun guard(maxReports: Int = 2): StormGuard = StormGuard(
     FailureStormConfiguration(window = 1.minutes, maxReports = maxReports),
@@ -79,7 +80,7 @@ class StormGuardTest : FunSpec({
             guard.admit(FailureFingerprint(index.toString().padStart(WIDTH, '0')), STARTED_AT, isForced = false)
         }
 
-        guard.admit(FailureFingerprint("ffffffffffffffff"), STARTED_AT + 2.minutes, isForced = false)
+        guard.admit(last, STARTED_AT + 2.minutes, isForced = false)
 
         guard.tracked shouldBe 1
     }
@@ -93,10 +94,26 @@ class StormGuardTest : FunSpec({
             guard.admit(other, STARTED_AT, isForced = false)
         }
 
-        guard.admit(FailureFingerprint("ffffffffffffffff"), STARTED_AT, isForced = false)
+        guard.admit(last, STARTED_AT, isForced = false)
 
         guard.tracked shouldBe FailureLimits.MAX_TRACKED_FINGERPRINTS
         guard.admit(first, STARTED_AT + 2.minutes, isForced = false) shouldBe
             StormVerdict(isAdmitted = true, suppressed = 1)
+    }
+
+    test("forgets the oldest window and its count only when every window holds suppressed failures") {
+        val guard = guard(maxReports = 1)
+        repeat(FailureLimits.MAX_TRACKED_FINGERPRINTS) { index ->
+            val other = FailureFingerprint("b" + index.toString().padStart(WIDTH - 1, '0'))
+            guard.admit(other, STARTED_AT, isForced = false)
+            guard.admit(other, STARTED_AT, isForced = false)
+        }
+        val oldest = FailureFingerprint("b" + "0".padStart(WIDTH - 1, '0'))
+
+        guard.admit(last, STARTED_AT, isForced = false)
+
+        guard.tracked shouldBe FailureLimits.MAX_TRACKED_FINGERPRINTS
+        guard.admit(oldest, STARTED_AT + 2.minutes, isForced = false) shouldBe
+            StormVerdict(isAdmitted = true, suppressed = 0)
     }
 })

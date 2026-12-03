@@ -27,6 +27,7 @@ import com.davils.knot.failure.fixture.FeedbackLogger
 import com.davils.knot.failure.fixture.ORIGIN
 import com.davils.knot.failure.fixture.RecordingLogger
 import com.davils.knot.failure.fixture.RecordingSink
+import com.davils.knot.failure.fixture.SilentFailure
 import com.davils.knot.failure.fixture.failure
 import com.davils.knot.failure.fixture.testHandler
 import com.davils.knot.shutdown.log.FailureLogging
@@ -46,6 +47,7 @@ import kotlin.coroutines.cancellation.CancellationException
 private const val REPORTED: String = "A failure was reported"
 private const val SINK_WRITTEN: String = "A sink wrote the crash report of a failure"
 private const val SUBJECT_KEY: String = "knot.failure.subject"
+private const val MESSAGE_KEY: String = "knot.failure.message"
 private const val CUT: String = "[cut]"
 private val LONG: String = "a".repeat(FailureLimits.MAX_LOGGED_TEXT_LENGTH + 1)
 private val CUT_LONG: String = "a".repeat(FailureLimits.MAX_LOGGED_TEXT_LENGTH - CUT.length) + CUT
@@ -204,8 +206,26 @@ class LoggingSafetyTest : FunSpec({
             val reported = logger.of(REPORTED)
             reported[0].text("knot.failure.origin") shouldBe CUT_LONG
             reported[0].text(SUBJECT_KEY) shouldBe CUT_LONG
-            reported[0].text("knot.failure.message") shouldBe CUT_LONG
+            reported[0].text(MESSAGE_KEY) shouldBe CUT_LONG
             reported[1].text(SUBJECT_KEY) shouldBe CUT_LONG
+        }
+
+        test("never splits a surrogate pair and leaves out a missing message") {
+            val logger = RecordingLogger()
+            val handler = testHandler {
+                logging {
+                    this.logger = logger
+                    areMessagesLogged = true
+                }
+            }
+            val kept = FailureLimits.MAX_LOGGED_TEXT_LENGTH - CUT.length
+
+            handler.report(failure("a".repeat(kept - 1) + "\uD83D\uDE00" + "a".repeat(kept)), ORIGIN)
+            handler.report(SilentFailure(), ORIGIN)
+
+            val reported = logger.of(REPORTED)
+            reported[0].text(MESSAGE_KEY) shouldBe "a".repeat(kept - 1) + CUT
+            reported[1].text(MESSAGE_KEY) shouldBe null
         }
     }
 
@@ -228,7 +248,7 @@ class LoggingSafetyTest : FunSpec({
             logger.messages.toSet() shouldBe setOf(REPORTED, SINK_WRITTEN)
             val reported = logger.of(REPORTED)
             reported.map { record -> record.text(SUBJECT_KEY) } shouldBe HostileFragments.all
-            reported.map { record -> record.text("knot.failure.message") } shouldBe HostileFragments.all
+            reported.map { record -> record.text(MESSAGE_KEY) } shouldBe HostileFragments.all
         }
     }
 })
