@@ -81,6 +81,37 @@ final class com.davils.knot.failure.classify/FailureClassificationBuilder { // c
     final inline fun <#A1: reified kotlin/Throwable> ignore() // com.davils.knot.failure.classify/FailureClassificationBuilder.ignore|ignore(){0§<kotlin.Throwable>}[0]
 }
 
+final class com.davils.knot.failure.log/HandlerLogging : com.davils.kore.core.validation/Validatable { // com.davils.knot.failure.log/HandlerLogging|null[0]
+    final val areMessagesLogged // com.davils.knot.failure.log/HandlerLogging.areMessagesLogged|{}areMessagesLogged[0]
+        final fun <get-areMessagesLogged>(): kotlin/Boolean // com.davils.knot.failure.log/HandlerLogging.areMessagesLogged.<get-areMessagesLogged>|<get-areMessagesLogged>(){}[0]
+    final val failures // com.davils.knot.failure.log/HandlerLogging.failures|{}failures[0]
+        final fun <get-failures>(): com.davils.knot.shutdown.log/FailureLogging // com.davils.knot.failure.log/HandlerLogging.failures.<get-failures>|<get-failures>(){}[0]
+    final val logger // com.davils.knot.failure.log/HandlerLogging.logger|{}logger[0]
+        final fun <get-logger>(): com.davils.kheck.api/Logger // com.davils.knot.failure.log/HandlerLogging.logger.<get-logger>|<get-logger>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.knot.failure.log/HandlerLogging.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.failure.log/HandlerLogging.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.knot.failure.log/HandlerLogging.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.knot.failure.log/HandlerLogging.toString|toString(){}[0]
+
+    final object Companion { // com.davils.knot.failure.log/HandlerLogging.Companion|null[0]
+        final val None // com.davils.knot.failure.log/HandlerLogging.Companion.None|{}None[0]
+            final fun <get-None>(): com.davils.knot.failure.log/HandlerLogging // com.davils.knot.failure.log/HandlerLogging.Companion.None.<get-None>|<get-None>(){}[0]
+    }
+}
+
+final class com.davils.knot.failure.log/HandlerLoggingBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.knot.failure.log/HandlerLogging> { // com.davils.knot.failure.log/HandlerLoggingBuilder|null[0]
+    final var areMessagesLogged // com.davils.knot.failure.log/HandlerLoggingBuilder.areMessagesLogged|{}areMessagesLogged[0]
+        final fun <get-areMessagesLogged>(): kotlin/Boolean // com.davils.knot.failure.log/HandlerLoggingBuilder.areMessagesLogged.<get-areMessagesLogged>|<get-areMessagesLogged>(){}[0]
+        final fun <set-areMessagesLogged>(kotlin/Boolean) // com.davils.knot.failure.log/HandlerLoggingBuilder.areMessagesLogged.<set-areMessagesLogged>|<set-areMessagesLogged>(kotlin.Boolean){}[0]
+    final var failures // com.davils.knot.failure.log/HandlerLoggingBuilder.failures|{}failures[0]
+        final fun <get-failures>(): com.davils.knot.shutdown.log/FailureLogging // com.davils.knot.failure.log/HandlerLoggingBuilder.failures.<get-failures>|<get-failures>(){}[0]
+        final fun <set-failures>(com.davils.knot.shutdown.log/FailureLogging) // com.davils.knot.failure.log/HandlerLoggingBuilder.failures.<set-failures>|<set-failures>(com.davils.knot.shutdown.log.FailureLogging){}[0]
+    final var logger // com.davils.knot.failure.log/HandlerLoggingBuilder.logger|{}logger[0]
+        final fun <get-logger>(): com.davils.kheck.api/Logger // com.davils.knot.failure.log/HandlerLoggingBuilder.logger.<get-logger>|<get-logger>(){}[0]
+        final fun <set-logger>(com.davils.kheck.api/Logger) // com.davils.knot.failure.log/HandlerLoggingBuilder.logger.<set-logger>|<set-logger>(com.davils.kheck.api.Logger){}[0]
+}
+
 final class com.davils.knot.failure.render/RenderOptions { // com.davils.knot.failure.render/RenderOptions|null[0]
     constructor <init>(kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Int = ..., kotlin/Int = ...) // com.davils.knot.failure.render/RenderOptions.<init>|<init>(kotlin.Boolean;kotlin.Boolean;kotlin.Int;kotlin.Int){}[0]
 
@@ -210,6 +241,7 @@ final class com.davils.knot.failure/FailureHandlerBuilder : com.davils.kore.core
         final fun <set-tracer>(com.davils.kollect.core.trace/Tracer) // com.davils.knot.failure/FailureHandlerBuilder.tracer.<set-tracer>|<set-tracer>(com.davils.kollect.core.trace.Tracer){}[0]
 
     final fun classify(kotlin/Function1<com.davils.knot.failure.classify/FailureClassificationBuilder, kotlin/Unit>) // com.davils.knot.failure/FailureHandlerBuilder.classify|classify(kotlin.Function1<com.davils.knot.failure.classify.FailureClassificationBuilder,kotlin.Unit>){}[0]
+    final fun logging(kotlin/Function1<com.davils.knot.failure.log/HandlerLoggingBuilder, kotlin/Unit>) // com.davils.knot.failure/FailureHandlerBuilder.logging|logging(kotlin.Function1<com.davils.knot.failure.log.HandlerLoggingBuilder,kotlin.Unit>){}[0]
     final fun sinks(kotlin/Function1<com.davils.knot.failure.sink/FailureSinksBuilder, kotlin/Unit>) // com.davils.knot.failure/FailureHandlerBuilder.sinks|sinks(kotlin.Function1<com.davils.knot.failure.sink.FailureSinksBuilder,kotlin.Unit>){}[0]
     final fun storm(kotlin/Function1<com.davils.knot.failure.storm/FailureStormBuilder, kotlin/Unit>) // com.davils.knot.failure/FailureHandlerBuilder.storm|storm(kotlin.Function1<com.davils.knot.failure.storm.FailureStormBuilder,kotlin.Unit>){}[0]
 }
@@ -227,6 +259,8 @@ final class com.davils.knot.failure/FailureHandlerConfiguration : com.davils.kor
         final fun <get-events>(): com.davils.konfetti.core/EventBus? // com.davils.knot.failure/FailureHandlerConfiguration.events.<get-events>|<get-events>(){}[0]
     final val ids // com.davils.knot.failure/FailureHandlerConfiguration.ids|{}ids[0]
         final fun <get-ids>(): com.davils.kore.core.identity.generator/UuidGenerator<com.davils.kore.core.identity/Uuid> // com.davils.knot.failure/FailureHandlerConfiguration.ids.<get-ids>|<get-ids>(){}[0]
+    final val logging // com.davils.knot.failure/FailureHandlerConfiguration.logging|{}logging[0]
+        final fun <get-logging>(): com.davils.knot.failure.log/HandlerLogging // com.davils.knot.failure/FailureHandlerConfiguration.logging.<get-logging>|<get-logging>(){}[0]
     final val meters // com.davils.knot.failure/FailureHandlerConfiguration.meters|{}meters[0]
         final fun <get-meters>(): com.davils.kollect.core/MeterRegistry? // com.davils.knot.failure/FailureHandlerConfiguration.meters.<get-meters>|<get-meters>(){}[0]
     final val sinks // com.davils.knot.failure/FailureHandlerConfiguration.sinks|{}sinks[0]
@@ -243,6 +277,8 @@ final class com.davils.knot.failure/FailureHandlerConfiguration : com.davils.kor
 final class com.davils.knot.failure/FailureMetrics { // com.davils.knot.failure/FailureMetrics|null[0]
     final val ignored // com.davils.knot.failure/FailureMetrics.ignored|{}ignored[0]
         final fun <get-ignored>(): kotlin/Long // com.davils.knot.failure/FailureMetrics.ignored.<get-ignored>|<get-ignored>(){}[0]
+    final val loggingFailures // com.davils.knot.failure/FailureMetrics.loggingFailures|{}loggingFailures[0]
+        final fun <get-loggingFailures>(): kotlin/Long // com.davils.knot.failure/FailureMetrics.loggingFailures.<get-loggingFailures>|<get-loggingFailures>(){}[0]
     final val recent // com.davils.knot.failure/FailureMetrics.recent|{}recent[0]
         final fun <get-recent>(): kotlin/Int // com.davils.knot.failure/FailureMetrics.recent.<get-recent>|<get-recent>(){}[0]
     final val rejectedEvents // com.davils.knot.failure/FailureMetrics.rejectedEvents|{}rejectedEvents[0]

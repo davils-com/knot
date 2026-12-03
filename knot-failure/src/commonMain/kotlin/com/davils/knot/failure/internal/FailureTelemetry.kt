@@ -20,6 +20,8 @@ import com.davils.knot.failure.FailureEvent
 import com.davils.knot.failure.FailureHandlerConfiguration
 import com.davils.knot.failure.FailureMetrics
 import com.davils.knot.failure.UnexpectedFailure
+import com.davils.knot.failure.internal.log.FailureLog
+import com.davils.knot.failure.internal.log.LogWriter
 import com.davils.knot.failure.sink.SinkResult
 import com.davils.kollect.core.trace.SpanOutcome
 import com.davils.konfetti.core.EventBus
@@ -52,9 +54,14 @@ internal class FailureTelemetry(
     private val meters: FailureMeters? = configuration.meters?.let(::FailureMeters)
     private val counters: FailureCounters = FailureCounters()
 
+    val log: FailureLog = FailureLog(LogWriter(configuration.logging))
+
     val failures: Flow<UnexpectedFailure> = local.asSharedFlow()
 
-    fun metrics(): FailureMetrics = counters.snapshot(recent.count())
+    fun metrics(): FailureMetrics {
+        val loggingFailures = log.writer.failureCount
+        return counters.snapshot(recent = recent.count(), loggingFailures = loggingFailures)
+    }
 
     fun occurred(failure: UnexpectedFailure) {
         recent.record(failure.at)
@@ -62,9 +69,10 @@ internal class FailureTelemetry(
         meters?.recent(recent.count())
     }
 
-    fun ignored() {
+    fun ignored(cause: Throwable) {
         counters.ignored()
         meters?.ignored()
+        log.ignored(cause)
     }
 
     fun suppressed() {
@@ -74,6 +82,7 @@ internal class FailureTelemetry(
 
     fun reported(failure: UnexpectedFailure) {
         counters.reported()
+        log.reported(failure)
         local.tryEmit(failure)
         emit(FailureEvent.Occurred(failure))
         val span = configuration.tracer.start(SPAN)

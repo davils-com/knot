@@ -17,6 +17,8 @@
 package com.davils.knot.shutdown
 
 import com.davils.knot.shutdown.exit.ExitCodes
+import com.davils.knot.shutdown.log.ShutdownLogging
+import com.davils.knot.shutdown.log.ShutdownLoggingBuilder
 import com.davils.kollect.core.MeterRegistry
 import com.davils.kollect.core.trace.Tracer
 import com.davils.konfetti.core.EventBus
@@ -35,6 +37,8 @@ private const val SUBJECT: String = "shutdown"
  */
 @DavilsDsl
 public class ShutdownBuilder internal constructor() : ShutdownPlanBuilder<ShutdownConfiguration>() {
+    internal var logging: ShutdownLogging = ShutdownLogging.None
+
     override val subject: String get() = SUBJECT
 
     /**
@@ -117,6 +121,20 @@ public class ShutdownBuilder internal constructor() : ShutdownPlanBuilder<Shutdo
      * @since 1.0.0
      */
     public var eventCapacity: Int = DEFAULT_EVENT_CAPACITY
+
+    /**
+     * Declares the logging of the shutdown: the kheck logger it writes structured records to and how much of failures
+     * they show. Without this block the shutdown logs nothing. A second block is reported as
+     * [ViolationCode.DUPLICATE][com.davils.kore.core.validation.violation.ViolationCode.DUPLICATE] and not run.
+     *
+     * @param block declares the logger and the options.
+     * @throws IllegalStateException if the builder was evaluated already.
+     * @since 2.1.0
+     */
+    public fun logging(block: ShutdownLoggingBuilder.() -> Unit) {
+        val declared = nested(builder = ShutdownLoggingBuilder(), property = ::logging, block = block) ?: return
+        logging = declared
+    }
 
     override fun assemble(): ShutdownConfiguration = ShutdownConfiguration(this)
 

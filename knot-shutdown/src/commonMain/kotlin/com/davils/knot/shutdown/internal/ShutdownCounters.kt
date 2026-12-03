@@ -45,7 +45,7 @@ internal class ShutdownCounters {
         rejectedEvents.incrementAndFetch()
     }
 
-    fun snapshot(registeredTasks: Int): ShutdownMetrics = ShutdownMetrics(
+    fun snapshot(registeredTasks: Int, loggingFailures: Long): ShutdownMetrics = ShutdownMetrics(
         registeredTasks = registeredTasks,
         completed = countOf(OutcomeKind.Completed),
         failed = countOf(OutcomeKind.Failed),
@@ -55,6 +55,7 @@ internal class ShutdownCounters {
         refusedRegistrations = refusals.load(),
         escalations = escalations.load(),
         rejectedEvents = rejectedEvents.load(),
+        loggingFailures = loggingFailures,
     )
 
     private fun countOf(kind: OutcomeKind): Long = outcomes.getValue(kind).load()

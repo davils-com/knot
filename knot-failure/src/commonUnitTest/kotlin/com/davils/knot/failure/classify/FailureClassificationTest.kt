@@ -77,6 +77,7 @@ class FailureClassificationTest : FunSpec({
         }
 
         rules.severityOf(IllegalArgumentException(BROKEN)) shouldBe FailureSeverity.Recoverable
+        rules.isIgnored(IllegalArgumentException(BROKEN)) shouldBe false
         currentCoroutineContext().isActive shouldBe true
     }
 })

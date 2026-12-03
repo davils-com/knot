@@ -3,8 +3,9 @@
 Knot holds the system building blocks of Davils applications: the host and runtime a program runs on, its environment
 variables, its coordinated shutdown and the handling of its unexpected failures, for Kotlin on the JVM and on
 WebAssembly (`wasmJs`). The file system lives in [katalog](https://github.com/davils-com/katalog) and the configuration
-in [konfig](https://github.com/davils-com/konfig), both built on Knot. It reports through events on [konfetti](https://github.com/davils-com/konfetti) topics and
-meters, spans and health in [kollect](https://github.com/davils-com/kollect), is built on
+in [konfig](https://github.com/davils-com/konfig), both built on Knot. It reports through events on [konfetti](https://github.com/davils-com/konfetti) topics,
+meters, spans and health in [kollect](https://github.com/davils-com/kollect) and structured logs through
+[kheck](https://github.com/davils-com/kheck), is built on
 [Kore](https://github.com/davils-com/kore) and is published under the [Apache License 2.0](LICENSE).
 
 | Module | Artifact | What it holds |
@@ -193,6 +194,60 @@ messages or stack frames for reports that leave the process. The storm guard sup
 fingerprint, fatal failures run the shutdown exactly once after their report was written, and nothing a sink, a rule
 or a renderer throws ever comes back as another failure.
 
+## Logging
+
+`knot-shutdown` and `knot-failure` write what happens in a shutdown and a failure handler as structured records to a
+[kheck](https://github.com/davils-com/kheck) logger. They depend on `com.davils:kheck-api` alone; the application takes
+the logger from its own kheck engine. Without a `logging { }` block nothing is logged.
+
+```kotlin
+val shutdown = shutdown(applicationScope) {
+    logging {
+        logger = engine.logger("orders")    // Logger.None by default
+        failures = FailureLogging.Type      // Type, or Full for the message and the stack
+    }
+}
+
+val failures = failures(applicationScope) {
+    logging {
+        logger = engine.logger("orders")
+        failures = FailureLogging.Type
+        areMessagesLogged = false           // opt-in: knot.failure.message
+    }
+}
+```
+
+A second `logging { }` block in the same declaration is refused as `DUPLICATE`. Records go to a child of the logger,
+made once per instance, so each gets its own level in the configuration of kheck:
+
+| Logger | Records |
+|---|---|
+| `<logger>.shutdown` | Refused registrations (Warn), the start of a shutdown (Info), phases started and completed with the count of every outcome (Debug), completed tasks (Debug), failed, timed out and skipped tasks (Warn), abandoned tasks (Error), the end (Info, Warn when a task did not complete), a coordination that failed (Error) or was cancelled (Warn); on the JVM the shutdown hook firing (Info), a fatal error that ends the process (Error, its type only), the escalation of the watchdog, written before the halt (Error), the uninstallation (Debug) and a hook that cannot be removed (Warn) |
+| `<logger>.failure` | Reported failures (Warn, Error when fatal), ignored failures (Trace), crash reports a sink wrote (Debug), failed or late sinks (Warn), the first classification rule that throws (Warn, once per handler), a failing fatal action and a failing write of the reports (Error), on the JVM a handler of uncaught exceptions that fails and a previous handler that fails (Warn), and the closing of the handler (Info) |
+
+Messages are constant sentences; the details are fields. Failures follow OpenTelemetry with `error.type`, the simple
+name of the type; the rest start with `knot.`, such as `knot.shutdown.name`, `knot.shutdown.reason`,
+`knot.shutdown.source`, `knot.shutdown.task`, `knot.shutdown.phase`, `knot.shutdown.outcomes`,
+`knot.shutdown.elapsed`, `knot.shutdown.timeout`, `knot.shutdown.exit_code`, `knot.failure.id`,
+`knot.failure.origin`, `knot.failure.subject`, `knot.failure.severity`, `knot.failure.fingerprint`,
+`knot.failure.suppressed`, `knot.failure.sink` and `knot.failure.message`. The names of tasks, sinks and origins and
+the source of a request appear only as values of fields, never in a message.
+
+The defaults are safe: `Logger.None`, failures by their type only and no messages. `FailureLogging.Full` attaches the
+failure, so the logger writes its message and stack; `areMessagesLogged` adds the message of a reported failure as a
+field. A failure the storm guard suppresses writes no record: the next reported failure of its fingerprint carries the
+count in `knot.failure.suppressed`. A disabled level costs one level check and allocates nothing. The logger is never
+called under a lock of Knot. A logger that throws, a cancellation included, is contained, never changes a shutdown or
+what the handler does with a failure, and is counted in `loggingFailures` of `Shutdown.metrics()` and
+`FailureHandler.metrics()`.
+
+An application that also hands its failures to the failure sink of kheck-core, `failureSink()`, logs every reported
+failure twice: once as the record of the sink, with the failure as its cause, and once as the record of
+`<logger>.failure`; keep one of them, or raise the level of `<logger>.failure` above Warn. The lifecycle helpers of
+kheck-core, `logging(engine)` in a shutdown plan and `failureSink()`, never turn on this logging: `logging { }` with a
+block is the only switch. When the application closes its logging in the phase `Flush`, as `logging(engine)` does, the
+records after that, such as the end of the shutdown, go nowhere.
+
 ## Testing
 
 ```kotlin
@@ -207,7 +262,8 @@ shutdown.install(runtime).exit()                            // throws ProcessExi
 Knot assumes that what a runtime reports, the names and values of environment variables, dotenv texts, the failures
 and messages that reach a failure handler and the names of tasks, sinks and origins may come from an attacker. Every
 input is bounded by a limit object before work grows with it, untrusted text is shown only through `SafeText` of Kore,
-the value of an environment variable never appears in a message or a `toString`, and foreign code runs contained.
+the value of an environment variable never appears in a message or a `toString`, foreign code runs contained, and log
+records carry text of callers and the messages of failures only as fields, the messages only on opt-in.
 [SECURITY.md](SECURITY.md) describes the scope, the known limitations and how to report a vulnerability.
 
 ## Building

@@ -20,6 +20,8 @@ package com.davils.knot.shutdown.process
 
 import com.davils.knot.shutdown.Shutdown
 import com.davils.knot.shutdown.ShutdownReason
+import com.davils.knot.shutdown.internal.log.ProcessLog
+import com.davils.kore.core.failure.isolated
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -36,6 +38,9 @@ private const val HOOK_PREFIX: String = "knot-shutdown-"
  * halts the process when the shutdown overruns its grace period by the span of its [Escalation]. An installation is
  * safe to use from every thread.
  *
+ * Since 2.1.0 the installation writes to the logger of the logging of its shutdown when the hook fires, when a fatal
+ * error ends the process, when the watchdog halts it, before the halt, and when it is uninstalled.
+ *
  * @property shutdown the installed shutdown.
  * @property configuration the declaration of the installation.
  * @since 1.0.0
@@ -45,6 +50,7 @@ public class ProcessInstallation internal constructor(
     public val configuration: ProcessInstallationConfiguration,
     private val runtime: ShutdownRuntime,
 ) {
+    internal val log: ProcessLog = ProcessLog(shutdown.telemetry.log)
     private val installed: AtomicBoolean = AtomicBoolean(true)
     private val hook: AutoCloseable? = hookOf()
     private val handler: FatalErrorTrigger? = handlerOf()
@@ -80,7 +86,8 @@ public class ProcessInstallation internal constructor(
 
     /**
      * Unbinds the shutdown from the JVM: removes the hook and gives the handler of uncaught exceptions back, if it is
-     * still the one of this installation. The watchdog of a shutdown that started stays armed.
+     * still the one of this installation. The watchdog of a shutdown that started stays armed. A hook that cannot be
+     * removed, because the JVM shuts down already, is contained and logged as a warning to the logger of the shutdown.
      *
      * @return `true` the first time, before the shutdown started; `false` otherwise.
      * @since 1.0.0
@@ -100,14 +107,16 @@ public class ProcessInstallation internal constructor(
     override fun toString(): String = "ProcessInstallation($shutdown, $configuration, installed=$isInstalled)"
 
     private fun release() {
-        hook?.close()
+        hook?.let { added -> isolated { added.close() }.onFailure(log::hookRemovalFailed) }
         val own = handler
         if (own != null && runtime.uncaughtHandler() === own) runtime.installUncaughtHandler(own.previous)
+        log.uninstalled()
     }
 
     private fun hookOf(): AutoCloseable? {
         if (!configuration.hasExitHook) return null
         return runtime.addHook(HOOK_PREFIX + shutdown.configuration.name) {
+            log.hookFired()
             runBlocking { shutdown.initiate(ShutdownReason.ProcessExit) }
         }
     }

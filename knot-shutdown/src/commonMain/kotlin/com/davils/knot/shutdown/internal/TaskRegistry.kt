@@ -30,7 +30,7 @@ import kotlin.time.Duration
 internal class TaskRegistry(
     initial: List<ShutdownTask>,
     private val defaultTimeout: Duration,
-    private val refused: (RegistrationRefusal) -> Unit,
+    private val refused: (RegistrationRefusal, List<String>) -> Unit,
 ) {
     private val guard: Guard = guard()
     private var tasks: Map<ShutdownTaskName, ShutdownTask> = initial.associateBy { task -> task.name }
@@ -42,7 +42,7 @@ internal class TaskRegistry(
         val builder = ShutdownRegistrationBuilder(::nodes)
         builder.block()
         val registration = guard.locked { admit(builder) }
-        if (registration is ShutdownRegistration.Refused) refused(registration.refusal)
+        if (registration is ShutdownRegistration.Refused) refused(registration.refusal, builder.tasks.keys.toList())
         return registration
     }
 

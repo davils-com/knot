@@ -6,6 +6,17 @@
 // - Show declarations: true
 
 // Library unique name: <com.davils:knot-shutdown>
+final enum class com.davils.knot.shutdown.log/FailureLogging : kotlin/Enum<com.davils.knot.shutdown.log/FailureLogging> { // com.davils.knot.shutdown.log/FailureLogging|null[0]
+    enum entry Full // com.davils.knot.shutdown.log/FailureLogging.Full|null[0]
+    enum entry Type // com.davils.knot.shutdown.log/FailureLogging.Type|null[0]
+
+    final val entries // com.davils.knot.shutdown.log/FailureLogging.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.knot.shutdown.log/FailureLogging> // com.davils.knot.shutdown.log/FailureLogging.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.knot.shutdown.log/FailureLogging // com.davils.knot.shutdown.log/FailureLogging.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.knot.shutdown.log/FailureLogging> // com.davils.knot.shutdown.log/FailureLogging.values|values#static(){}[0]
+}
+
 final enum class com.davils.knot.shutdown/ShutdownPhase : kotlin/Enum<com.davils.knot.shutdown/ShutdownPhase> { // com.davils.knot.shutdown/ShutdownPhase|null[0]
     enum entry Announce // com.davils.knot.shutdown/ShutdownPhase.Announce|null[0]
     enum entry Drain // com.davils.knot.shutdown/ShutdownPhase.Drain|null[0]
@@ -196,6 +207,32 @@ final class com.davils.knot.shutdown.exit/ExitCodes { // com.davils.knot.shutdow
     final fun toString(): kotlin/String // com.davils.knot.shutdown.exit/ExitCodes.toString|toString(){}[0]
 }
 
+final class com.davils.knot.shutdown.log/ShutdownLogging : com.davils.kore.core.validation/Validatable { // com.davils.knot.shutdown.log/ShutdownLogging|null[0]
+    final val failures // com.davils.knot.shutdown.log/ShutdownLogging.failures|{}failures[0]
+        final fun <get-failures>(): com.davils.knot.shutdown.log/FailureLogging // com.davils.knot.shutdown.log/ShutdownLogging.failures.<get-failures>|<get-failures>(){}[0]
+    final val logger // com.davils.knot.shutdown.log/ShutdownLogging.logger|{}logger[0]
+        final fun <get-logger>(): com.davils.kheck.api/Logger // com.davils.knot.shutdown.log/ShutdownLogging.logger.<get-logger>|<get-logger>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.knot.shutdown.log/ShutdownLogging.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.shutdown.log/ShutdownLogging.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.knot.shutdown.log/ShutdownLogging.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.knot.shutdown.log/ShutdownLogging.toString|toString(){}[0]
+
+    final object Companion { // com.davils.knot.shutdown.log/ShutdownLogging.Companion|null[0]
+        final val None // com.davils.knot.shutdown.log/ShutdownLogging.Companion.None|{}None[0]
+            final fun <get-None>(): com.davils.knot.shutdown.log/ShutdownLogging // com.davils.knot.shutdown.log/ShutdownLogging.Companion.None.<get-None>|<get-None>(){}[0]
+    }
+}
+
+final class com.davils.knot.shutdown.log/ShutdownLoggingBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.knot.shutdown.log/ShutdownLogging> { // com.davils.knot.shutdown.log/ShutdownLoggingBuilder|null[0]
+    final var failures // com.davils.knot.shutdown.log/ShutdownLoggingBuilder.failures|{}failures[0]
+        final fun <get-failures>(): com.davils.knot.shutdown.log/FailureLogging // com.davils.knot.shutdown.log/ShutdownLoggingBuilder.failures.<get-failures>|<get-failures>(){}[0]
+        final fun <set-failures>(com.davils.knot.shutdown.log/FailureLogging) // com.davils.knot.shutdown.log/ShutdownLoggingBuilder.failures.<set-failures>|<set-failures>(com.davils.knot.shutdown.log.FailureLogging){}[0]
+    final var logger // com.davils.knot.shutdown.log/ShutdownLoggingBuilder.logger|{}logger[0]
+        final fun <get-logger>(): com.davils.kheck.api/Logger // com.davils.knot.shutdown.log/ShutdownLoggingBuilder.logger.<get-logger>|<get-logger>(){}[0]
+        final fun <set-logger>(com.davils.kheck.api/Logger) // com.davils.knot.shutdown.log/ShutdownLoggingBuilder.logger.<set-logger>|<set-logger>(com.davils.kheck.api.Logger){}[0]
+}
+
 final class com.davils.knot.shutdown.report/PhaseReport { // com.davils.knot.shutdown.report/PhaseReport|null[0]
     constructor <init>(com.davils.knot.shutdown/ShutdownPhase, kotlin.collections/List<com.davils.knot.shutdown.report/TaskReport>, kotlin.time/Duration) // com.davils.knot.shutdown.report/PhaseReport.<init>|<init>(com.davils.knot.shutdown.ShutdownPhase;kotlin.collections.List<com.davils.knot.shutdown.report.TaskReport>;kotlin.time.Duration){}[0]
 
@@ -355,6 +392,8 @@ final class com.davils.knot.shutdown/ShutdownBuilder : com.davils.knot.shutdown/
         final fun <get-tracer>(): com.davils.kollect.core.trace/Tracer // com.davils.knot.shutdown/ShutdownBuilder.tracer.<get-tracer>|<get-tracer>(){}[0]
         final fun <set-tracer>(com.davils.kollect.core.trace/Tracer) // com.davils.knot.shutdown/ShutdownBuilder.tracer.<set-tracer>|<set-tracer>(com.davils.kollect.core.trace.Tracer){}[0]
 
+    final fun logging(kotlin/Function1<com.davils.knot.shutdown.log/ShutdownLoggingBuilder, kotlin/Unit>) // com.davils.knot.shutdown/ShutdownBuilder.logging|logging(kotlin.Function1<com.davils.knot.shutdown.log.ShutdownLoggingBuilder,kotlin.Unit>){}[0]
+
     final object Companion { // com.davils.knot.shutdown/ShutdownBuilder.Companion|null[0]
         final const val DEFAULT_EVENT_CAPACITY // com.davils.knot.shutdown/ShutdownBuilder.Companion.DEFAULT_EVENT_CAPACITY|{}DEFAULT_EVENT_CAPACITY[0]
             final fun <get-DEFAULT_EVENT_CAPACITY>(): kotlin/Int // com.davils.knot.shutdown/ShutdownBuilder.Companion.DEFAULT_EVENT_CAPACITY.<get-DEFAULT_EVENT_CAPACITY>|<get-DEFAULT_EVENT_CAPACITY>(){}[0]
@@ -383,6 +422,8 @@ final class com.davils.knot.shutdown/ShutdownConfiguration : com.davils.kore.cor
         final fun <get-exitCodes>(): com.davils.knot.shutdown.exit/ExitCodes // com.davils.knot.shutdown/ShutdownConfiguration.exitCodes.<get-exitCodes>|<get-exitCodes>(){}[0]
     final val gracePeriod // com.davils.knot.shutdown/ShutdownConfiguration.gracePeriod|{}gracePeriod[0]
         final fun <get-gracePeriod>(): kotlin.time/Duration // com.davils.knot.shutdown/ShutdownConfiguration.gracePeriod.<get-gracePeriod>|<get-gracePeriod>(){}[0]
+    final val logging // com.davils.knot.shutdown/ShutdownConfiguration.logging|{}logging[0]
+        final fun <get-logging>(): com.davils.knot.shutdown.log/ShutdownLogging // com.davils.knot.shutdown/ShutdownConfiguration.logging.<get-logging>|<get-logging>(){}[0]
     final val meters // com.davils.knot.shutdown/ShutdownConfiguration.meters|{}meters[0]
         final fun <get-meters>(): com.davils.kollect.core/MeterRegistry? // com.davils.knot.shutdown/ShutdownConfiguration.meters.<get-meters>|<get-meters>(){}[0]
     final val name // com.davils.knot.shutdown/ShutdownConfiguration.name|{}name[0]
@@ -411,6 +452,8 @@ final class com.davils.knot.shutdown/ShutdownMetrics { // com.davils.knot.shutdo
         final fun <get-escalations>(): kotlin/Long // com.davils.knot.shutdown/ShutdownMetrics.escalations.<get-escalations>|<get-escalations>(){}[0]
     final val failed // com.davils.knot.shutdown/ShutdownMetrics.failed|{}failed[0]
         final fun <get-failed>(): kotlin/Long // com.davils.knot.shutdown/ShutdownMetrics.failed.<get-failed>|<get-failed>(){}[0]
+    final val loggingFailures // com.davils.knot.shutdown/ShutdownMetrics.loggingFailures|{}loggingFailures[0]
+        final fun <get-loggingFailures>(): kotlin/Long // com.davils.knot.shutdown/ShutdownMetrics.loggingFailures.<get-loggingFailures>|<get-loggingFailures>(){}[0]
     final val refusedRegistrations // com.davils.knot.shutdown/ShutdownMetrics.refusedRegistrations|{}refusedRegistrations[0]
         final fun <get-refusedRegistrations>(): kotlin/Long // com.davils.knot.shutdown/ShutdownMetrics.refusedRegistrations.<get-refusedRegistrations>|<get-refusedRegistrations>(){}[0]
     final val registeredTasks // com.davils.knot.shutdown/ShutdownMetrics.registeredTasks|{}registeredTasks[0]

@@ -18,6 +18,8 @@ package com.davils.knot.failure
 
 import com.davils.knot.failure.classify.FailureClassification
 import com.davils.knot.failure.classify.FailureClassificationBuilder
+import com.davils.knot.failure.log.HandlerLogging
+import com.davils.knot.failure.log.HandlerLoggingBuilder
 import com.davils.knot.failure.sink.FailureSink
 import com.davils.knot.failure.sink.FailureSinksBuilder
 import com.davils.knot.failure.sink.SinkBuilder
@@ -53,6 +55,7 @@ public class FailureHandlerBuilder internal constructor() : ValidatingBuilder<Fa
     internal var classification: FailureClassification = FailureClassificationBuilder().build()
     internal var storm: FailureStormConfiguration? = null
     internal var fatalAction: (suspend (ShutdownReason.FatalError) -> Unit)? = null
+    internal var logging: HandlerLogging = HandlerLogging.None
 
     override val subject: String get() = SUBJECT
 
@@ -155,6 +158,21 @@ public class FailureHandlerBuilder internal constructor() : ValidatingBuilder<Fa
         checkOpen()
         val builder = FailureSinksBuilder(::declare)
         builder.block()
+    }
+
+    /**
+     * Declares the logging of the handler: the kheck logger it writes structured records to, how much of failures
+     * they show and whether they carry the messages of failures. Without this block the handler logs nothing. A second
+     * block is reported as
+     * [ViolationCode.DUPLICATE][com.davils.kore.core.validation.violation.ViolationCode.DUPLICATE] and not run.
+     *
+     * @param block declares the logger and the options.
+     * @throws IllegalStateException if the builder was evaluated already.
+     * @since 2.1.0
+     */
+    public fun logging(block: HandlerLoggingBuilder.() -> Unit) {
+        val declared = nested(builder = HandlerLoggingBuilder(), property = ::logging, block = block) ?: return
+        logging = declared
     }
 
     override fun assemble(): FailureHandlerConfiguration = FailureHandlerConfiguration(this)

@@ -29,4 +29,5 @@ module com.davils.knot.failure {
     exports com.davils.knot.failure.storm;
     exports com.davils.knot.failure.sink;
     exports com.davils.knot.failure.render;
+    exports com.davils.knot.failure.log;
 }

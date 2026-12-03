@@ -28,6 +28,8 @@ package com.davils.knot.shutdown
  * @property refusedRegistrations the registrations that were refused.
  * @property escalations the times the watchdog halted the process.
  * @property rejectedEvents the events the event bus did not take.
+ * @property loggingFailures the times the logger of [ShutdownConfiguration.logging] threw, a cancellation
+ * included; each failure is contained and changes nothing else. Since 2.1.0.
  * @since 1.0.0
  */
 public class ShutdownMetrics internal constructor(
@@ -40,6 +42,7 @@ public class ShutdownMetrics internal constructor(
     public val refusedRegistrations: Long,
     public val escalations: Long,
     public val rejectedEvents: Long,
+    public val loggingFailures: Long,
 ) {
     /**
      * Returns every counter.
@@ -50,5 +53,6 @@ public class ShutdownMetrics internal constructor(
     override fun toString(): String =
         "ShutdownMetrics(registeredTasks=$registeredTasks, completed=$completed, failed=$failed, " +
             "timedOut=$timedOut, abandoned=$abandoned, deadlineExceeded=$deadlineExceeded, " +
-            "refusedRegistrations=$refusedRegistrations, escalations=$escalations, rejectedEvents=$rejectedEvents)"
+            "refusedRegistrations=$refusedRegistrations, escalations=$escalations, rejectedEvents=$rejectedEvents, " +
+            "loggingFailures=$loggingFailures)"
 }

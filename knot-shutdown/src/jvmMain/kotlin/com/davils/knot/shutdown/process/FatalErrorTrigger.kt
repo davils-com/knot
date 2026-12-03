@@ -30,6 +30,7 @@ internal class FatalErrorTrigger(
         delegate(thread, cause)
         val isFatal = isolated { policy.matching(cause) }.getOrDefault(false)
         if (!isFatal || installation.shutdown.isStarted) return
+        installation.log.fatalError(thread = thread.name, cause = cause)
         runBlocking { installation.exit(ShutdownReason.FatalError(cause = cause, origin = thread.name)) }
     }
 

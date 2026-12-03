@@ -126,6 +126,6 @@ class FailureTelemetryTest : FunSpec({
 
     test("the handler shows itself") {
         testHandler().toString() shouldBe "FailureHandler(closed=false, FailureMetrics(reported=0, suppressed=0, " +
-            "ignored=0, written=0, sinkFailures=0, recent=0, rejectedEvents=0))"
+            "ignored=0, written=0, sinkFailures=0, recent=0, rejectedEvents=0, loggingFailures=0))"
     }
 })

@@ -34,7 +34,8 @@ public interface ShutdownRuntime {
      *
      * @param name the name of the thread of the hook.
      * @param action what the hook runs.
-     * @return a handle whose `close` removes the hook again.
+     * @return a handle whose `close` removes the hook again; on the real JVM, `close` throws an
+     * [IllegalStateException] once the JVM shuts down already, which a [ProcessInstallation] contains and logs.
      * @since 1.0.0
      */
     public fun addHook(name: String, action: () -> Unit): AutoCloseable

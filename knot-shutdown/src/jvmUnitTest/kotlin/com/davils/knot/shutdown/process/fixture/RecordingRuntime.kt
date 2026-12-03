@@ -20,7 +20,7 @@ import com.davils.knot.shutdown.exit.ExitCode
 import com.davils.knot.shutdown.process.ShutdownRuntime
 import kotlin.time.Duration
 
-class RecordingRuntime : ShutdownRuntime {
+class RecordingRuntime(private val removal: () -> Unit = {}) : ShutdownRuntime {
     private val hooks: MutableMap<String, () -> Unit> = linkedMapOf()
     private val timers: MutableMap<String, Pair<Duration, () -> Unit>> = linkedMapOf()
     private var handler: Thread.UncaughtExceptionHandler? = null
@@ -32,7 +32,10 @@ class RecordingRuntime : ShutdownRuntime {
 
     override fun addHook(name: String, action: () -> Unit): AutoCloseable {
         hooks[name] = action
-        return AutoCloseable { hooks -= name }
+        return AutoCloseable {
+            removal()
+            hooks -= name
+        }
     }
 
     override fun uncaughtHandler(): Thread.UncaughtExceptionHandler? = handler

@@ -19,6 +19,7 @@
 package com.davils.knot.failure
 
 import com.davils.knot.failure.classify.FailureClassification
+import com.davils.knot.failure.log.HandlerLogging
 import com.davils.knot.failure.sink.SinkConfiguration
 import com.davils.knot.failure.storm.FailureStormBuilder
 import com.davils.knot.failure.storm.FailureStormConfiguration
@@ -113,6 +114,14 @@ public class FailureHandlerConfiguration internal constructor(builder: FailureHa
      * @since 1.0.0
      */
     public val sinks: List<SinkConfiguration> = builder.sinks.values.immutableList()
+
+    /**
+     * The logging of the handler; [HandlerLogging.None] unless the handler declares it with
+     * [FailureHandlerBuilder.logging].
+     *
+     * @since 2.1.0
+     */
+    public val logging: HandlerLogging = builder.logging
 
     internal val fatalAction: (suspend (ShutdownReason.FatalError) -> Unit)? = builder.fatalAction
     private val hasTooManySinks: Boolean = builder.hasTooManySinks

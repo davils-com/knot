@@ -34,7 +34,9 @@ import com.davils.knot.shutdown.process.ShutdownRuntime
  * @since 1.0.0
  */
 public fun FailureHandler.installUncaughtHandler(runtime: ShutdownRuntime = ShutdownRuntime.Jvm): AutoCloseable {
-    val installation = ThreadInstallation(runtime) { thread, cause -> submit(cause, FailureOrigin.Thread(thread.name)) }
+    val installation = ThreadInstallation(runtime = runtime, log = log) { thread, cause ->
+        submit(cause, FailureOrigin.Thread(thread.name))
+    }
     val handle = installation.install()
     whenClosed(handle)
     return handle

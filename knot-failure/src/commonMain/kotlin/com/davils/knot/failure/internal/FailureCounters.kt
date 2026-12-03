@@ -52,7 +52,7 @@ internal class FailureCounters {
         rejectedEvents.incrementAndFetch()
     }
 
-    fun snapshot(recent: Int): FailureMetrics = FailureMetrics(
+    fun snapshot(recent: Int, loggingFailures: Long): FailureMetrics = FailureMetrics(
         reported = reported.load(),
         suppressed = suppressed.load(),
         ignored = ignored.load(),
@@ -60,5 +60,6 @@ internal class FailureCounters {
         sinkFailures = sinkFailures.load(),
         recent = recent,
         rejectedEvents = rejectedEvents.load(),
+        loggingFailures = loggingFailures,
     )
 }

@@ -49,7 +49,11 @@ The following are **in scope**:
 - a crash report, an event or a `toString` that shows a message or a stack frame unescaped, or a `toString` of a
   failure, a shutdown reason or a task outcome that shows the message of an exception,
 - a shutdown that runs a task twice, runs it outside its budget without reporting it, or ends the process more than
-  once.
+  once,
+- a log record of `knot-shutdown` or `knot-failure` that carries text of a caller, such as the name of a task, a sink
+  or an origin, in its message instead of a field, that carries the message of a failure although neither
+  `areMessagesLogged` nor `FailureLogging.Full` asked for it, or a logger that throws and so changes a shutdown or what
+  a failure handler does with a failure.
 
 The following are **not** vulnerabilities in Knot:
 
@@ -61,6 +65,8 @@ The following are **not** vulnerabilities in Knot:
 - what a `FailureSink` of the application does with a crash report, such as where it writes it and how long it keeps
   it; a crash report holds messages and stack frames, so a sink that leaves the process may render them out with
   `RenderOptions`.
+- what a kheck logger of the application does with a record, such as where it writes it and which secrets it masks;
+  with `FailureLogging.Full` or `areMessagesLogged` the messages of failures reach it as the application asked.
 
 ## Known Limitations
 

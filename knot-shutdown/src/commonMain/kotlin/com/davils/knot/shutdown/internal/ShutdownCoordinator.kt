@@ -92,6 +92,7 @@ internal class ShutdownCoordinator(
     private fun failed(cause: Throwable?, resources: RunResources) {
         val failure = cause ?: return
         resources.release()
+        telemetry.log.coordinationFailed(failure)
         result.completeExceptionally(failure)
     }
 }

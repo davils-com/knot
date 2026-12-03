@@ -23,6 +23,8 @@ import com.davils.knot.shutdown.ShutdownMetrics
 import com.davils.knot.shutdown.ShutdownPhase
 import com.davils.knot.shutdown.ShutdownReason
 import com.davils.knot.shutdown.exit.ExitCode
+import com.davils.knot.shutdown.internal.log.LogWriter
+import com.davils.knot.shutdown.internal.log.ShutdownLog
 import com.davils.knot.shutdown.report.PhaseReport
 import com.davils.knot.shutdown.report.ShutdownReport
 import com.davils.knot.shutdown.report.TaskOutcome
@@ -60,22 +62,29 @@ internal class ShutdownTelemetry(private val configuration: ShutdownConfiguratio
     private val meters: ShutdownMeters? = configuration.meters?.let { registry -> ShutdownMeters(registry, name) }
     private val counters: ShutdownCounters = ShutdownCounters()
 
+    val log: ShutdownLog = ShutdownLog(writer = LogWriter(configuration.logging), name = name)
+
     val events: Flow<ShutdownEvent> = local.asSharedFlow()
 
-    fun metrics(registeredTasks: Int): ShutdownMetrics = counters.snapshot(registeredTasks)
+    fun metrics(registeredTasks: Int): ShutdownMetrics {
+        val loggingFailures = log.writer.failureCount
+        return counters.snapshot(registeredTasks = registeredTasks, loggingFailures = loggingFailures)
+    }
 
     fun registered(count: Int) {
         meters?.registered(count)
     }
 
-    fun refused(refusal: RegistrationRefusal) {
+    fun refused(refusal: RegistrationRefusal, names: List<String>) {
         counters.refused()
         val reason = SHUTTING_DOWN.takeIf { refusal is RegistrationRefusal.ShuttingDown } ?: INVALID
         meters?.refused(reason)
+        log.refused(refusal, names)
     }
 
     fun initiated(reason: ShutdownReason, tasks: Int): Span {
         meters?.stage(ShutdownStage.ShuttingDown)
+        log.initiated(reason, tasks)
         emit(ShutdownEvent.Initiated(name, reason, tasks))
         val span = configuration.tracer.start(SHUTDOWN_SPAN)
         span.attribute(key = NAME_ATTRIBUTE, value = name)
@@ -84,6 +93,7 @@ internal class ShutdownTelemetry(private val configuration: ShutdownConfiguratio
     }
 
     fun phaseStarted(phase: ShutdownPhase, tasks: List<ShutdownTaskName>) {
+        log.phaseStarted(phase, tasks.size)
         emit(ShutdownEvent.PhaseStarted(name, phase, tasks.map { task -> task.value }))
     }
 
@@ -100,10 +110,12 @@ internal class ShutdownTelemetry(private val configuration: ShutdownConfiguratio
         meters?.task(kind, elapsedOf(report.outcome))
         span.attribute(key = OUTCOME_ATTRIBUTE, value = kind.label)
         span.end(spanOutcomeOf(report.isCompleted))
+        log.concluded(report)
         emit(ShutdownEvent.TaskConcluded(name, report))
     }
 
     fun phaseCompleted(report: PhaseReport) {
+        log.phaseCompleted(report)
         emit(ShutdownEvent.PhaseCompleted(name, report))
     }
 
@@ -111,12 +123,14 @@ internal class ShutdownTelemetry(private val configuration: ShutdownConfiguratio
         meters?.stage(ShutdownStage.Terminated)
         meters?.terminated(report.elapsed)
         span.end(spanOutcomeOf(report.isClean))
+        log.terminated(report)
         emit(ShutdownEvent.Terminated(name, report))
     }
 
     fun escalated(exitCode: ExitCode, after: Duration) {
         counters.escalated()
         meters?.escalated()
+        log.escalated(exitCode, after)
         emit(ShutdownEvent.Escalated(name, exitCode, after))
     }
 

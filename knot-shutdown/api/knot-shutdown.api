@@ -51,6 +51,7 @@ public final class com/davils/knot/shutdown/ShutdownBuilder : com/davils/knot/sh
 	public final fun getTaskTimeout-UwyO8pc ()J
 	public final fun getTimeSource ()Lkotlin/time/TimeSource$WithComparableMarks;
 	public final fun getTracer ()Lcom/davils/kollect/core/trace/Tracer;
+	public final fun logging (Lkotlin/jvm/functions/Function1;)V
 	public final fun setCancellationGrace-LRDsOJo (J)V
 	public final fun setClock (Lkotlin/time/Clock;)V
 	public final fun setEventCapacity (I)V
@@ -77,6 +78,7 @@ public final class com/davils/knot/shutdown/ShutdownConfiguration : com/davils/k
 	public final fun getEvents ()Lcom/davils/konfetti/core/EventBus;
 	public final fun getExitCodes ()Lcom/davils/knot/shutdown/exit/ExitCodes;
 	public final fun getGracePeriod-UwyO8pc ()J
+	public final fun getLogging ()Lcom/davils/knot/shutdown/log/ShutdownLogging;
 	public final fun getMeters ()Lcom/davils/kollect/core/MeterRegistry;
 	public final fun getName ()Ljava/lang/String;
 	public final fun getTaskTimeout-UwyO8pc ()J
@@ -145,6 +147,7 @@ public final class com/davils/knot/shutdown/ShutdownMetrics {
 	public final fun getDeadlineExceeded ()J
 	public final fun getEscalations ()J
 	public final fun getFailed ()J
+	public final fun getLoggingFailures ()J
 	public final fun getRefusedRegistrations ()J
 	public final fun getRegisteredTasks ()I
 	public final fun getRejectedEvents ()J
@@ -311,6 +314,36 @@ public final class com/davils/knot/shutdown/exit/ExitCodes {
 	public final fun getFatal-r1j2jA8 ()I
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/knot/shutdown/log/FailureLogging : java/lang/Enum {
+	public static final field Full Lcom/davils/knot/shutdown/log/FailureLogging;
+	public static final field Type Lcom/davils/knot/shutdown/log/FailureLogging;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/knot/shutdown/log/FailureLogging;
+	public static fun values ()[Lcom/davils/knot/shutdown/log/FailureLogging;
+}
+
+public final class com/davils/knot/shutdown/log/ShutdownLogging : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/knot/shutdown/log/ShutdownLogging$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailures ()Lcom/davils/knot/shutdown/log/FailureLogging;
+	public final fun getLogger ()Lcom/davils/kheck/api/Logger;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/knot/shutdown/log/ShutdownLogging$Companion {
+	public final fun getNone ()Lcom/davils/knot/shutdown/log/ShutdownLogging;
+}
+
+public final class com/davils/knot/shutdown/log/ShutdownLoggingBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getFailures ()Lcom/davils/knot/shutdown/log/FailureLogging;
+	public final fun getLogger ()Lcom/davils/kheck/api/Logger;
+	public final fun setFailures (Lcom/davils/knot/shutdown/log/FailureLogging;)V
+	public final fun setLogger (Lcom/davils/kheck/api/Logger;)V
 }
 
 public abstract interface class com/davils/knot/shutdown/process/Escalation {

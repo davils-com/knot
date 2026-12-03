@@ -127,7 +127,8 @@ class ShutdownTelemetryTest : FunSpec({
             metrics.completed shouldBe 1L
             metrics.failed shouldBe 0L
             metrics.toString() shouldBe "ShutdownMetrics(registeredTasks=1, completed=1, failed=0, timedOut=0, " +
-                "abandoned=0, deadlineExceeded=0, refusedRegistrations=0, escalations=0, rejectedEvents=0)"
+                "abandoned=0, deadlineExceeded=0, refusedRegistrations=0, escalations=0, rejectedEvents=0, " +
+                "loggingFailures=0)"
         }
     }
 

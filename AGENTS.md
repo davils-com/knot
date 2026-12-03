@@ -5,8 +5,9 @@ Davils applications, the system modules of kide published as a library: the host
 environment variables, its coordinated shutdown and the handling of its unexpected failures, for Kotlin on the JVM and
 on WebAssembly (`wasmJs`). The file system lives in [katalog](https://github.com/davils-com/katalog) and the
 configuration in [konfig](https://github.com/davils-com/konfig), both built on Knot. It reports through events on
-[konfetti](https://github.com/davils-com/konfetti) topics and meters, spans and health in
-[kollect](https://github.com/davils-com/kollect), is built on
+[konfetti](https://github.com/davils-com/konfetti) topics, meters, spans and health in
+[kollect](https://github.com/davils-com/kollect) and structured logs through the API of
+[kheck](https://github.com/davils-com/kheck), is built on
 [Kore](https://github.com/davils-com/kore), follows the rules of Kore and is published under the Apache License 2.0,
 with security first.
 
@@ -23,7 +24,7 @@ with security first.
 | `build-logic` | - | One convention plugin per Kreate concern, composed by `knot.kotlin-library` for a library module, `knot.bom` for the BOM and `knot.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
 `knot-platform` and `knot-environment` build on `kore-core` alone. `knot-shutdown` builds on `kore-core`,
-`konfetti-core`, `kollect-core` and `kotlinx-coroutines-core`, and `knot-failure` on `knot-shutdown`. `knot-testing`
+`konfetti-core`, `kollect-core`, `kheck-api` and `kotlinx-coroutines-core`, and `knot-failure` on `knot-shutdown`. `knot-testing`
 builds on every library module, `kore-testing` and `konfetti-testing`.
 
 The root package of a module is `com.davils.knot.<module without knot->`, such as `com.davils.knot.shutdown`. Its
@@ -133,9 +134,29 @@ not analyse them.
 
   Creating a shutdown or a failure handler has no effect outside it. Its work runs in children of the scope the
   caller hands it; Knot never chooses a dispatcher of its own.
-- **No logging.** Knot has no logger and no log types. Telemetry runs only through the events on the topics
-  `knot.shutdown` and `knot.failure`, the meters, spans and health of kollect and the flows and reports of each
-  instance; an application maps them to its own logs.
+- **Logging through kheck-api only.** A shutdown and a failure handler log to the kheck `Logger` of their
+  `logging { }` block, a `ShutdownLogging` or a `HandlerLogging` that defaults to `None`; the process installation and
+  the handler of uncaught exceptions on the JVM log through the shutdown or the handler they belong to.
+  `knot-platform` and `knot-environment` never log.
+  - Knot depends on `kheck-api` alone, never on `kheck-core` or `kheck-testing`: both depend on a released
+    `knot-shutdown` and `knot-failure`. Tests use the `RecordingLogger` fixture of their module.
+  - The internal `log` classes of `internal/log`, `ShutdownLog`, `ProcessLog` and `FailureLog`, are the only callers
+    of the logger. They make their child logger, `shutdown` or `failure`, once per instance.
+  - Every call goes through the inline `log` of kheck, so a disabled level never builds a record. Every call runs
+    inside `writer.write`, which contains every failure of the logger, a cancellation included, and counts it in
+    `loggingFailures` of the metrics.
+  - The logger never runs under a `guard` of Knot: what a record needs is computed under the lock and written after
+    it is released.
+  - Messages are constant sentences and never interpolated. Field keys come from `LogKeys.kt` and start with `knot.`,
+    except `error.type` of OpenTelemetry; enums are written by name. Text from callers, such as the names of tasks,
+    sinks and origins and the source of a request, appears only as a field value.
+  - The message of a failure appears only on opt-in, through `areMessagesLogged` or `FailureLogging.Full`. A failure
+    the storm guard suppresses writes no record; the next reported one carries the count.
+  - A new observation or a new failure of foreign code gets its log record and a test of its level, logger and fields.
+  - `LoggingCostTest` keeps the disabled path to one level check per record and free of allocations.
+
+  Telemetry runs as well through the events on the topics `knot.shutdown` and `knot.failure`, the meters, spans and
+  health of kollect and the flows and reports of each instance.
 
 ## Security rules
 
@@ -237,7 +258,8 @@ failures and messages that reach a failure handler. Knot is built so that a mist
   `release.publications.list` and `attest.subjects`. A module missing from the release list is silently left out of
   a release.
 - Dependencies are declared in `gradle/libs.versions.toml`. Libraries of JetBrains, Kore, konfetti and kollect may be
-  added when they are needed; every other dependency needs the approval of a maintainer.
+  added when they are needed, and `kheck-api` is the one logging dependency; every other dependency needs the
+  approval of a maintainer.
 - Only `repo.davils.com` serves `com.davils` and its subgroups, through `exclusiveContent`. Everything else comes
   from Maven Central, except the Gradle plugins `kotlin-dsl`, `kotlinx-benchmark-plugin` and
   `kotest-framework-plugin-gradle`, which only the Gradle Plugin Portal has, and Node.js and Yarn, which come from
@@ -249,7 +271,7 @@ failures and messages that reach a failure handler. Knot is built so that a mist
   ./gradlew kreateResolveAndLockAll :build-logic:dependencies --write-locks --write-verification-metadata pgp,sha256 --export-keys --no-configuration-cache
   ```
 
-- Knot builds only with released versions of Kreate, Kore, konfetti and kollect. `gradle/verification-metadata.xml`
+- Knot builds only with released versions of Kreate, Kore, kheck, konfetti and kollect. `gradle/verification-metadata.xml`
   trusts `com.davils` artifacts only by the signature of the Davils release key
   `36F578E8AD2D4391E0FA6C18154C625FAD370063`; a snapshot is never put into the catalog, and no trust rule for unsigned
   snapshots is ever added.

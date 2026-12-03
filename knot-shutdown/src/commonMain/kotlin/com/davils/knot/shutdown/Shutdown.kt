@@ -39,7 +39,8 @@ import kotlinx.coroutines.flow.StateFlow
  * phase runs at the same time as the others, after the tasks of the same phase it waits on; a phase starts when the
  * one before it has ended. A task that throws, runs out of its budget or never ends is reported and never stops the
  * shutdown. The shutdown reports its progress through [state], [eventFlow], the topic [ShutdownEvent.TOPIC] of its
- * event bus, its meters and its spans; it never logs.
+ * event bus, its meters, its spans and, since 2.1.0, the kheck logger of [ShutdownBuilder.logging]; without that block
+ * it never logs.
  *
  * A shutdown created by [shutdown] touches nothing outside itself. On the JVM, `install` of the package `process` adds
  * the shutdown hook, the fatal error trigger and the watchdog that run and enforce it when the process ends; on the

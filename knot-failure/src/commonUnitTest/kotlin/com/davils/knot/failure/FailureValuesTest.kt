@@ -123,8 +123,9 @@ class FailureValuesTest : FunSpec({
                 sinkFailures = 5,
                 recent = 6,
                 rejectedEvents = 7,
+                loggingFailures = 8,
             ).toString() shouldBe "FailureMetrics(reported=1, suppressed=2, " +
-                "ignored=3, written=4, sinkFailures=5, recent=6, rejectedEvents=7)"
+                "ignored=3, written=4, sinkFailures=5, recent=6, rejectedEvents=7, loggingFailures=8)"
         }
     }
 })

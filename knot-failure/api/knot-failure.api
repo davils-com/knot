@@ -62,6 +62,7 @@ public final class com/davils/knot/failure/FailureHandlerBuilder : com/davils/ko
 	public final fun getMeters ()Lcom/davils/kollect/core/MeterRegistry;
 	public final fun getShutdown ()Lcom/davils/knot/shutdown/Shutdown;
 	public final fun getTracer ()Lcom/davils/kollect/core/trace/Tracer;
+	public final fun logging (Lkotlin/jvm/functions/Function1;)V
 	public final fun setClock (Lkotlin/time/Clock;)V
 	public final fun setDegradedAt (I)V
 	public final fun setEventCapacity (I)V
@@ -81,6 +82,7 @@ public final class com/davils/knot/failure/FailureHandlerConfiguration : com/dav
 	public final fun getEventCapacity ()I
 	public final fun getEvents ()Lcom/davils/konfetti/core/EventBus;
 	public final fun getIds ()Lcom/davils/kore/core/identity/generator/UuidGenerator;
+	public final fun getLogging ()Lcom/davils/knot/failure/log/HandlerLogging;
 	public final fun getMeters ()Lcom/davils/kollect/core/MeterRegistry;
 	public final fun getSinks ()Ljava/util/List;
 	public final fun getStorm ()Lcom/davils/knot/failure/storm/FailureStormConfiguration;
@@ -118,6 +120,7 @@ public final class com/davils/knot/failure/FailureLimits {
 
 public final class com/davils/knot/failure/FailureMetrics {
 	public final fun getIgnored ()J
+	public final fun getLoggingFailures ()J
 	public final fun getRecent ()I
 	public final fun getRejectedEvents ()J
 	public final fun getReported ()J
@@ -254,6 +257,31 @@ public final class com/davils/knot/failure/classify/FailureClassification {
 public final class com/davils/knot/failure/classify/FailureClassificationBuilder {
 	public final fun fatal (Lkotlin/jvm/functions/Function1;)V
 	public final fun ignore (Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class com/davils/knot/failure/log/HandlerLogging : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/knot/failure/log/HandlerLogging$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAreMessagesLogged ()Z
+	public final fun getFailures ()Lcom/davils/knot/shutdown/log/FailureLogging;
+	public final fun getLogger ()Lcom/davils/kheck/api/Logger;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/knot/failure/log/HandlerLogging$Companion {
+	public final fun getNone ()Lcom/davils/knot/failure/log/HandlerLogging;
+}
+
+public final class com/davils/knot/failure/log/HandlerLoggingBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getAreMessagesLogged ()Z
+	public final fun getFailures ()Lcom/davils/knot/shutdown/log/FailureLogging;
+	public final fun getLogger ()Lcom/davils/kheck/api/Logger;
+	public final fun setAreMessagesLogged (Z)V
+	public final fun setFailures (Lcom/davils/knot/shutdown/log/FailureLogging;)V
+	public final fun setLogger (Lcom/davils/kheck/api/Logger;)V
 }
 
 public abstract interface class com/davils/knot/failure/render/CrashReportRenderer {

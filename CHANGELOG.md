@@ -7,12 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 2.1.0 - 2026-12-03
 
+### Added
+
+- **Structured logging of a shutdown through kheck.** `shutdown { logging { logger = …; failures = … } }` writes
+  refused registrations, the start, the phases, every task by its outcome, the end and a broken coordination to the
+  child `shutdown` of a kheck `Logger`, and on the JVM the shutdown hook, a fatal error that ends the process, the
+  escalation of the watchdog, written before the halt, and the uninstallation of a process installation. The settings
+  are `ShutdownLogging` with `FailureLogging.Type` or `Full`, in the new package `com.davils.knot.shutdown.log`.
+- **Structured logging of a failure handler through kheck.** `failures { logging { … } }` writes reported failures,
+  with the count the storm guard suppressed before each, ignored failures, the writes of the sinks, the first
+  classification rule that throws, a failing fatal action, the handler of uncaught exceptions on the JVM and the
+  closing to the child `failure` of the logger. The messages of failures appear only with `areMessagesLogged` or
+  `FailureLogging.Full`. The settings are `HandlerLogging` in the new package `com.davils.knot.failure.log`.
+- **`loggingFailures` in `ShutdownMetrics` and `FailureMetrics`.** A logger that throws, a cancellation included, is
+  contained and counted; it never changes a shutdown or what a handler does with a failure. A disabled level costs one
+  level check and allocates nothing.
+
 ### Changed
 
 - **Knot builds on Kore 3.0.0, Konfetti 1.2.0 and Kollect 1.2.0.** Kore 3.0.0 removed `contained`: foreign code that
   does not suspend, such as converters, rules of a schema, classification rules, fatal error policies, observers of
   the topics and previous handlers of uncaught exceptions, now runs through `isolated`. `knot-shutdown` and
   `knot-failure` depend on `kheck-api` 2.0.0, the logging API of kheck, which reached them through Kollect already.
+- **The handle of a hook of `ShutdownRuntime.Jvm` throws when the JVM shuts down already.** `close` no longer swallows
+  the `IllegalStateException` of `removeShutdownHook`; `ProcessInstallation.uninstall` contains it and logs it as a
+  warning.
 
 ### Fixed
 

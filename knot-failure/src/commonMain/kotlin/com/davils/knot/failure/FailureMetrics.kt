@@ -26,6 +26,8 @@ package com.davils.knot.failure
  * @property sinkFailures the writes to a sink that failed or timed out.
  * @property recent the failures, suppressed ones included, within the last storm window.
  * @property rejectedEvents the events the event bus did not take.
+ * @property loggingFailures the times the logger of [FailureHandlerConfiguration.logging] threw, a cancellation
+ * included; each failure is contained and changes nothing else. Since 2.1.0.
  * @since 1.0.0
  */
 public class FailureMetrics internal constructor(
@@ -36,6 +38,7 @@ public class FailureMetrics internal constructor(
     public val sinkFailures: Long,
     public val recent: Int,
     public val rejectedEvents: Long,
+    public val loggingFailures: Long,
 ) {
     /**
      * Returns every counter.
@@ -45,5 +48,6 @@ public class FailureMetrics internal constructor(
      */
     override fun toString(): String =
         "FailureMetrics(reported=$reported, suppressed=$suppressed, ignored=$ignored, written=$written, " +
-            "sinkFailures=$sinkFailures, recent=$recent, rejectedEvents=$rejectedEvents)"
+            "sinkFailures=$sinkFailures, recent=$recent, rejectedEvents=$rejectedEvents, " +
+            "loggingFailures=$loggingFailures)"
 }

@@ -20,6 +20,7 @@ package com.davils.knot.shutdown
 
 import com.davils.knot.shutdown.exit.ExitCodes
 import com.davils.knot.shutdown.internal.checkGraph
+import com.davils.knot.shutdown.log.ShutdownLogging
 import com.davils.knot.shutdown.task.ShutdownTaskConfiguration
 import com.davils.kollect.core.MeterRegistry
 import com.davils.kollect.core.trace.Tracer
@@ -125,6 +126,13 @@ public class ShutdownConfiguration internal constructor(builder: ShutdownBuilder
      * @since 1.0.0
      */
     public val eventCapacity: Int = builder.eventCapacity
+
+    /**
+     * See [ShutdownBuilder.logging]; [ShutdownLogging.None] unless the shutdown declares its logging.
+     *
+     * @since 2.1.0
+     */
+    public val logging: ShutdownLogging = builder.logging
 
     /**
      * The tasks declared with the shutdown, in the order of their declaration.

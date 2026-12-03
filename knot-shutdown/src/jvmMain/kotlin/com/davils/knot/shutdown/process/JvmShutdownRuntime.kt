@@ -62,6 +62,6 @@ internal object JvmShutdownRuntime : ShutdownRuntime {
     }
 
     private fun removeHook(hook: Thread) {
-        runCatching { Runtime.getRuntime().removeShutdownHook(hook) }
+        Runtime.getRuntime().removeShutdownHook(hook)
     }
 }

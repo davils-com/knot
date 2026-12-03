@@ -40,8 +40,15 @@ internal class SinkWriter(private val sinks: List<SinkConfiguration>, private va
         val report = CrashReport(failure = failure, sink = sink.name, renderer = sink.renderer)
         val outcome = withTimeoutOrNull(sink.timeout) { attempted { sink.sink.write(report) } }
         val result = resultOf(sink, outcome)
+        logged(sink, outcome)
         telemetry.written(failure, result)
         return result
+    }
+
+    private fun logged(sink: SinkConfiguration, outcome: Result<Unit>?) {
+        if (outcome == null) return telemetry.log.sinkTimedOut(sink = sink.name, timeout = sink.timeout)
+        val failure = outcome.exceptionOrNull() ?: return telemetry.log.sinkWritten(sink.name)
+        telemetry.log.sinkFailed(sink = sink.name, cause = failure)
     }
 
     private fun resultOf(sink: SinkConfiguration, outcome: Result<Unit>?): SinkResult {

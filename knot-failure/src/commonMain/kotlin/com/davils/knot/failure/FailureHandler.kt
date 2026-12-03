@@ -23,6 +23,7 @@ import com.davils.knot.failure.internal.RecentFailures
 import com.davils.knot.failure.internal.SinkWriter
 import com.davils.knot.failure.internal.StormGuard
 import com.davils.knot.failure.internal.currentThreadName
+import com.davils.knot.failure.internal.log.FailureLog
 import com.davils.knot.shutdown.ShutdownReason
 import com.davils.kollect.core.health.Health
 import com.davils.kollect.core.health.HealthIndicator
@@ -47,7 +48,8 @@ private const val FATAL: String = "knot-failure-fatal"
 /**
  * Takes in the failures that no code handled: it classifies them, protects itself against storms of the same
  * failure, hands the crash report of each to the sinks of the application, tells about them through [failures], the
- * topic [FailureEvent.TOPIC], its meters and its spans, and runs a shutdown on a fatal one.
+ * topic [FailureEvent.TOPIC], its meters, its spans and, since 2.1.0, the kheck logger of
+ * [FailureHandlerBuilder.logging], and runs a shutdown on a fatal one.
  *
  * Failures arrive through [report], which waits for the sinks, through [submit] and [coroutineHandler], which return at
  * once and write in the background, and, on the JVM, through the handler of uncaught exceptions that
@@ -75,6 +77,9 @@ public class FailureHandler internal constructor(
     private val closed: AtomicBoolean = AtomicBoolean(false)
     private val fatalOnce: AtomicBoolean = AtomicBoolean(false)
     private val closers: MutableList<AutoCloseable> = mutableListOf()
+    private val ruleFailed: (Throwable) -> Unit = telemetry.log::ruleFailed
+
+    internal val log: FailureLog get() = telemetry.log
 
     /**
      * The reported failures, for collectors in the process; a slow collector loses the oldest beyond
@@ -119,7 +124,7 @@ public class FailureHandler internal constructor(
     public fun submit(cause: Throwable, origin: FailureOrigin) {
         val admitted = admitted(cause, origin) as? FailureReport.Unrecorded ?: return
         val failure = admitted.failure
-        val written = track(scope.launch(CoroutineName(WRITER)) { attempted { writer.recorded(failure) } })
+        val written = track(scope.launch(CoroutineName(WRITER)) { write(failure) })
         if (failure.severity != FailureSeverity.Fatal) return
         detached().launch(CoroutineName(FATAL)) {
             written.join()
@@ -181,6 +186,7 @@ public class FailureHandler internal constructor(
         installed.forEach { closer -> closer.close() }
         val running = guard.locked { writes.toList() }
         running.forEach { job -> job.cancel() }
+        log.closed(telemetry.metrics().reported)
     }
 
     /**
@@ -196,7 +202,7 @@ public class FailureHandler internal constructor(
     }
 
     private fun admitted(cause: Throwable, origin: FailureOrigin): FailureReport {
-        val severity = configuration.classification.severityOf(cause)
+        val severity = configuration.classification.severityOf(cause, ruleFailed)
         if (isClosed || severity == null) return ignored(cause)
         return taken(cause, origin, severity)
     }
@@ -222,7 +228,7 @@ public class FailureHandler internal constructor(
     }
 
     private fun ignored(cause: Throwable): FailureReport {
-        telemetry.ignored()
+        telemetry.ignored(cause)
         return FailureReport.Ignored(cause)
     }
 
@@ -236,7 +242,12 @@ public class FailureHandler internal constructor(
         val isFatal = failure.severity == FailureSeverity.Fatal
         val isFirst = isFatal && fatalOnce.compareAndSet(expectedValue = false, newValue = true)
         if (action == null || !isFirst) return
-        attempted { action(ShutdownReason.FatalError(cause = failure.cause, origin = failure.origin.subject)) }
+        val reason = ShutdownReason.FatalError(cause = failure.cause, origin = failure.origin.subject)
+        attempted { action(reason) }.onFailure(log::fatalActionFailed)
+    }
+
+    private suspend fun write(failure: UnexpectedFailure) {
+        attempted { writer.recorded(failure) }.onFailure(log::writingFailed)
     }
 
     private fun track(job: Job): Job {

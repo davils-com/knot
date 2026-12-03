@@ -20,6 +20,8 @@ import com.davils.knot.failure.FailureLimits
 import com.davils.knot.failure.FailureSeverity
 import com.davils.kore.core.failure.isolated
 
+private val UNNOTICED: (Throwable) -> Unit = { }
+
 /**
  * Decides how severe a failure is, as [FailureClassificationBuilder] declares it.
  *
@@ -37,10 +39,7 @@ public class FailureClassification internal constructor(
      * @return `true` if it is fatal.
      * @since 1.0.0
      */
-    public fun isFatal(cause: Throwable): Boolean {
-        val chain = chainOf(cause)
-        return chain.any { link -> fatalRules.any { rule -> matches(rule, link) } }
-    }
+    public fun isFatal(cause: Throwable): Boolean = isFatal(cause, UNNOTICED)
 
     /**
      * Tells whether [cause] is ignored.
@@ -49,7 +48,7 @@ public class FailureClassification internal constructor(
      * @return `true` if an ignore rule takes it.
      * @since 1.0.0
      */
-    public fun isIgnored(cause: Throwable): Boolean = ignoreRules.any { rule -> matches(rule, cause) }
+    public fun isIgnored(cause: Throwable): Boolean = isIgnored(cause, UNNOTICED)
 
     /**
      * Returns how severe [cause] is: fatal wins over ignored.
@@ -58,10 +57,7 @@ public class FailureClassification internal constructor(
      * @return the severity, or `null` if the failure is ignored.
      * @since 1.0.0
      */
-    public fun severityOf(cause: Throwable): FailureSeverity? {
-        if (isFatal(cause)) return FailureSeverity.Fatal
-        return FailureSeverity.Recoverable.takeUnless { isIgnored(cause) }
-    }
+    public fun severityOf(cause: Throwable): FailureSeverity? = severityOf(cause, UNNOTICED)
 
     /**
      * Returns the number of rules.
@@ -71,9 +67,25 @@ public class FailureClassification internal constructor(
      */
     override fun toString(): String = "FailureClassification(fatal=${fatalRules.size}, ignore=${ignoreRules.size})"
 
-    private fun matches(rule: (Throwable) -> Boolean, cause: Throwable): Boolean {
+    internal fun severityOf(cause: Throwable, ruleFailed: (Throwable) -> Unit): FailureSeverity? {
+        if (isFatal(cause, ruleFailed)) return FailureSeverity.Fatal
+        return FailureSeverity.Recoverable.takeUnless { isIgnored(cause, ruleFailed) }
+    }
+
+    private fun isFatal(cause: Throwable, ruleFailed: (Throwable) -> Unit): Boolean {
+        val chain = chainOf(cause)
+        return chain.any { link -> fatalRules.any { rule -> matches(rule, link, ruleFailed) } }
+    }
+
+    private fun isIgnored(cause: Throwable, ruleFailed: (Throwable) -> Unit): Boolean =
+        ignoreRules.any { rule -> matches(rule, cause, ruleFailed) }
+
+    private fun matches(rule: (Throwable) -> Boolean, cause: Throwable, ruleFailed: (Throwable) -> Unit): Boolean {
         val matched = isolated { rule(cause) }
-        return matched.getOrDefault(false)
+        return matched.getOrElse { thrown ->
+            ruleFailed(thrown)
+            false
+        }
     }
 
     private fun chainOf(cause: Throwable): List<Throwable> {

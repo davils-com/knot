@@ -27,5 +27,6 @@ module com.davils.knot.shutdown {
     exports com.davils.knot.shutdown.task;
     exports com.davils.knot.shutdown.report;
     exports com.davils.knot.shutdown.exit;
+    exports com.davils.knot.shutdown.log;
     exports com.davils.knot.shutdown.process;
 }
