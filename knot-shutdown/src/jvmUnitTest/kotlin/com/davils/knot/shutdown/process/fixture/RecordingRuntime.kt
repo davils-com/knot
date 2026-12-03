@@ -18,17 +18,22 @@ package com.davils.knot.shutdown.process.fixture
 
 import com.davils.knot.shutdown.exit.ExitCode
 import com.davils.knot.shutdown.process.ShutdownRuntime
+import java.util.concurrent.locks.ReentrantLock
+import kotlin.concurrent.withLock
 import kotlin.time.Duration
 
 class RecordingRuntime(private val removal: () -> Unit = {}) : ShutdownRuntime {
+    private val lock: ReentrantLock = ReentrantLock()
     private val hooks: MutableMap<String, () -> Unit> = linkedMapOf()
     private val timers: MutableMap<String, Pair<Duration, () -> Unit>> = linkedMapOf()
+    private val ended: MutableList<ProcessEnd> = mutableListOf()
     private var handler: Thread.UncaughtExceptionHandler? = null
 
-    val hookNames: Set<String> get() = hooks.keys.toSet()
-    val timerDelays: List<Duration> get() = timers.values.map { (delay, _) -> delay }
+    val hookNames: Set<String> get() = lock.withLock { hooks.keys.toSet() }
+    val timerNames: Set<String> get() = lock.withLock { timers.keys.toSet() }
+    val timerDelays: List<Duration> get() = lock.withLock { timers.values.map { (delay, _) -> delay } }
     val reported: MutableList<Throwable> = mutableListOf()
-    val ends: MutableList<ProcessEnd> = mutableListOf()
+    val ends: List<ProcessEnd> get() = lock.withLock { ended.toList() }
 
     override fun addHook(name: String, action: () -> Unit): AutoCloseable {
         hooks[name] = action
@@ -49,8 +54,8 @@ class RecordingRuntime(private val removal: () -> Unit = {}) : ShutdownRuntime {
     }
 
     override fun schedule(name: String, after: Duration, action: () -> Unit): AutoCloseable {
-        timers[name] = after to action
-        return AutoCloseable { timers -= name }
+        lock.withLock { timers[name] = after to action }
+        return AutoCloseable { lock.withLock { timers -= name } }
     }
 
     override fun exit(code: ExitCode): Nothing = end(ProcessEnd(code, isHalt = false))
@@ -62,7 +67,13 @@ class RecordingRuntime(private val removal: () -> Unit = {}) : ShutdownRuntime {
     }
 
     fun fireTimers() {
-        timers.values.toList().forEach { (_, action) -> action() }
+        val firing = lock.withLock { timers.values.map { (_, action) -> action } }
+        firing.forEach { action -> action() }
+    }
+
+    fun fire(name: String) {
+        val action = lock.withLock { timers.getValue(name).second }
+        action()
     }
 
     fun crash(cause: Throwable) {
@@ -72,7 +83,7 @@ class RecordingRuntime(private val removal: () -> Unit = {}) : ShutdownRuntime {
     }
 
     private fun end(signal: ProcessEnd): Nothing {
-        ends += signal
+        lock.withLock { ended += signal }
         throw signal
     }
 }

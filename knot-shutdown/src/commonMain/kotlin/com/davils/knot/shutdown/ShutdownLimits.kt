@@ -18,6 +18,7 @@ package com.davils.knot.shutdown
 
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * The upper bounds that a shutdown and its tasks are held to.
@@ -63,4 +64,14 @@ public object ShutdownLimits {
      * @since 1.0.0
      */
     public val MAX_GRACE_PERIOD: Duration = 1.hours
+
+    /**
+     * On the JVM, the longest the watchdog of a process installation waits for the record, the counter, the meter and
+     * the event of its escalation before it halts the process. The watchdog halts at once after them and at the
+     * latest after this span from a second timer of the runtime, so a logger or an observer that blocks or throws an
+     * `Error` never keeps the process alive.
+     *
+     * @since 2.1.0
+     */
+    public val MAX_ESCALATION_RECORD_WAIT: Duration = 1.seconds
 }

@@ -18,7 +18,7 @@ package com.davils.knot.shutdown.internal
 
 import com.davils.knot.shutdown.fixture.BROKEN_CLOCK
 import com.davils.knot.shutdown.fixture.BrokenClock
-import com.davils.knot.shutdown.process.fixture.BlockingLogger
+import com.davils.knot.shutdown.process.fixture.TrapLogger
 import com.davils.knot.shutdown.shutdown
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
@@ -26,6 +26,7 @@ import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.withTimeout
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import kotlin.time.Duration.Companion.seconds
 
@@ -34,14 +35,15 @@ private val background: CoroutineScope = CoroutineScope(Executors.newCachedThrea
 class CoordinatorLoggingTest : FunSpec({
     context("a coordination that fails") {
         test("ends the wait of the caller before a blocking logger writes it") {
-            val logger = BlockingLogger("The coordination of a shutdown failed before it ended")
+            val gate = CountDownLatch(1)
+            val logger = TrapLogger("The coordination of a shutdown failed before it ended") { gate.await() }
             val shutdown = shutdown(background) {
                 clock = BrokenClock
                 logging { this.logger = logger }
             }
 
             val failure = withTimeout(10.seconds) { shouldThrow<IllegalStateException> { shutdown.initiate() } }
-            logger.release()
+            gate.countDown()
 
             failure.message shouldBe BROKEN_CLOCK
         }

@@ -17,13 +17,16 @@
 package com.davils.knot.shutdown.process
 
 import com.davils.kheck.api.LogLevel
+import com.davils.kheck.api.Logger
 import com.davils.knot.shutdown.Shutdown
+import com.davils.knot.shutdown.ShutdownLimits
 import com.davils.knot.shutdown.ShutdownState
 import com.davils.knot.shutdown.exit.ExitCode
 import com.davils.knot.shutdown.fixture.RecordingLogger
 import com.davils.knot.shutdown.log.FailureLogging
 import com.davils.knot.shutdown.process.fixture.ProcessEnd
 import com.davils.knot.shutdown.process.fixture.RecordingRuntime
+import com.davils.knot.shutdown.process.fixture.TrapLogger
 import com.davils.knot.shutdown.shutdown
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
@@ -33,8 +36,12 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeout
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 private const val TASK: String = "task"
@@ -43,11 +50,18 @@ private const val NAME_KEY: String = "knot.shutdown.name"
 private const val FAILURE_TYPE_KEY: String = "error.type"
 private const val HOOK_FIRED: String = "The JVM shuts down and runs the shutdown from its hook"
 private const val ESCALATED: String = "A shutdown overran its grace period and the watchdog halts the process"
+private const val WATCHDOG: String = "knot-shutdown-watchdog-orders"
+private const val BACKSTOP: String = "knot-shutdown-backstop-orders"
 
 private val background: CoroutineScope = CoroutineScope(Executors.newCachedThreadPool().asCoroutineDispatcher())
 
+private val virtualMachineErrors: List<() -> Throwable> = listOf(
+    { OutOfMemoryError(BROKEN) },
+    { StackOverflowError(BROKEN) },
+)
+
 private fun loggedShutdown(
-    logger: RecordingLogger,
+    logger: Logger,
     failures: FailureLogging = FailureLogging.Type,
     gate: CompletableDeferred<Unit>? = null,
 ): Shutdown = shutdown(background) {
@@ -140,6 +154,51 @@ class ProcessLoggingTest : FunSpec({
             escalated.level shouldBe LogLevel.Error
             escalated.number("knot.shutdown.exit_code") shouldBe ExitCode.TIMED_OUT.value.toLong()
             logger.messages shouldContain ESCALATED
+        }
+
+        test("halts the process when the logger throws a virtual machine error") {
+            virtualMachineErrors.forEach { error ->
+                val runtime = RecordingRuntime()
+                val gate = CompletableDeferred<Unit>()
+                val shutdown = loggedShutdown(TrapLogger(ESCALATED) { throw error() }, gate = gate)
+                shutdown.install(runtime) { escalation = Escalation.Halt(after = 2.seconds) }
+
+                val running = background.async { shutdown.initiate() }
+                shutdown.state.first { state -> state is ShutdownState.ShuttingDown }
+                val halt = shouldThrow<ProcessEnd> { runtime.fire(WATCHDOG) }
+                gate.complete(Unit)
+                running.await()
+
+                halt.isHalt shouldBe true
+                halt.code shouldBe ExitCode.TIMED_OUT
+                runtime.ends shouldBe listOf(halt)
+                runtime.timerNames shouldBe emptySet()
+            }
+        }
+
+        test("halts the process from a second timer when the logger blocks") {
+            val release = CountDownLatch(1)
+            val runtime = RecordingRuntime()
+            val gate = CompletableDeferred<Unit>()
+            val shutdown = loggedShutdown(TrapLogger(ESCALATED) { release.await() }, gate = gate)
+            shutdown.install(runtime) { escalation = Escalation.Halt(after = 2.seconds) }
+
+            val running = background.async { shutdown.initiate() }
+            shutdown.state.first { state -> state is ShutdownState.ShuttingDown }
+            val watchdog = background.async { shouldThrow<ProcessEnd> { runtime.fire(WATCHDOG) } }
+            withTimeout(10.seconds) {
+                while (BACKSTOP !in runtime.timerNames) delay(10.milliseconds)
+            }
+            runtime.timerDelays.last() shouldBe ShutdownLimits.MAX_ESCALATION_RECORD_WAIT
+            val halt = shouldThrow<ProcessEnd> { runtime.fire(BACKSTOP) }
+            release.countDown()
+            val late = watchdog.await()
+            gate.complete(Unit)
+            running.await()
+
+            halt.isHalt shouldBe true
+            halt.code shouldBe ExitCode.TIMED_OUT
+            late.isHalt shouldBe true
         }
     }
 })

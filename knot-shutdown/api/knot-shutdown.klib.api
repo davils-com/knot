@@ -577,6 +577,8 @@ final object com.davils.knot.shutdown/ShutdownLimits { // com.davils.knot.shutdo
     final const val MAX_TASKS // com.davils.knot.shutdown/ShutdownLimits.MAX_TASKS|{}MAX_TASKS[0]
         final fun <get-MAX_TASKS>(): kotlin/Int // com.davils.knot.shutdown/ShutdownLimits.MAX_TASKS.<get-MAX_TASKS>|<get-MAX_TASKS>(){}[0]
 
+    final val MAX_ESCALATION_RECORD_WAIT // com.davils.knot.shutdown/ShutdownLimits.MAX_ESCALATION_RECORD_WAIT|{}MAX_ESCALATION_RECORD_WAIT[0]
+        final fun <get-MAX_ESCALATION_RECORD_WAIT>(): kotlin.time/Duration // com.davils.knot.shutdown/ShutdownLimits.MAX_ESCALATION_RECORD_WAIT.<get-MAX_ESCALATION_RECORD_WAIT>|<get-MAX_ESCALATION_RECORD_WAIT>(){}[0]
     final val MAX_GRACE_PERIOD // com.davils.knot.shutdown/ShutdownLimits.MAX_GRACE_PERIOD|{}MAX_GRACE_PERIOD[0]
         final fun <get-MAX_GRACE_PERIOD>(): kotlin.time/Duration // com.davils.knot.shutdown/ShutdownLimits.MAX_GRACE_PERIOD.<get-MAX_GRACE_PERIOD>|<get-MAX_GRACE_PERIOD>(){}[0]
 }

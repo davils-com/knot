@@ -21,22 +21,15 @@ import com.davils.kheck.api.Logger
 import com.davils.kheck.api.LoggerName
 import com.davils.kheck.api.record.LogEvent
 import com.davils.knot.shutdown.fixture.ROOT_LOGGER
-import java.util.concurrent.CountDownLatch
 
-class BlockingLogger(private val blocked: String) : Logger {
-    private val gate: CountDownLatch = CountDownLatch(1)
-
+class TrapLogger(private val message: String, private val trap: () -> Unit) : Logger {
     override val name: LoggerName = LoggerName(ROOT_LOGGER)
 
     override fun isEnabled(level: LogLevel): Boolean = true
 
     override fun emit(level: LogLevel, event: LogEvent) {
-        if (event.message == blocked) gate.await()
+        if (event.message == message) trap()
     }
 
     override fun child(name: String): Logger = this
-
-    fun release() {
-        gate.countDown()
-    }
 }
