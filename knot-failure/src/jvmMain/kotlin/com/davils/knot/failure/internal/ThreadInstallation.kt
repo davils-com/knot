@@ -29,11 +29,17 @@ internal class ThreadInstallation(
     private val log: FailureLog,
     private val handle: (Thread, Throwable) -> Unit,
 ) {
+    private val hasHandlingFailed: AtomicBoolean = AtomicBoolean(false)
+    private val hasPreviousFailed: AtomicBoolean = AtomicBoolean(false)
+
     fun install(): AutoCloseable {
         val previous = runtime.uncaughtHandler()
         val own = Thread.UncaughtExceptionHandler { thread, cause ->
-            isolated { handle(thread, cause) }.onFailure(log::uncaughtFailed)
-            delegate(previous, thread, cause)
+            try {
+                isolated { handle(thread, cause) }.onFailure(::handlingFailed)
+            } finally {
+                delegate(previous, thread, cause)
+            }
         }
         runtime.installUncaughtHandler(own)
         val closed = AtomicBoolean(false)
@@ -45,6 +51,14 @@ internal class ThreadInstallation(
 
     private fun delegate(previous: Thread.UncaughtExceptionHandler?, thread: Thread, cause: Throwable) {
         if (previous == null) return runtime.reportUncaught(thread, cause)
-        isolated { previous.uncaughtException(thread, cause) }.onFailure(log::previousFailed)
+        isolated { previous.uncaughtException(thread, cause) }.onFailure(::previousFailed)
+    }
+
+    private fun handlingFailed(cause: Throwable) {
+        if (hasHandlingFailed.compareAndSet(expectedValue = false, newValue = true)) log.uncaughtFailed(cause)
+    }
+
+    private fun previousFailed(cause: Throwable) {
+        if (hasPreviousFailed.compareAndSet(expectedValue = false, newValue = true)) log.previousFailed(cause)
     }
 }

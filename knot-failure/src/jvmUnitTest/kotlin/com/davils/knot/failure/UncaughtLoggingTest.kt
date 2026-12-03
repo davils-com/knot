@@ -20,6 +20,7 @@ import com.davils.kheck.api.LogLevel
 import com.davils.knot.failure.fixture.RecordingLogger
 import com.davils.knot.failure.fixture.RecordingRuntime
 import com.davils.kore.core.identity.generator.UuidGenerator
+import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.CoroutineScope
@@ -29,6 +30,7 @@ import kotlin.coroutines.cancellation.CancellationException
 
 private const val BROKEN: String = "broken"
 private const val FAILURE_TYPE_KEY: String = "error.type"
+private const val CRASHES: Int = 3
 
 private val background: CoroutineScope = CoroutineScope(Executors.newCachedThreadPool().asCoroutineDispatcher())
 
@@ -67,6 +69,35 @@ class UncaughtLoggingTest : FunSpec({
             val failed = logger.single("The failure handler could not take an uncaught exception")
             failed.level shouldBe LogLevel.Warn
             failed.text(FAILURE_TYPE_KEY) shouldBe "IllegalStateException"
+            seen shouldBe listOf(cause)
+        }
+
+        test("writes each kind of failure once per installation") {
+            val logger = RecordingLogger()
+            val runtime = RecordingRuntime()
+            runtime.installUncaughtHandler { _, _ -> error(BROKEN) }
+            val handler = failures(background) {
+                ids = UuidGenerator { error(BROKEN) }
+                logging { this.logger = logger }
+            }
+            handler.installUncaughtHandler(runtime)
+
+            repeat(CRASHES) { runtime.crash(IllegalArgumentException(BROKEN)) }
+
+            logger.of("The failure handler could not take an uncaught exception").size shouldBe 1
+            logger.of("The previous handler of uncaught exceptions failed").size shouldBe 1
+        }
+
+        test("hands the exception on even when the failure handler throws a virtual machine error") {
+            val runtime = RecordingRuntime()
+            val seen = mutableListOf<Throwable>()
+            runtime.installUncaughtHandler { _, cause -> seen += cause }
+            val handler = failures(background) { ids = UuidGenerator { throw OutOfMemoryError(BROKEN) } }
+            handler.installUncaughtHandler(runtime)
+            val cause = IllegalArgumentException(BROKEN)
+
+            shouldThrow<OutOfMemoryError> { runtime.crash(cause) }
+
             seen shouldBe listOf(cause)
         }
     }

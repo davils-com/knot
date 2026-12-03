@@ -19,8 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `ShutdownLogging` with `FailureLogging.Type` or `Full`, in the new package `com.davils.knot.shutdown.log`.
 - **Structured logging of a failure handler through kheck.** `failures { logging { … } }` writes reported failures,
   with the count the storm guard suppressed before each, ignored failures, the writes of the sinks, the first
-  classification rule that throws, a failing fatal action, the handler of uncaught exceptions on the JVM and the
-  closing to the child `failure` of the logger. The messages of failures appear only with `areMessagesLogged` or
+  classification rule that throws, a failing fatal action, on the JVM the first failure of the handler of uncaught
+  exceptions and of the handler before it, once per installation, and the closing to the child `failure` of the logger. The messages of failures appear only with `areMessagesLogged` or
   `FailureLogging.Full`. The settings are `HandlerLogging` in the new package `com.davils.knot.failure.log`.
 - **`loggingFailures` in `ShutdownMetrics` and `FailureMetrics`.** A logger that throws, a cancellation included, is
   contained and counted; it never changes a shutdown or what a handler does with a failure. A disabled level costs one
@@ -38,6 +38,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The handler of uncaught exceptions of a failure handler always hands the exception on.** The previous handler, which
+  may be the fatal error trigger of a process installation, runs in a finally block; before, a `VirtualMachineError`
+  while the failure handler took the exception skipped it.
 - **A fatal error ends the process even when the previous handler of uncaught exceptions throws an `Error`.** The
   fatal error trigger of a process installation hands the failure on and then, in any case, runs the shutdown and
   ends the process; before, a `VirtualMachineError` of the previous handler, which `isolated` passes through, skipped
