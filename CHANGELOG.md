@@ -10,8 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Structured logging of a shutdown through kheck.** `shutdown { logging { logger = …; failures = … } }` writes
-  refused registrations, the start, the phases, every task by its outcome, the end and a broken coordination to the
-  child `shutdown` of a kheck `Logger`, and on the JVM the shutdown hook, a fatal error that ends the process, the
+  refused registrations, the start, the phases, every task by its outcome, the end and a broken coordination, written
+  once the callers that wait for the shutdown are released, to the child `shutdown` of a kheck `Logger`, and on the JVM the shutdown hook, a fatal error that ends the process, the
   escalation of the watchdog, written before the halt, and the uninstallation of a process installation. The settings
   are `ShutdownLogging` with `FailureLogging.Type` or `Full`, in the new package `com.davils.knot.shutdown.log`.
 - **Structured logging of a failure handler through kheck.** `failures { logging { … } }` writes reported failures,
