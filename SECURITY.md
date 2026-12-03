@@ -6,8 +6,8 @@ Security fixes are released for the latest minor version of the current major re
 
 | Version | Supported |
 |---------|-----------|
-| 2.0.x   | Yes       |
-| < 2.0   | No        |
+| 2.1.x   | Yes       |
+| < 2.1   | No        |
 
 ## Reporting a Vulnerability
 

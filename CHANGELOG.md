@@ -33,10 +33,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Knot builds on Kore 3.0.0, Konfetti 1.2.0 and Kollect 1.2.0.** Kore 3.0.0 removed `contained`: foreign code that
+- **Knot builds on Kore 3.0.0, Konfetti 1.2.1 and Kollect 1.2.1.** Kore 3.0.0 removed `contained`: foreign code that
   does not suspend, such as converters, rules of a schema, classification rules, fatal error policies, observers of
   the topics and previous handlers of uncaught exceptions, now runs through `isolated`. `knot-shutdown` and
   `knot-failure` depend on `kheck-api` 2.0.0, the logging API of kheck, which reached them through Kollect already.
+- **The entries of the version catalog are grouped and commented** after the layout of Kore.
 - **The handle of a hook of `ShutdownRuntime.Jvm` throws when the JVM shuts down already.** `close` no longer swallows
   the `IllegalStateException` of `removeShutdownHook`; `ProcessInstallation.uninstall` contains it and logs it as a
   warning.
