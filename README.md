@@ -241,7 +241,10 @@ count in `knot.failure.suppressed`, unless `FailureLimits.MAX_TRACKED_FINGERPRIN
 once and the guard had to forget that one; the meter and `FailureMetrics.suppressed` count every one. A disabled level costs one level check and allocates nothing. The logger is never
 called under a lock of Knot. A logger that throws, a cancellation included, is contained, never changes a shutdown or
 what the handler does with a failure, and is counted in `loggingFailures` of `Shutdown.metrics()` and
-`FailureHandler.metrics()`. A logger that reports a failure into its own failure handler while it writes is not called
+`FailureHandler.metrics()`. As everywhere with `isolated` of Kore, a `VirtualMachineError` or an
+`InterruptedException` of the logger passes through and a logger that blocks blocks the thread that writes; the paths
+that end the process, the watchdog, the fatal error trigger and the handler of uncaught exceptions, never depend on
+the logger. A logger that reports a failure into its own failure handler while it writes is not called
 again on that thread for the failure: the record is left out and counted in `loggingFailures`, so the two never
 recurse.
 
