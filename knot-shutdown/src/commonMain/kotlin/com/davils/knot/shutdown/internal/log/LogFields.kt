@@ -20,7 +20,9 @@ import com.davils.kheck.api.record.LogEventBuilder
 import com.davils.kheck.api.record.LogValue
 import com.davils.knot.shutdown.RegistrationRefusal
 import com.davils.knot.shutdown.ShutdownReason
+import com.davils.knot.shutdown.ShutdownViolationCodes
 import com.davils.knot.shutdown.internal.OutcomeKind
+import com.davils.knot.shutdown.isValidName
 import com.davils.knot.shutdown.log.FailureLogging
 import com.davils.knot.shutdown.report.PhaseReport
 import com.davils.knot.shutdown.report.TaskReport
@@ -45,16 +47,15 @@ internal fun LogEventBuilder.reason(reason: ShutdownReason, failures: FailureLog
     }
 }
 
-internal fun LogEventBuilder.refusal(refusal: RegistrationRefusal) {
+internal fun LogEventBuilder.refusal(refusal: RegistrationRefusal, names: List<String>) {
+    val valid = names.filter(::isValidName)
+    val values = valid.map { name -> LogValue.Text(name) }
+    field(name = TASK_NAMES_KEY, value = LogValue.Items(values))
+    field(name = INVALID_NAMES_KEY, value = names.size - valid.size + invalidNamesOf(refusal))
     when (refusal) {
         RegistrationRefusal.ShuttingDown -> field(name = REFUSAL_KEY, value = SHUTTING_DOWN)
         is RegistrationRefusal.Invalid -> invalid(refusal)
     }
-}
-
-internal fun LogEventBuilder.names(names: List<String>) {
-    val values = names.map { name -> LogValue.Text(name) }
-    field(name = TASK_NAMES_KEY, value = LogValue.Items(values))
 }
 
 internal fun LogEventBuilder.task(report: TaskReport) {
@@ -79,6 +80,12 @@ private fun LogEventBuilder.fatalError(reason: ShutdownReason.FatalError, failur
     field(name = REASON_KEY, value = FATAL_ERROR)
     field(name = ORIGIN_KEY, value = reason.origin)
     failure(reason.cause, failures)
+}
+
+private fun invalidNamesOf(refusal: RegistrationRefusal): Int {
+    val invalid = refusal as? RegistrationRefusal.Invalid ?: return 0
+    val violations = invalid.report.violations
+    return violations.count { violation -> violation.code == ShutdownViolationCodes.INVALID_TASK_NAME }
 }
 
 private fun LogEventBuilder.invalid(refusal: RegistrationRefusal.Invalid) {

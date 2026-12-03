@@ -27,12 +27,15 @@ import com.davils.knot.shutdown.fixture.BrokenClock
 import com.davils.knot.shutdown.fixture.RecordingLogger
 import com.davils.knot.shutdown.fixture.STARTED_AT
 import com.davils.knot.shutdown.fixture.virtualShutdown
+import com.davils.knot.shutdown.isValidName
 import com.davils.knot.shutdown.shutdown
+import com.davils.kore.testing.HostileFragments
 import com.davils.kore.testing.TestClock
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.core.test.TestScope
 import io.kotest.core.test.testCoroutineScheduler
+import io.kotest.inspectors.forAll
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
@@ -200,6 +203,29 @@ class ShutdownLoggingTest : FunSpec({
             refusals.map { record -> record.text("knot.shutdown.refusal") } shouldBe listOf("invalid", "shutting_down")
             refusals.first().number("knot.shutdown.violations") shouldBe 1L
             refusals.last().fields["knot.shutdown.task_names"] shouldBe LogValue.Items(listOf(LogValue.Text(SECOND)))
+            refusals.last().number("knot.shutdown.invalid_task_names") shouldBe 0L
+        }
+
+        test("write only the names that follow the rules of a name and count the others") {
+            val logger = RecordingLogger()
+            val shutdown = logged(logger) {}
+            val invalid = HostileFragments.all.filterNot { fragment -> fragment == SECOND }
+
+            shutdown.register {
+                stop {
+                    task(SECOND) { action {} }
+                    invalid.forEach { name -> task(name) { action {} } }
+                }
+            }
+
+            val refused = logger.single("A registration of shutdown tasks was refused")
+            val names = refused.fields["knot.shutdown.task_names"].shouldBeInstanceOf<LogValue.Items>()
+            names.values.map { value -> value.shouldBeInstanceOf<LogValue.Text>().value }.forAll { name ->
+                isValidName(name) shouldBe true
+            }
+            names.values shouldContain LogValue.Text(SECOND)
+            val expected = invalid.count { name -> !isValidName(name) }
+            refused.number("knot.shutdown.invalid_task_names") shouldBe expected.toLong()
         }
     }
 

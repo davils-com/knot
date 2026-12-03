@@ -51,8 +51,7 @@ internal class ShutdownLog(val writer: LogWriter, val name: String) {
     fun refused(refusal: RegistrationRefusal, names: List<String>) {
         writer.write(logger, LogLevel.Warn) {
             field(name = NAME_KEY, value = name)
-            names(names)
-            refusal(refusal)
+            refusal(refusal, names)
             REFUSED
         }
     }
