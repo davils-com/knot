@@ -5,6 +5,35 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 3.0.0 - 2026-12-06
+
+### Changed
+
+- **Breaking: the logging API moved from kheck-api to kore-kheck.** `knot-shutdown` and `knot-failure` depend on
+  `com.davils:kore-kheck` of Kore 3.2.0 instead of `com.davils:kheck-api` 2.0.0, so `ShutdownLogging.logger`,
+  `ShutdownLoggingBuilder.logger`, `HandlerLogging.logger` and `HandlerLoggingBuilder.logger` take a
+  `com.davils.kore.kheck.Logger`. The Java modules `com.davils.knot.shutdown` and `com.davils.knot.failure` require
+  `com.davils.kore.kheck` transitively instead of `com.davils.kheck.api`. The records, levels, loggers and fields are
+  those of 2.1.0.
+- **Knot builds on Kore 3.2.0.**
+- **Knot takes part in local development with Kreate 5.7.1.** A build of Kore, konfetti or kollect installed with
+  `kreateLocalPublish` on the same machine replaces the release; the pipeline runs kotlin-workflow 1.2.2, which
+  removes the trust rule for local builds before every CI build.
+
+### Fixed
+
+- **A coordination that fails at once never writes its record on the thread of the caller.** The handler that logs a
+  failed coordination was registered after the coordination started, so a coordination that failed before that, such
+  as one whose clock throws, ran the handler and the logger on the thread that called `Shutdown.initiate`, and a
+  logger that blocked there kept the caller from ever returning. The coordination now starts only after its handler
+  is registered, and the record is written where the coordination ends.
+
+### Migration
+
+- The logging API moved from kheck-api to kore-kheck: replace the dependency `com.davils:kheck-api` with
+  `com.davils:kore-kheck` 3.2.0 or later and the imports `com.davils.kheck.api` → `com.davils.kore.kheck`. A logger
+  from kheck 3.0.0 or later implements this API.
+
 ## 2.1.0 - 2026-12-03
 
 ### Added
