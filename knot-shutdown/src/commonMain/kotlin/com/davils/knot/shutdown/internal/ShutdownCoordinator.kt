@@ -29,6 +29,7 @@ import com.davils.kore.core.concurrency.guard
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -78,8 +79,11 @@ internal class ShutdownCoordinator(
         val sequence = ShutdownSequence(configuration, telemetry, workers) { running, phase ->
             mutableState.value = ShutdownState.ShuttingDown(running, phase)
         }
-        val running = coordinator.async { finished(sequence.run(reason, tasks), resources) }
+        val running = coordinator.async(start = CoroutineStart.LAZY) {
+            finished(sequence.run(reason, tasks), resources)
+        }
         running.invokeOnCompletion { cause -> failed(cause, resources) }
+        running.start()
     }
 
     private fun finished(report: ShutdownReport, resources: RunResources): ShutdownReport {
