@@ -18,11 +18,11 @@
 
 package com.davils.knot.failure.internal.log
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
 import com.davils.knot.failure.FailureSeverity
 import com.davils.knot.failure.UnexpectedFailure
 import com.davils.knot.failure.typeNameOf
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
 import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.time.Duration

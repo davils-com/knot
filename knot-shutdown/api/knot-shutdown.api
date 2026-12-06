@@ -330,7 +330,7 @@ public final class com/davils/knot/shutdown/log/ShutdownLogging : com/davils/kor
 	public static final field Companion Lcom/davils/knot/shutdown/log/ShutdownLogging$Companion;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getFailures ()Lcom/davils/knot/shutdown/log/FailureLogging;
-	public final fun getLogger ()Lcom/davils/kheck/api/Logger;
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
@@ -343,9 +343,9 @@ public final class com/davils/knot/shutdown/log/ShutdownLogging$Companion {
 public final class com/davils/knot/shutdown/log/ShutdownLoggingBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
 	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
 	public final fun getFailures ()Lcom/davils/knot/shutdown/log/FailureLogging;
-	public final fun getLogger ()Lcom/davils/kheck/api/Logger;
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
 	public final fun setFailures (Lcom/davils/knot/shutdown/log/FailureLogging;)V
-	public final fun setLogger (Lcom/davils/kheck/api/Logger;)V
+	public final fun setLogger (Lcom/davils/kore/kheck/Logger;)V
 }
 
 public abstract interface class com/davils/knot/shutdown/process/Escalation {

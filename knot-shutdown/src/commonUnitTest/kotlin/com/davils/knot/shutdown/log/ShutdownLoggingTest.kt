@@ -16,8 +16,6 @@
 
 package com.davils.knot.shutdown.log
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.record.LogValue
 import com.davils.knot.shutdown.Shutdown
 import com.davils.knot.shutdown.ShutdownBuilder
 import com.davils.knot.shutdown.ShutdownReason
@@ -29,6 +27,8 @@ import com.davils.knot.shutdown.fixture.STARTED_AT
 import com.davils.knot.shutdown.fixture.virtualShutdown
 import com.davils.knot.shutdown.isValidName
 import com.davils.knot.shutdown.shutdown
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.record.LogValue
 import com.davils.kore.testing.HostileFragments
 import com.davils.kore.testing.TestClock
 import io.kotest.assertions.throwables.shouldThrow

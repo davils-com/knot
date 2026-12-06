@@ -16,8 +16,8 @@
 
 package com.davils.knot.shutdown.internal.log
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
 
 private const val UNINSTALLED: String = "A process installation of a shutdown was uninstalled"
 private const val HOOK_REMOVAL_FAILED: String = "The shutdown hook of a process installation could not be removed"

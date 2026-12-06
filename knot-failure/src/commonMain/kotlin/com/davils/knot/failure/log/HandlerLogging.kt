@@ -16,11 +16,11 @@
 
 package com.davils.knot.failure.log
 
-import com.davils.kheck.api.Logger
 import com.davils.knot.shutdown.log.FailureLogging
 import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.validation.Validatable
 import com.davils.kore.core.validation.ValidationScope
+import com.davils.kore.kheck.Logger
 
 /**
  * The logging of a failure handler, as [HandlerLoggingBuilder] declares it.

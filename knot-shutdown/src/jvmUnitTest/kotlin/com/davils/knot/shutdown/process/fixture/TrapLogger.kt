@@ -16,11 +16,11 @@
 
 package com.davils.knot.shutdown.process.fixture
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
-import com.davils.kheck.api.LoggerName
-import com.davils.kheck.api.record.LogEvent
 import com.davils.knot.shutdown.fixture.ROOT_LOGGER
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
+import com.davils.kore.kheck.LoggerName
+import com.davils.kore.kheck.record.LogEvent
 
 class TrapLogger(private val message: String, private val trap: () -> Unit) : Logger {
     override val name: LoggerName = LoggerName(ROOT_LOGGER)

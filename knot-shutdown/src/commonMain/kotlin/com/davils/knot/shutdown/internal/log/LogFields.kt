@@ -16,8 +16,6 @@
 
 package com.davils.knot.shutdown.internal.log
 
-import com.davils.kheck.api.record.LogEventBuilder
-import com.davils.kheck.api.record.LogValue
 import com.davils.knot.shutdown.RegistrationRefusal
 import com.davils.knot.shutdown.ShutdownLimits
 import com.davils.knot.shutdown.ShutdownReason
@@ -28,6 +26,8 @@ import com.davils.knot.shutdown.log.FailureLogging
 import com.davils.knot.shutdown.report.PhaseReport
 import com.davils.knot.shutdown.report.TaskReport
 import com.davils.knot.shutdown.typeNameOf
+import com.davils.kore.kheck.record.LogEventBuilder
+import com.davils.kore.kheck.record.LogValue
 
 private const val REQUESTED: String = "requested"
 private const val PROCESS_EXIT: String = "process_exit"

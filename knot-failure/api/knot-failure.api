@@ -265,7 +265,7 @@ public final class com/davils/knot/failure/log/HandlerLogging : com/davils/kore/
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAreMessagesLogged ()Z
 	public final fun getFailures ()Lcom/davils/knot/shutdown/log/FailureLogging;
-	public final fun getLogger ()Lcom/davils/kheck/api/Logger;
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
@@ -279,10 +279,10 @@ public final class com/davils/knot/failure/log/HandlerLoggingBuilder : com/davil
 	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
 	public final fun getAreMessagesLogged ()Z
 	public final fun getFailures ()Lcom/davils/knot/shutdown/log/FailureLogging;
-	public final fun getLogger ()Lcom/davils/kheck/api/Logger;
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
 	public final fun setAreMessagesLogged (Z)V
 	public final fun setFailures (Lcom/davils/knot/shutdown/log/FailureLogging;)V
-	public final fun setLogger (Lcom/davils/kheck/api/Logger;)V
+	public final fun setLogger (Lcom/davils/kore/kheck/Logger;)V
 }
 
 public abstract interface class com/davils/knot/failure/render/CrashReportRenderer {

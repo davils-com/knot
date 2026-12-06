@@ -16,9 +16,9 @@
 
 package com.davils.knot.shutdown.log
 
-import com.davils.kheck.api.Logger
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.dsl.ValidatingBuilder
+import com.davils.kore.kheck.Logger
 
 private const val SUBJECT: String = "shutdown logging"
 

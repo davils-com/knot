@@ -16,7 +16,6 @@
 
 package com.davils.knot.failure.log
 
-import com.davils.kheck.api.LogLevel
 import com.davils.knot.failure.FailureHandler
 import com.davils.knot.failure.FailureHandlerBuilder
 import com.davils.knot.failure.FailureReport
@@ -29,6 +28,7 @@ import com.davils.knot.failure.fixture.failure
 import com.davils.knot.failure.fixture.testHandler
 import com.davils.knot.shutdown.log.FailureLogging
 import com.davils.knot.shutdown.shutdown
+import com.davils.kore.kheck.LogLevel
 import com.davils.kore.testing.TestClock
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.core.test.testCoroutineScheduler

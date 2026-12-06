@@ -87,7 +87,7 @@ final class com.davils.knot.failure.log/HandlerLogging : com.davils.kore.core.va
     final val failures // com.davils.knot.failure.log/HandlerLogging.failures|{}failures[0]
         final fun <get-failures>(): com.davils.knot.shutdown.log/FailureLogging // com.davils.knot.failure.log/HandlerLogging.failures.<get-failures>|<get-failures>(){}[0]
     final val logger // com.davils.knot.failure.log/HandlerLogging.logger|{}logger[0]
-        final fun <get-logger>(): com.davils.kheck.api/Logger // com.davils.knot.failure.log/HandlerLogging.logger.<get-logger>|<get-logger>(){}[0]
+        final fun <get-logger>(): com.davils.kore.kheck/Logger // com.davils.knot.failure.log/HandlerLogging.logger.<get-logger>|<get-logger>(){}[0]
 
     final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.knot.failure.log/HandlerLogging.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.failure.log/HandlerLogging.equals|equals(kotlin.Any?){}[0]
@@ -108,8 +108,8 @@ final class com.davils.knot.failure.log/HandlerLoggingBuilder : com.davils.kore.
         final fun <get-failures>(): com.davils.knot.shutdown.log/FailureLogging // com.davils.knot.failure.log/HandlerLoggingBuilder.failures.<get-failures>|<get-failures>(){}[0]
         final fun <set-failures>(com.davils.knot.shutdown.log/FailureLogging) // com.davils.knot.failure.log/HandlerLoggingBuilder.failures.<set-failures>|<set-failures>(com.davils.knot.shutdown.log.FailureLogging){}[0]
     final var logger // com.davils.knot.failure.log/HandlerLoggingBuilder.logger|{}logger[0]
-        final fun <get-logger>(): com.davils.kheck.api/Logger // com.davils.knot.failure.log/HandlerLoggingBuilder.logger.<get-logger>|<get-logger>(){}[0]
-        final fun <set-logger>(com.davils.kheck.api/Logger) // com.davils.knot.failure.log/HandlerLoggingBuilder.logger.<set-logger>|<set-logger>(com.davils.kheck.api.Logger){}[0]
+        final fun <get-logger>(): com.davils.kore.kheck/Logger // com.davils.knot.failure.log/HandlerLoggingBuilder.logger.<get-logger>|<get-logger>(){}[0]
+        final fun <set-logger>(com.davils.kore.kheck/Logger) // com.davils.knot.failure.log/HandlerLoggingBuilder.logger.<set-logger>|<set-logger>(com.davils.kore.kheck.Logger){}[0]
 }
 
 final class com.davils.knot.failure.render/RenderOptions { // com.davils.knot.failure.render/RenderOptions|null[0]

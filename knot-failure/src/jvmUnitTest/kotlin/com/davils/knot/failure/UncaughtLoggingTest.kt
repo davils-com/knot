@@ -16,10 +16,10 @@
 
 package com.davils.knot.failure
 
-import com.davils.kheck.api.LogLevel
 import com.davils.knot.failure.fixture.RecordingLogger
 import com.davils.knot.failure.fixture.RecordingRuntime
 import com.davils.kore.core.identity.generator.UuidGenerator
+import com.davils.kore.kheck.LogLevel
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe

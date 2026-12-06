@@ -4,8 +4,8 @@ Knot holds the system building blocks of Davils applications: the host and runti
 variables, its coordinated shutdown and the handling of its unexpected failures, for Kotlin on the JVM and on
 WebAssembly (`wasmJs`). The file system lives in [katalog](https://github.com/davils-com/katalog) and the configuration
 in [konfig](https://github.com/davils-com/konfig), both built on Knot. It reports through events on [konfetti](https://github.com/davils-com/konfetti) topics,
-meters, spans and health in [kollect](https://github.com/davils-com/kollect) and structured logs through
-[kheck](https://github.com/davils-com/kheck), is built on
+meters, spans and health in [kollect](https://github.com/davils-com/kollect) and structured logs through `kore-kheck`,
+the logging API that [kheck](https://github.com/davils-com/kheck) implements, is built on
 [Kore](https://github.com/davils-com/kore) and is published under the [Apache License 2.0](LICENSE).
 
 | Module | Artifact | What it holds |
@@ -197,8 +197,9 @@ or a renderer throws ever comes back as another failure.
 ## Logging
 
 `knot-shutdown` and `knot-failure` write what happens in a shutdown and a failure handler as structured records to a
-[kheck](https://github.com/davils-com/kheck) logger. They depend on `com.davils:kheck-api` alone; the application takes
-the logger from its own kheck engine. Without a `logging { }` block nothing is logged.
+`Logger` of `com.davils:kore-kheck`, the logging API of [Kore](https://github.com/davils-com/kore). They depend on
+`kore-kheck` alone; the application takes the logger from its own [kheck](https://github.com/davils-com/kheck) engine.
+Without a `logging { }` block nothing is logged.
 
 ```kotlin
 val shutdown = shutdown(applicationScope) {

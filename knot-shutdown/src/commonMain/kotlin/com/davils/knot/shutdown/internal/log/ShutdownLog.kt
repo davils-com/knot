@@ -16,8 +16,6 @@
 
 package com.davils.knot.shutdown.internal.log
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
 import com.davils.knot.shutdown.RegistrationRefusal
 import com.davils.knot.shutdown.ShutdownPhase
 import com.davils.knot.shutdown.ShutdownReason
@@ -26,6 +24,8 @@ import com.davils.knot.shutdown.report.PhaseReport
 import com.davils.knot.shutdown.report.ShutdownReport
 import com.davils.knot.shutdown.report.TaskOutcome
 import com.davils.knot.shutdown.report.TaskReport
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration
 

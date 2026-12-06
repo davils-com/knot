@@ -16,8 +16,6 @@
 
 package com.davils.knot.shutdown.log
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
 import com.davils.knot.shutdown.ShutdownLimits
 import com.davils.knot.shutdown.ShutdownReason
 import com.davils.knot.shutdown.fixture.BrokenLogger
@@ -25,6 +23,8 @@ import com.davils.knot.shutdown.fixture.RecordingLogger
 import com.davils.knot.shutdown.fixture.virtualShutdown
 import com.davils.kore.core.validation.report.ValidationException
 import com.davils.kore.core.validation.violation.ViolationCode
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
 import com.davils.kore.testing.HostileFragments
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec

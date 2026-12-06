@@ -16,10 +16,10 @@
 
 package com.davils.knot.failure.log
 
-import com.davils.kheck.api.Logger
 import com.davils.knot.shutdown.log.FailureLogging
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.dsl.ValidatingBuilder
+import com.davils.kore.kheck.Logger
 
 private const val SUBJECT: String = "failure handler logging"
 

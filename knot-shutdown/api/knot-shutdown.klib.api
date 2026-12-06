@@ -211,7 +211,7 @@ final class com.davils.knot.shutdown.log/ShutdownLogging : com.davils.kore.core.
     final val failures // com.davils.knot.shutdown.log/ShutdownLogging.failures|{}failures[0]
         final fun <get-failures>(): com.davils.knot.shutdown.log/FailureLogging // com.davils.knot.shutdown.log/ShutdownLogging.failures.<get-failures>|<get-failures>(){}[0]
     final val logger // com.davils.knot.shutdown.log/ShutdownLogging.logger|{}logger[0]
-        final fun <get-logger>(): com.davils.kheck.api/Logger // com.davils.knot.shutdown.log/ShutdownLogging.logger.<get-logger>|<get-logger>(){}[0]
+        final fun <get-logger>(): com.davils.kore.kheck/Logger // com.davils.knot.shutdown.log/ShutdownLogging.logger.<get-logger>|<get-logger>(){}[0]
 
     final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.knot.shutdown.log/ShutdownLogging.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.shutdown.log/ShutdownLogging.equals|equals(kotlin.Any?){}[0]
@@ -229,8 +229,8 @@ final class com.davils.knot.shutdown.log/ShutdownLoggingBuilder : com.davils.kor
         final fun <get-failures>(): com.davils.knot.shutdown.log/FailureLogging // com.davils.knot.shutdown.log/ShutdownLoggingBuilder.failures.<get-failures>|<get-failures>(){}[0]
         final fun <set-failures>(com.davils.knot.shutdown.log/FailureLogging) // com.davils.knot.shutdown.log/ShutdownLoggingBuilder.failures.<set-failures>|<set-failures>(com.davils.knot.shutdown.log.FailureLogging){}[0]
     final var logger // com.davils.knot.shutdown.log/ShutdownLoggingBuilder.logger|{}logger[0]
-        final fun <get-logger>(): com.davils.kheck.api/Logger // com.davils.knot.shutdown.log/ShutdownLoggingBuilder.logger.<get-logger>|<get-logger>(){}[0]
-        final fun <set-logger>(com.davils.kheck.api/Logger) // com.davils.knot.shutdown.log/ShutdownLoggingBuilder.logger.<set-logger>|<set-logger>(com.davils.kheck.api.Logger){}[0]
+        final fun <get-logger>(): com.davils.kore.kheck/Logger // com.davils.knot.shutdown.log/ShutdownLoggingBuilder.logger.<get-logger>|<get-logger>(){}[0]
+        final fun <set-logger>(com.davils.kore.kheck/Logger) // com.davils.knot.shutdown.log/ShutdownLoggingBuilder.logger.<set-logger>|<set-logger>(com.davils.kore.kheck.Logger){}[0]
 }
 
 final class com.davils.knot.shutdown.report/PhaseReport { // com.davils.knot.shutdown.report/PhaseReport|null[0]

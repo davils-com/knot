@@ -16,11 +16,11 @@
 
 package com.davils.knot.failure.internal.log
 
-import com.davils.kheck.api.LogLevel
 import com.davils.knot.failure.fixture.BROKEN
 import com.davils.knot.failure.fixture.RecordingLogger
 import com.davils.knot.failure.log.HandlerLogging
 import com.davils.knot.shutdown.log.FailureLogging
+import com.davils.kore.kheck.LogLevel
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 

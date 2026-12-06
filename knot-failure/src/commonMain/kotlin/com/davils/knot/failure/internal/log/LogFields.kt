@@ -16,12 +16,12 @@
 
 package com.davils.knot.failure.internal.log
 
-import com.davils.kheck.api.record.LogEventBuilder
 import com.davils.knot.failure.FailureLimits
 import com.davils.knot.failure.UnexpectedFailure
 import com.davils.knot.failure.log.HandlerLogging
 import com.davils.knot.failure.typeNameOf
 import com.davils.knot.shutdown.log.FailureLogging
+import com.davils.kore.kheck.record.LogEventBuilder
 
 private const val CUT: String = "[cut]"
 

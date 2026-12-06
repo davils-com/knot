@@ -16,8 +16,6 @@
 
 package com.davils.knot.shutdown.process
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
 import com.davils.knot.shutdown.Shutdown
 import com.davils.knot.shutdown.ShutdownLimits
 import com.davils.knot.shutdown.ShutdownReason
@@ -29,6 +27,8 @@ import com.davils.knot.shutdown.process.fixture.ProcessEnd
 import com.davils.knot.shutdown.process.fixture.RecordingRuntime
 import com.davils.knot.shutdown.process.fixture.TrapLogger
 import com.davils.knot.shutdown.shutdown
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContain
