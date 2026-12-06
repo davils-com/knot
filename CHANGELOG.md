@@ -15,7 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `com.davils.kore.kheck.Logger`. The Java modules `com.davils.knot.shutdown` and `com.davils.knot.failure` require
   `com.davils.kore.kheck` transitively instead of `com.davils.kheck.api`. The records, levels, loggers and fields are
   those of 2.1.0.
-- **Knot builds on Kore 3.2.0.**
+- **Knot builds on Kore 3.2.0, konfetti 2.0.0 and kollect 2.0.0**, which log through kore-kheck as well, so an
+  application that uses them together needs no kheck-api any more.
 - **Knot takes part in local development with Kreate 5.7.1.** A build of Kore, konfetti or kollect installed with
   `kreateLocalPublish` on the same machine replaces the release; the pipeline runs kotlin-workflow 1.2.2, which
   removes the trust rule for local builds before every CI build.
