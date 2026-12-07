@@ -210,7 +210,8 @@ public class FailureHandler internal constructor(
     private fun taken(cause: Throwable, origin: FailureOrigin, severity: FailureSeverity): FailureReport {
         val fingerprint = FailureFingerprint.of(cause)
         val at = configuration.clock.now()
-        val verdict = storm.admit(fingerprint, at, isForced = severity == FailureSeverity.Fatal)
+        (val isAdmitted, val suppressedBefore = suppressed) =
+            storm.admit(fingerprint, at, isForced = severity == FailureSeverity.Fatal)
         val failure = UnexpectedFailure(
             id = FailureId(configuration.ids.next().toString()),
             cause = cause,
@@ -219,10 +220,10 @@ public class FailureHandler internal constructor(
             fingerprint = fingerprint,
             at = at,
             thread = currentThreadName(),
-            suppressed = verdict.suppressed,
+            suppressed = suppressedBefore,
         )
         telemetry.occurred(failure)
-        if (!verdict.isAdmitted) return suppressed(failure)
+        if (!isAdmitted) return suppressed(failure)
         telemetry.reported(failure)
         return FailureReport.Unrecorded(failure)
     }

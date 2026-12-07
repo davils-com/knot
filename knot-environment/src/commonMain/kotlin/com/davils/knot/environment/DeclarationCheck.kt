@@ -63,25 +63,25 @@ internal class DeclarationCheck(private val declarations: Declarations) {
     }
 
     private fun ValidationScope.checkOverflows() {
-        val overflows = declarations.overflows
-        if (overflows.hasTooManyLayers) {
+        (val hasTooManyLayers, val hasTooManyChanges, val hasTooManyRules) = declarations.overflows
+        if (hasTooManyLayers) {
             fail(
                 ::layers,
                 TOO_MANY_LAYERS_MESSAGE,
                 EnvironmentViolationCodes.TOO_MANY_LAYERS,
             )
         }
-        if (overflows.hasTooManyChanges) {
+        if (hasTooManyChanges) {
             fail(::variables, TOO_MANY_CHANGES_MESSAGE, EnvironmentViolationCodes.TOO_MANY_CHANGES)
         }
-        if (overflows.hasTooManyRules) fail(::aliases, TOO_MANY_RULES_MESSAGE, EnvironmentViolationCodes.TOO_MANY_RULES)
+        if (hasTooManyRules) fail(::aliases, TOO_MANY_RULES_MESSAGE, EnvironmentViolationCodes.TOO_MANY_RULES)
     }
 
     private fun ValidationScope.checkDotenv() {
         val (tooLong, unreadable) = declarations.dotenvProblems.partition { problem -> problem.isTooLong }
         tooLong.forEach { problem -> fail(::layers, problem.reason, EnvironmentViolationCodes.TOO_LONG) }
-        unreadable.forEach { problem ->
-            fail(::layers, "line ${problem.line} ${problem.reason}", EnvironmentViolationCodes.INVALID_DOTENV)
+        unreadable.forEach { (val line, val reason) ->
+            fail(::layers, "line $line $reason", EnvironmentViolationCodes.INVALID_DOTENV)
         }
     }
 

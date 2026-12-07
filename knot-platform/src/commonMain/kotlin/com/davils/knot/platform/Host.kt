@@ -180,14 +180,14 @@ public class Host private constructor(
          */
         public fun detect(probe: HostProbe): Host {
             val runtime = runtimeOf(probe)
-            val system = systemOf(probe)
-            val architecture = architectureOf(probe)
+            (val system = value, val systemSource = source) = systemOf(probe)
+            (val architecture = value, val architectureSource = source) = architectureOf(probe)
             return Host(
                 runtime = runtime,
-                system = system.value,
-                architecture = architecture.value,
-                systemSource = system.source,
-                architectureSource = architecture.source,
+                system = system,
+                architecture = architecture,
+                systemSource = systemSource,
+                architectureSource = architectureSource,
                 runtimeVersion = runtimeVersionOf(probe, runtime),
                 isMobile = mobileOf(probe, runtime),
                 processId = processIdOf(probe, runtime),

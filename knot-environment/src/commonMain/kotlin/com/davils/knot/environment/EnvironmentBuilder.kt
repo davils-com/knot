@@ -141,9 +141,9 @@ public class EnvironmentBuilder internal constructor(private val base: Environme
     public fun dotenv(text: String) {
         checkOpen()
         if (!hasRoomForLayer()) return
-        val parsed = Dotenv.parse(text)
-        dotenvProblems += parsed.problems
-        layer(parsed.variables)
+        (val parsedVariables = variables, val problems) = Dotenv.parse(text)
+        dotenvProblems += problems
+        layer(parsedVariables)
     }
 
     /**
