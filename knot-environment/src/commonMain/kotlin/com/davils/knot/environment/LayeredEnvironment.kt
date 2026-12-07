@@ -163,7 +163,10 @@ public class LayeredEnvironment internal constructor(private val declarations: D
             addAll(defaulted)
             addAll(aliased)
         }
-        candidates.forEach { name -> collected.getOrPut(keyOf(name)) { name } }
+        candidates.forEach { name ->
+            val key = keyOf(name)
+            if (key !in collected) collected[key] = name
+        }
         return collected.values.filterTo(LinkedHashSet()) { name -> resolved(name) != null }
     }
 
@@ -174,7 +177,10 @@ public class LayeredEnvironment internal constructor(private val declarations: D
 
     private fun <V> keyed(pairs: List<Pair<String, V>>): Map<String, V> {
         val keyed = LinkedHashMap<String, V>()
-        pairs.forEach { (name, value) -> keyed.getOrPut(keyOf(name)) { value } }
+        pairs.forEach { (name, value) ->
+            val key = keyOf(name)
+            if (key !in keyed) keyed[key] = value
+        }
         return keyed
     }
 

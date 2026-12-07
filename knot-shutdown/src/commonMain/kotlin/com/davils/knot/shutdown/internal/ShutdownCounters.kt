@@ -21,7 +21,7 @@ package com.davils.knot.shutdown.internal
 import com.davils.knot.shutdown.ShutdownMetrics
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
-import kotlin.concurrent.atomics.incrementAndFetch
+import kotlin.concurrent.atomics.plusAssign
 
 internal class ShutdownCounters {
     private val outcomes: Map<OutcomeKind, AtomicLong> = OutcomeKind.entries.associateWith { AtomicLong(0L) }
@@ -30,19 +30,20 @@ internal class ShutdownCounters {
     private val rejectedEvents: AtomicLong = AtomicLong(0L)
 
     fun outcome(kind: OutcomeKind) {
-        outcomes.getValue(kind).incrementAndFetch()
+        val counter = outcomes.getValue(kind)
+        counter += 1L
     }
 
     fun refused() {
-        refusals.incrementAndFetch()
+        refusals += 1L
     }
 
     fun escalated() {
-        escalations.incrementAndFetch()
+        escalations += 1L
     }
 
     fun rejectedEvent() {
-        rejectedEvents.incrementAndFetch()
+        rejectedEvents += 1L
     }
 
     fun snapshot(registeredTasks: Int, loggingFailures: Long): ShutdownMetrics = ShutdownMetrics(

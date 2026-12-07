@@ -103,7 +103,7 @@ internal class SettingsCheck(
     }
 
     private fun problem(setting: Setting<*>, code: ViolationCode, message: String) {
-        problems.getOrPut(setting.name) { code to message }
+        if (setting.name !in problems) problems[setting.name] = code to message
     }
 
     private fun unknownNames(): List<String> {

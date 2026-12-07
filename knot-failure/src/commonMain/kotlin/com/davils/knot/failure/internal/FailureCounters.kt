@@ -21,7 +21,7 @@ package com.davils.knot.failure.internal
 import com.davils.knot.failure.FailureMetrics
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
-import kotlin.concurrent.atomics.incrementAndFetch
+import kotlin.concurrent.atomics.plusAssign
 
 internal class FailureCounters {
     private val reported: AtomicLong = AtomicLong(0L)
@@ -32,24 +32,24 @@ internal class FailureCounters {
     private val rejectedEvents: AtomicLong = AtomicLong(0L)
 
     fun reported() {
-        reported.incrementAndFetch()
+        reported += 1L
     }
 
     fun suppressed() {
-        suppressed.incrementAndFetch()
+        suppressed += 1L
     }
 
     fun ignored() {
-        ignored.incrementAndFetch()
+        ignored += 1L
     }
 
     fun written(isWritten: Boolean) {
         val counter = written.takeIf { isWritten } ?: sinkFailures
-        counter.incrementAndFetch()
+        counter += 1L
     }
 
     fun rejectedEvent() {
-        rejectedEvents.incrementAndFetch()
+        rejectedEvents += 1L
     }
 
     fun snapshot(recent: Int, loggingFailures: Long): FailureMetrics = FailureMetrics(
