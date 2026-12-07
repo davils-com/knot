@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 3.0.1 - 2026-12-07
+
+### Changed
+
+- **Knot builds with Kotlin 2.5.0** and compiles with language and API version 2.5. Its API and behaviour are those
+  of 3.0.0; the Wasm tests run on Node.js 24.22.1, which the Kotlin Gradle plugin 2.5.0 sets up.
+- **Knot builds with Kreate 5.7.2**, whose local mode replaces a release with a build installed by
+  `kreateLocalPublish`, and runs the pipeline of kotlin-workflow 1.2.3.
+- **Knot ships with Kore 3.2.0, konfetti 2.0.0 and kollect 2.0.0**: `kore-core`, `kore-kheck`, `konfetti-core` and
+  `kollect-core`, and `kore-testing` and `konfetti-testing` for `knot-testing`.
+- **The entries of the version catalog are grouped** after the layout of Kore.
+
 ## 3.0.0 - 2026-12-06
 
 ### Changed
