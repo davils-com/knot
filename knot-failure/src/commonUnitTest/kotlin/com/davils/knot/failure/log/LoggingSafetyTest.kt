@@ -40,6 +40,7 @@ import io.kotest.matchers.longs.shouldBeGreaterThan
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlin.coroutines.cancellation.CancellationException
@@ -67,6 +68,12 @@ private fun logging(
     builder.failures = failures
     builder.areMessagesLogged = areMessagesLogged
     return builder.build()
+}
+
+private fun CoroutineScope.openedLogging(): HandlerLoggingBuilder? {
+    var opened: HandlerLoggingBuilder? = null
+    testHandler { logging { opened = this } }
+    return opened
 }
 
 class LoggingSafetyTest : FunSpec({
@@ -116,9 +123,7 @@ class LoggingSafetyTest : FunSpec({
         }
 
         test("refuses every change once built") {
-            var opened: HandlerLoggingBuilder? = null
-            testHandler { logging { opened = this } }
-            val builder = opened.shouldNotBeNull()
+            val builder = openedLogging().shouldNotBeNull()
 
             builder.areMessagesLogged shouldBe false
             shouldThrow<IllegalStateException> { builder.logger = Logger.None }
@@ -158,13 +163,13 @@ class LoggingSafetyTest : FunSpec({
 
     context("a logger that reports into its own handler") {
         test("never recurses and counts the record it skips") {
-            var target: FailureHandler? = null
-            val logger = FeedbackLogger { target?.submit(failure(), ORIGIN) }
+            val targets = mutableListOf<FailureHandler>()
+            val logger = FeedbackLogger { targets.singleOrNull()?.submit(failure(), ORIGIN) }
             val handler = testHandler {
                 classify { fatal<IllegalStateException>() }
                 logging { this.logger = logger }
             }
-            target = handler
+            targets += handler
 
             handler.submit(failure(), ORIGIN)
             handler.drain()

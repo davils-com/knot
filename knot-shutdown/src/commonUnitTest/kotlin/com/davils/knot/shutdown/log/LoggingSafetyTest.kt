@@ -28,6 +28,7 @@ import com.davils.kore.kheck.Logger
 import com.davils.kore.testing.HostileFragments
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.core.test.TestScope
 import io.kotest.matchers.longs.shouldBeGreaterThan
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
@@ -56,6 +57,12 @@ private fun logging(logger: Logger, failures: FailureLogging = FailureLogging.Ty
     builder.logger = logger
     builder.failures = failures
     return builder.build()
+}
+
+private fun TestScope.openedLogging(): ShutdownLoggingBuilder? {
+    var opened: ShutdownLoggingBuilder? = null
+    virtualShutdown { logging { opened = this } }
+    return opened
 }
 
 class LoggingSafetyTest : FunSpec({
@@ -102,9 +109,7 @@ class LoggingSafetyTest : FunSpec({
         }
 
         test("refuses every change once built") {
-            var opened: ShutdownLoggingBuilder? = null
-            virtualShutdown { logging { opened = this } }
-            val builder = opened.shouldNotBeNull()
+            val builder = openedLogging().shouldNotBeNull()
 
             shouldThrow<IllegalStateException> { builder.logger = Logger.None }
             shouldThrow<IllegalStateException> { builder.failures = FailureLogging.Full }
