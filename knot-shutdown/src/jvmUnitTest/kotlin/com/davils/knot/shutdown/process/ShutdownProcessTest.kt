@@ -34,17 +34,17 @@ private const val FATAL_STATUS: Int = 70
 
 class ShutdownProcessTest : FunSpec({
     test("runs the shutdown when main returns and keeps the status of the JVM") {
-        val run = probe(Scenario.MainReturns)
+        (val status, val lines) = probe(Scenario.MainReturns)
 
-        run.status shouldBe 0
-        run.lines shouldContainAll listOf(READY, ANNOUNCED, RELEASED)
+        status shouldBe 0
+        lines shouldContainAll listOf(READY, ANNOUNCED, RELEASED)
     }
 
     test("runs the shutdown on System.exit with the status it was given") {
-        val run = probe(Scenario.SystemExit)
+        (val status, val lines) = probe(Scenario.SystemExit)
 
-        run.status shouldBe SYSTEM_EXIT_CODE
-        run.lines shouldContainAll listOf(ANNOUNCED, RELEASED)
+        status shouldBe SYSTEM_EXIT_CODE
+        lines shouldContainAll listOf(ANNOUNCED, RELEASED)
     }
 
     test("ends a clean exit with 0 and a failed one with 1") {
@@ -53,23 +53,23 @@ class ShutdownProcessTest : FunSpec({
     }
 
     test("ends on a fatal error with the fatal exit code after the shutdown") {
-        val run = probe(Scenario.FatalError)
+        (val status, val lines) = probe(Scenario.FatalError)
 
-        run.status shouldBe FATAL_STATUS
-        run.lines shouldContainAll listOf(ANNOUNCED, RELEASED)
+        status shouldBe FATAL_STATUS
+        lines shouldContainAll listOf(ANNOUNCED, RELEASED)
     }
 
     test("halts a shutdown that overruns its budget") {
-        val run = probe(Scenario.Hang)
+        (val status, val lines) = probe(Scenario.Hang)
 
-        run.status shouldBe HALT_CODE
-        run.lines shouldNotContain RELEASED
+        status shouldBe HALT_CODE
+        lines shouldNotContain RELEASED
     }
 
     test("runs the shutdown on SIGTERM").config(enabled = File.separatorChar == '/') {
-        val run = probe(Scenario.Signal, isSignalled = true)
+        (val status, val lines) = probe(Scenario.Signal, isSignalled = true)
 
-        run.status shouldBe SIGTERM_STATUS
-        run.lines shouldContainAll listOf(READY, ANNOUNCED, RELEASED)
+        status shouldBe SIGTERM_STATUS
+        lines shouldContainAll listOf(READY, ANNOUNCED, RELEASED)
     }
 })
