@@ -90,6 +90,7 @@ kreate {
                 ":knot-environment",
                 ":knot-shutdown",
                 ":knot-failure",
+                ":knot-process",
                 ":knot-testing",
             )
         }

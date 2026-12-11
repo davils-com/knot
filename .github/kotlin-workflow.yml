@@ -28,18 +28,21 @@ check:
       - ":knot-environment:clean"
       - ":knot-shutdown:clean"
       - ":knot-failure:clean"
+      - ":knot-process:clean"
       - ":knot-testing:clean"
     tasks:
       - ":knot-platform:jvmJar"
       - ":knot-environment:jvmJar"
       - ":knot-shutdown:jvmJar"
       - ":knot-failure:jvmJar"
+      - ":knot-process:jar"
       - ":knot-testing:jvmJar"
     artifacts:
       - "knot-platform/build/libs/*.jar"
       - "knot-environment/build/libs/*.jar"
       - "knot-shutdown/build/libs/*.jar"
       - "knot-failure/build/libs/*.jar"
+      - "knot-process/build/libs/*.jar"
       - "knot-testing/build/libs/*.jar"
 
 policy:
@@ -72,6 +75,7 @@ publish:
     - ":knot-environment:publishAllPublicationsToDavilsRepository"
     - ":knot-shutdown:publishAllPublicationsToDavilsRepository"
     - ":knot-failure:publishAllPublicationsToDavilsRepository"
+    - ":knot-process:publishAllPublicationsToDavilsRepository"
     - ":knot-testing:publishAllPublicationsToDavilsRepository"
     - ":knot-bom:publishAllPublicationsToDavilsRepository"
 
@@ -120,6 +124,9 @@ release:
       - path: com/davils/knot-failure
         artifact: knot-failure
         task: ":knot-failure:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/knot-process
+        artifact: knot-process
+        task: ":knot-process:publishMavenPublicationToDavilsRepository"
       - path: com/davils/knot-testing-jvm
         artifact: knot-testing-jvm
         task: ":knot-testing:publishJvmPublicationToDavilsRepository"
@@ -141,6 +148,7 @@ release:
       - "knot-shutdown/build/libs/*.jar"
       - "knot-shutdown/build/libs/*.klib"
       - "knot-failure/build/libs/*.jar"
+      - "knot-process/build/libs/*.jar"
       - "knot-failure/build/libs/*.klib"
       - "knot-testing/build/libs/*.jar"
       - "knot-testing/build/libs/*.klib"
