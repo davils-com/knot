@@ -60,6 +60,18 @@ public final class com/davils/knot/testing/RecordingShutdownRuntime : com/davils
 	public fun uncaughtHandler ()Ljava/lang/Thread$UncaughtExceptionHandler;
 }
 
+public final class com/davils/knot/testing/ScriptedLauncher : com/davils/knot/process/ProcessLauncher {
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/knot/process/ProcessResult;)V
+	public synthetic fun <init> (Lcom/davils/knot/process/ProcessResult;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun clear ()V
+	public final fun getCommands ()Ljava/util/List;
+	public final fun on (Ljava/lang/String;[Ljava/lang/String;Lcom/davils/knot/process/ProcessResult;)V
+	public fun run (Lcom/davils/knot/process/Command;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun start (Lcom/davils/knot/process/Command;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/davils/knot/testing/SlowFailureSink : com/davils/knot/failure/sink/FailureSink {
 	public synthetic fun <init> (JLcom/davils/knot/failure/sink/FailureSink;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (JLcom/davils/knot/failure/sink/FailureSink;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -75,6 +87,16 @@ public final class com/davils/knot/testing/TestFailures {
 	public static synthetic fun failure$default (Lcom/davils/knot/testing/TestFailures;Ljava/lang/Throwable;Lcom/davils/knot/failure/FailureSeverity;Lcom/davils/knot/failure/FailureOrigin;Ljava/lang/String;Lkotlin/time/Instant;IILjava/lang/Object;)Lcom/davils/knot/failure/UnexpectedFailure;
 	public final fun getAT ()Lkotlin/time/Instant;
 	public final fun getORIGIN ()Lcom/davils/knot/failure/FailureOrigin;
+}
+
+public final class com/davils/knot/testing/TestProcessResults {
+	public static final field INSTANCE Lcom/davils/knot/testing/TestProcessResults;
+	public final fun exited-Wn2Vu4Y (ILjava/lang/String;Ljava/lang/String;J)Lcom/davils/knot/process/ProcessResult$Exited;
+	public static synthetic fun exited-Wn2Vu4Y$default (Lcom/davils/knot/testing/TestProcessResults;ILjava/lang/String;Ljava/lang/String;JILjava/lang/Object;)Lcom/davils/knot/process/ProcessResult$Exited;
+	public final fun notStarted (Lcom/davils/knot/process/StartFailure;)Lcom/davils/knot/process/ProcessResult$NotStarted;
+	public static synthetic fun notStarted$default (Lcom/davils/knot/testing/TestProcessResults;Lcom/davils/knot/process/StartFailure;ILjava/lang/Object;)Lcom/davils/knot/process/ProcessResult$NotStarted;
+	public final fun timedOut-SxA4cEA (Ljava/lang/String;Ljava/lang/String;J)Lcom/davils/knot/process/ProcessResult$TimedOut;
+	public static synthetic fun timedOut-SxA4cEA$default (Lcom/davils/knot/testing/TestProcessResults;Ljava/lang/String;Ljava/lang/String;JILjava/lang/Object;)Lcom/davils/knot/process/ProcessResult$TimedOut;
 }
 
 public final class com/davils/knot/testing/TestShutdownReports {
