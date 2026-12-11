@@ -3,14 +3,13 @@
 Binding rules for every agent and every person working in this repository. Knot holds the system building blocks of
 Davils applications, the system modules of kide published as a library: the host and runtime a program runs on, its
 environment variables, its coordinated shutdown, the handling of its unexpected failures and the child processes it
-starts, for Kotlin on the JVM and on WebAssembly (`wasmJs`). The file system lives in
-[katalog](https://github.com/davils-com/katalog) and the configuration in [konfig](https://github.com/davils-com/konfig),
-both built on Knot. It reports through events on
+starts, for Kotlin on the JVM, on Kotlin/Native (`linuxX64`, `macosArm64`, `mingwX64`) and on WebAssembly (`wasmJs`).
+The file system lives in [katalog](https://github.com/davils-com/katalog) and the configuration in
+[konfig](https://github.com/davils-com/konfig), both built on Knot. It reports through events on
 [konfetti](https://github.com/davils-com/konfetti) topics, meters, spans and health in
 [kollect](https://github.com/davils-com/kollect) and structured logs through `kore-kheck`, the logging API of Kore that
-[kheck](https://github.com/davils-com/kheck) implements, is built on
-[Kore](https://github.com/davils-com/kore), follows the rules of Kore and is published under the Apache License 2.0,
-with security first.
+[kheck](https://github.com/davils-com/kheck) implements, is built on [Kore](https://github.com/davils-com/kore), follows
+the rules of Kore and is published under the Apache License 2.0, with security first.
 
 ## Repository
 
@@ -18,12 +17,12 @@ with security first.
 |---|---|---|
 | `knot-platform` | `com.davils:knot-platform` | The host: the runtime (JVM, browser window, dedicated, shared and service workers, Node.js, Deno, Bun), the system and the architecture behind it with the source of each fact, and the native platforms Kreate packages binaries under |
 | `knot-environment` | `com.davils:knot-environment` | Environment variables: the live process environment, the `environment { }` DSL with layers, dotenv texts, overrides, defaults, aliases, filters, scopes and expansion, typed reads and declarative `EnvironmentSchema`s |
-| `knot-shutdown` | `com.davils:knot-shutdown` | The coordinated shutdown: phases, ordered tasks, budgets, reports, exit codes and telemetry in common code, and on the JVM the shutdown hook, the fatal error trigger and the watchdog in package `process` |
-| `knot-failure` | `com.davils:knot-failure` | The failure handler: classification, the storm guard, crash reports rendered as text or JSON and handed to `FailureSink`s of the application, and on the JVM the handler of uncaught exceptions |
-| `knot-process` | `com.davils:knot-process` | Child processes: commands without a shell, their environment, input, timeout and output limit, the `ProcessLauncher` that runs them and ends whole process trees, events and meters; JVM only, through `ProcessBuilder` |
-| `knot-testing` | `com.davils:knot-testing` | Test support: host probes of every runtime, recording, failing and slow sinks, test failures, ready shutdown reports, and, on the JVM, a scripted process launcher with ready process results and a recording shutdown runtime |
+| `knot-shutdown` | `com.davils:knot-shutdown` | The coordinated shutdown: phases, ordered tasks, budgets, reports, exit codes and telemetry in common code, and on the JVM and Kotlin/Native the shutdown hook, the fatal error trigger and the watchdog in package `process` |
+| `knot-failure` | `com.davils:knot-failure` | The failure handler: classification, the storm guard, crash reports rendered as text or JSON and handed to `FailureSink`s of the application, and on the JVM and Kotlin/Native the handler of uncaught exceptions |
+| `knot-process` | `com.davils:knot-process` | Child processes: commands without a shell, their environment, input, timeout and output limit, the `ProcessLauncher` that runs them and ends whole process trees, events and meters; on the JVM through `ProcessBuilder`, on Linux and macOS through `posix_spawn` and on Windows through `CreateProcessW` and a Job Object, never on Wasm |
+| `knot-testing` | `com.davils:knot-testing` | Test support: host probes of every runtime, recording, failing and slow sinks, test failures, ready shutdown reports, and, on the JVM and Kotlin/Native, a scripted process launcher with ready process results and a recording shutdown runtime |
 | `knot-bom` | `com.davils:knot-bom` | The bill of materials of every module |
-| `build-logic` | - | One convention plugin per Kreate concern, composed by `knot.kotlin-library` for a library module, `knot.jvm-library` for a JVM-only module, `knot.bom` for the BOM and `knot.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
+| `build-logic` | - | One convention plugin per Kreate concern, composed by `knot.kotlin-library` for a library module, `knot.host-library` for a module without Wasm, `knot.bom` for the BOM and `knot.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
 `knot-platform` and `knot-environment` build on `kore-core` alone. `knot-shutdown` builds on `kore-core`,
 `kore-kheck`, `konfetti-core`, `kollect-core` and `kotlinx-coroutines-core`, and `knot-failure` on `knot-shutdown`.
@@ -31,11 +30,10 @@ with security first.
 and `kotlinx-io-bytestring`; it does not log. `knot-testing` builds on every library module, `kore-testing` and
 `konfetti-testing`.
 
-The root package of a module is `com.davils.knot.<module without knot->`, such as `com.davils.knot.shutdown`. Its
-Java module has the same name. Every library module declares it in `src/jvmMain/java/module-info.java`, or
-`src/main/java/module-info.java` for a JVM-only module, and exports only
-packages with public API, never an `internal` package. `knot-testing` has no `module-info.java`, because
-`kore-testing` is an automatic module.
+The root package of a module is `com.davils.knot.<module without knot->`, such as `com.davils.knot.shutdown`. Its Java
+module has the same name. Every library module declares it in `src/jvmMain/java/module-info.java` and exports only
+packages with public API, never an `internal` package. `knot-testing` has no `module-info.java`, because `kore-testing`
+is an automatic module.
 
 Knot uses Kore wherever Kore has the building block: `ValidatingBuilder` and `@DavilsDsl`, validation and violation
 codes, `Limits`, `SafeText`, `immutableList()`, `Converters`, `isolated` and `attempted`, the UUID generators, the
@@ -50,27 +48,34 @@ bounded, every message escapes what it shows and no module touches storage.
 
 ## Targets
 
-Every library module is Kotlin Multiplatform with two targets, `jvm` and `wasmJs`, like Kore, except `knot-process`,
-which only the JVM can offer. The Wasm tests run under Node.js; the published klib runs in the browser, in web workers,
-under Deno and under Bun as well.
+Every library module is Kotlin Multiplatform with the targets `jvm`, `linuxX64`, `macosArm64`, `mingwX64` and
+`wasmJs`, like kollect, except `knot-process`, which has no `wasmJs` target, because a browser or a web worker has no
+child processes. The Wasm tests run under Node.js; the published klib runs in the browser, in web workers, under Deno
+and under Bun as well.
 
-- Code lives in `src/commonMain/kotlin` unless it needs the JVM. What only the JVM offers lives in
-  `src/jvmMain/kotlin`: the `process` package of `knot-shutdown`, `installUncaughtHandler` and `exitThrough` of
-  `knot-failure` and the recording runtime and the scripted process launcher of `knot-testing`. The `wasmJs` target
-  has no shutdown hook, no handler of uncaught exceptions and no way to end its process; an application there calls
-  `Shutdown.initiate` itself.
-- `knot-process` is a JVM module built by `knot.jvm-library`: its code lives in `src/main/kotlin` and its tests in
-  `src/unitTest/kotlin`. A later target joins it by moving it to `knot.kotlin-library`, its spawner behind an
-  `internal expect fun`.
-- A platform difference hides behind an `internal expect fun` in `<Role>.kt` with its `actual` in `<Role>.jvm.kt` and
-  `<Role>.wasmJs.kt`, such as `HostFacts` of `knot-platform`,
-  `ResourceClosing` of `knot-shutdown` and `FailureFrames` of `knot-failure`. Knot declares no `expect` or `actual`
-  class: they are a Beta language feature.
+- Code lives in `src/commonMain/kotlin` unless it needs a platform. What a process offers on the JVM and on
+  Kotlin/Native lives in `src/jvmAndNativeMain/kotlin`, the source set Kreate's `sharedSourceSets { jvmAndNative }`
+  adds: the `process` package of `knot-shutdown`, `installUncaughtHandler` and `exitThrough` of `knot-failure` and the
+  recording runtime and the scripted process launcher of `knot-testing`. The `wasmJs` target has no shutdown hook, no handler of uncaught exceptions and
+  no way to end its process; an application there calls `Shutdown.initiate` itself.
+- What only Kotlin/Native offers lives in `src/nativeMain/kotlin`, what needs the full `platform.posix` of Linux and
+  macOS in `src/linuxMain/kotlin` and `src/macosMain/kotlin`, and what needs `platform.windows` in
+  `src/mingwMain/kotlin`. Linux and macOS share no source set yet, so their adapters, such as `LinuxCalls` and
+  `MacosCalls`, are kept identical by hand behind one internal interface.
+- A platform difference hides behind an `internal expect fun` in `<Role>.kt` with its `actual` in `<Role>.jvm.kt`,
+  `<Role>.native.kt` or the files of the leaves, and `<Role>.wasmJs.kt`, such as `HostFacts` of `knot-platform`,
+  `ResourceClosing` and `platformShutdownRuntime` of `knot-shutdown`, `FailureFrames` of `knot-failure` and
+  `platformSpawner` of `knot-process`. Knot declares no `expect` or `actual` class: they are a Beta language feature.
 - The detection of the host is common code over a `HostProbe` of raw facts; only gathering those facts is platform
-  code. A new runtime or a new fact is detected in common code and tested with probes on both targets.
+  code. A new runtime or a new fact is detected in common code and tested with probes on every target.
 - JavaScript interop is written with `js("...")` or `@JsFun` in `src/wasmJsMain/kotlin` only, behind a file-level
   `@file:OptIn(ExperimentalWasmJsInterop::class)`. Every access to `process`, `Deno`, `Bun`, `window`, `navigator` and
   the worker scopes is guarded, so that it gives nothing instead of failing in a runtime that lacks it.
+- C interop uses only the platform libraries Kotlin/Native ships. A C function they don't bind, such as `posix_spawn`,
+  is resolved once through `dlsym` and refused when it is missing, never declared with a library of Knot's own.
+  Experimental native API is used through a local or file-level `@OptIn` and never appears in a public signature.
+- A signal handler or a console control handler does nothing but hand the event to a thread: the POSIX handler writes
+  one byte to a self-pipe, and Kotlin code runs only on the watcher thread.
 
 ## Verify
 
@@ -80,7 +85,7 @@ under Deno and under Bun as well.
 
 Nothing is done until it is green. `check` compiles with warnings as errors (Kotlin with progressive mode and extra
 warnings, javac with `-Xlint:all -Werror`), runs Detekt with type resolution, the Kreate rule set and `allRules` over
-the main and the test sources, the unit tests on the JVM and on Node.js, the process tests of the shutdown in child
+the main and the test sources, the unit tests on the JVM, on Node.js and on the native target of the host, the process tests of the shutdown in child
 JVMs, Kover verification at 97 % of lines, branches and instructions, the API and semver check, the license header
 check, the changelog check, every Trivy scan, the standards audit and the Kreate assurance gate, which blocks on every
 finding. The gate reads OSV.dev and deps.dev and Trivy downloads its database, so `check` needs the network. The build
@@ -136,20 +141,26 @@ not analyse them.
   - the host and the platform of the running program, read once into `Host.current`, `Platform.current` and
     `OperatingSystem.current`;
   - the live process environment of `Environment.SYSTEM`;
-  - `ShutdownRuntime.Jvm` in the `process` package of `knot-shutdown`, the one place that adds the shutdown hook
-    thread, the daemon timer of the watchdog, the default handler of uncaught exceptions and calls `exit` and `halt`,
-    and only after `install` or `installUncaughtHandler` asked for it. Detekt's `ExitOutsideMain`,
-    `ForbiddenMethodCall` and `ForbiddenImport` exclude that file and no other main code; only the probes of the
-    process tests, `ShutdownProbe` and `ProcessProbe`, share the first two excludes;
-  - `JvmSpawner` in the `internal` package of `knot-process`, the one place that starts child processes, and only for
-    a command a caller hands to a `ProcessLauncher`. It never runs a shell, clears the inherited environment, looks
-    bare names up only on the absolute directories of the `PATH` of the command and refuses batch files on Windows.
+  - `ShutdownRuntime.Platform` in the `process` package of `knot-shutdown`, backed by `JvmShutdownRuntime` on the JVM
+    and `NativeShutdownRuntime` on Kotlin/Native, the only places that add the shutdown hook, the signal handlers and
+    their watcher thread, the timer of the watchdog and the default handler of uncaught exceptions and that call
+    `exit` and `halt`, and only after `install` or `installUncaughtHandler` asked for it. A signal that was ignored
+    stays ignored, and the previous handlers come back when the last hook is removed. Detekt's `ExitOutsideMain`,
+    `ForbiddenMethodCall` and `ForbiddenImport` exclude those two files and no other main code; only the probes of
+    the process tests, `ShutdownProbe` and `ProcessProbe`, and `JvmShutdownRuntimeTest` share some of the excludes;
+  - `JvmSpawner`, `PosixSpawner` and `WindowsSpawner` in the `internal` package of `knot-process`, the only places
+    that start child processes, and only for a command a caller hands to a `ProcessLauncher`. They never run a shell,
+    pass only the environment of the command, look bare names up only on the absolute directories of the `PATH` of
+    the command and refuse batch files on Windows. `PosixSpawner` gives every child its own process group, an empty
+    signal mask and default signal actions, and sets `SIGPIPE` of the process to ignored once if it was at its
+    default, as the JVM does; `WindowsSpawner` hands a child only its three pipe handles and puts it in a Job Object,
+    so that ending it ends its tree.
 
   Creating a shutdown, a failure handler or a process launcher has no effect outside it. Its work runs in children of
   the scope the caller hands it; Knot never chooses a dispatcher of its own.
 - **Logging through kore-kheck only.** A shutdown and a failure handler log to the `Logger` of `kore-kheck` set in
   their `logging { }` block, a `ShutdownLogging` or a `HandlerLogging` that defaults to `None`; the process installation and
-  the handler of uncaught exceptions on the JVM log through the shutdown or the handler they belong to.
+  the handler of uncaught exceptions on the JVM and Kotlin/Native log through the shutdown or the handler they belong to.
   `knot-platform`, `knot-environment` and `knot-process` never log.
   - `kore-kheck` is the one logging dependency of Knot. Knot never depends on `kheck-core` or `kheck-testing`, not
     even in tests: both depend on a released `knot-shutdown` and `knot-failure`. Tests use the `RecordingLogger`
@@ -161,7 +172,7 @@ not analyse them.
     `loggingFailures` of the metrics; a `VirtualMachineError` or an `InterruptedException` passes through, as with
     `isolated` everywhere, so the paths that end the process write their records in front of a `finally` that ends it.
     The writer of a failure handler skips and counts a record that the logger causes on the same thread by reporting
-    into that handler, behind `Reentry`, a `ThreadLocal` on the JVM.
+    into that handler, behind `Reentry`, a `ThreadLocal` on the JVM and a `@ThreadLocal` set on Kotlin/Native.
   - The logger never runs under a `guard` of Knot: what a record needs is computed under the lock and written after
     it is released.
   - Messages are constant sentences and never interpolated. Field keys come from `LogKeys.kt` and start with `knot.`,
@@ -191,7 +202,7 @@ failures and messages that reach a failure handler. Knot is built so that a mist
   are walked to a bounded depth and are safe against cycles, and expansions are bounded in depth and length.
 - **Unknown means unsupported.** A system or an architecture that matches nothing is `Unknown` or `null`; Knot never
   guesses a platform, a 32-bit machine never resolves to a 64-bit build, and a native platform is derived only from an
-  authoritative source such as the JVM, `process` or `Deno.build`, never from a user agent or client hints.
+  authoritative source such as the JVM, Kotlin/Native, `process` or `Deno.build`, never from a user agent or client hints.
 - **Escape untrusted text exactly once, at the sink.** Whatever shows text that may come from input, such as an
   exception message, a crash report or a `toString`, writes it through `SafeText` of Kore. Canonical values with a
   restricted alphabet, such as platform identifiers, are shown as they are. Events show names, numbers and simple type
@@ -225,21 +236,25 @@ failures and messages that reach a failure handler. Knot is built so that a mist
   Shared test support lives in `knot-testing`, never in main code; a fake of an internal seam of a module stays in the
   tests of that module.
 - One `context` per behaviour or function; test names read as sentences.
-- Tests live in `src/commonUnitTest/kotlin`, which runs on the JVM and on Wasm, in the package of the code they test.
-  A test that needs the JVM lives in `src/jvmUnitTest/kotlin`; a test of common code stays common wherever it can.
+- Tests live in `src/commonUnitTest/kotlin`, which runs on every target, in the package of the code they test. A test
+  that needs a process lives in `src/jvmAndNativeUnitTest/kotlin`, one that needs the JVM in `src/jvmUnitTest/kotlin`
+  and one that needs Kotlin/Native in `src/nativeTest/kotlin`, `src/linuxTest/kotlin` or `src/mingwTest/kotlin`; a
+  test of common code stays common wherever it can.
   `src/test` is rejected by the build. A `fixture` folder holds at least two files.
 - Time is virtual: shutdowns and failure handlers take the clock and the time source of the test scheduler of Kotest
   (`coroutineTestScope = true`).
 - What ends a process is tested in a child JVM: the process tests of `knot-shutdown` start `ShutdownProbe` with a
   scenario and check its exit code and output, and those of `knot-process` start `ProcessProbe` to echo, exit, flood,
-  sleep and spawn a grandchild that must end with its parent. The launcher itself is tested in common code against a
-  fake of its internal `Spawner` seam, on virtual time.
+  sleep and spawn a grandchild that must end with its parent. On Kotlin/Native the launcher runs real system programs
+  in `nativeTest`, and `linuxTest` checks that a whole process tree ends and that a signal raised at the process
+  runs its shutdown hooks. The launcher itself is tested in common code against a fake of its internal `Spawner`
+  seam, on virtual time.
 - Property tests with adversarial generators for every parser and every security invariant.
 - Every change ships with its tests; a fixed weakness ships with a test that would have caught it.
 
 ## Build
 
-- A library module applies exactly one plugin, `id("knot.kotlin-library")` or, JVM only, `id("knot.jvm-library")`,
+- A library module applies exactly one plugin, `id("knot.kotlin-library")` or, without Wasm, `id("knot.host-library")`,
   and declares nothing but its description
   and its dependencies, through the configurations of the source sets such as `commonMainApi`; the BOM applies
   `id("knot.bom")` and declares a constraint for every library module. `kore-testing` reaches every test suite through
@@ -257,7 +272,8 @@ failures and messages that reach a failure handler. Knot is built so that a mist
   | `knot.trivy` | Every Trivy scan |
   | `knot.assurance` | The assurance gate, its members and its `ignore` rules |
   | `knot.standards` | The standards Knot follows, reviewed in `standards.lock` |
-  | `knot.platform` | The JDK, the Kotlin compiler, the targets and the Java module name |
+  | `knot.platform` | The JDK, the Kotlin compiler, the JVM and native targets, the shared source sets and the Java module name |
+  | `knot.web-platform` | The `wasmJs` target |
   | `knot.web-tools` | Node.js and Yarn for the Wasm target, from the repositories of the settings |
   | `knot.testing` | Kotest, the test suites and `kore-testing` |
   | `knot.detekt` | Detekt and its reports |
@@ -271,8 +287,8 @@ failures and messages that reach a failure handler. Knot is built so that a mist
   | `knot.license-header` | The license header check |
   | `knot.bom` | The Java platform of the BOM and its publication |
 
-  `knot.kotlin-library` and `knot.jvm-library` compose them for a module and add only the class paths the assurance
-  gate reads;
+  `knot.kotlin-library` and `knot.host-library` compose them for a module, the second without `knot.web-platform`
+  and `knot.web-tools`, and add only the class paths the assurance gate reads;
   `knot.root` composes them for the root project. A new concern gets a plugin of its own, never a block in a
   composing plugin.
 - A new module is added to `settings.gradle.kts`, to the members of `knot.assurance`, to the constraints of `knot-bom`
