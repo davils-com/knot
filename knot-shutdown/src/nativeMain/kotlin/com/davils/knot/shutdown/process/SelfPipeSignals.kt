@@ -31,7 +31,6 @@ import kotlinx.cinterop.CFunction
 import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.allocArray
-import kotlinx.cinterop.convert
 import kotlinx.cinterop.get
 import kotlinx.cinterop.nativeHeap
 import kotlinx.cinterop.plus
@@ -41,9 +40,7 @@ import platform.posix.EINTR
 import platform.posix.SIG_ERR
 import platform.posix.SIG_IGN
 import platform.posix.errno
-import platform.posix.read
 import platform.posix.signal
-import platform.posix.write
 import kotlin.concurrent.atomics.AtomicInt
 import kotlin.concurrent.atomics.AtomicReference
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
@@ -67,7 +64,7 @@ private val replaced: MutableList<Pair<Int, CPointer<CFunction<(Int) -> Unit>>?>
 private val relay: CPointer<CFunction<(Int) -> Unit>> = staticCFunction { number: Int ->
     val descriptor = writeEnd.load()
     val isRelayed = descriptor != UNSET && number in 0 until SLOTS
-    if (isRelayed) write(descriptor, slotPointers[number], 1.convert())
+    if (isRelayed) writeDescriptor(descriptor, slotPointers[number], 1)
 }
 
 internal fun selfPipeSignals(numbers: List<Int>, openPipe: () -> Pair<Int, Int>): ProcessSignals =
@@ -106,8 +103,8 @@ private fun watch(readEnd: Int) {
     val buffer = nativeHeap.allocArray<ByteVar>(1)
     var isOpen = true
     while (isOpen) {
-        val count = read(readEnd, buffer, 1.convert()).convert<Long>()
-        if (count == 1L) listener.load()?.invoke(buffer[0].toInt())
-        isOpen = count > 0L || errno == EINTR
+        val count = readDescriptor(readEnd, buffer, 1)
+        if (count == 1) listener.load()?.invoke(buffer[0].toInt())
+        isOpen = count > 0 || errno == EINTR
     }
 }

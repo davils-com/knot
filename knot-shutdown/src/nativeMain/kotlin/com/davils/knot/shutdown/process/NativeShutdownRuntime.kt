@@ -32,13 +32,11 @@ import com.davils.kore.core.concurrency.guard
 import com.davils.kore.core.failure.isolated
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
-import kotlinx.cinterop.convert
 import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.runBlocking
 import platform.posix.STDERR_FILENO
 import platform.posix._exit
-import platform.posix.write
 import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.AtomicReference
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
@@ -142,7 +140,7 @@ internal object NativeShutdownRuntime : ShutdownRuntime {
 
     private fun writeError(text: String) {
         val bytes = text.encodeToByteArray()
-        bytes.usePinned { pinned -> write(STDERR_FILENO, pinned.addressOf(0), bytes.size.convert()) }
+        bytes.usePinned { pinned -> writeDescriptor(STDERR_FILENO, pinned.addressOf(0), bytes.size) }
     }
 
     private class Hook(val name: String, val action: () -> Unit)

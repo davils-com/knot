@@ -24,7 +24,6 @@ import com.davils.kore.core.concurrency.Guard
 import com.davils.kore.core.concurrency.guard
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
-import kotlinx.cinterop.convert
 import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.yield
@@ -32,8 +31,6 @@ import platform.posix.EAGAIN
 import platform.posix.EINTR
 import platform.posix.close
 import platform.posix.errno
-import platform.posix.read
-import platform.posix.write
 import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.AtomicInt
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
@@ -127,8 +124,7 @@ internal class PosixProcess(
 
     private fun readFrom(descriptor: Int, buffer: ByteArray): Int {
         if (!calls.waitReadable(descriptor, POLL_MILLIS)) return NOTHING_YET
-        val result = buffer.usePinned { pinned -> read(descriptor, pinned.addressOf(0), buffer.size.convert()) }
-        val count = result.convert<Int>()
+        val count = buffer.usePinned { pinned -> readDescriptor(descriptor, pinned.addressOf(0), buffer.size) }
         val isRetried = count < 0 && errno in retried
         return count.takeIf { count > 0 } ?: NOTHING_YET.takeIf { isRetried } ?: END
     }
@@ -138,8 +134,7 @@ internal class PosixProcess(
         var isBroken = false
         bytes.usePinned { pinned ->
             while (offset < bytes.size && !isBroken) {
-                val result = write(descriptor, pinned.addressOf(offset), (bytes.size - offset).convert())
-                val count = result.convert<Int>()
+                val count = writeDescriptor(descriptor, pinned.addressOf(offset), bytes.size - offset)
                 isBroken = count < 0 && errno != EINTR
                 offset += count.coerceAtLeast(0)
             }
