@@ -110,12 +110,13 @@ potential-bugs:
   MissingUseCall:
     active: true
     excludes: *testSources
-  # The JVM runtime of knot-shutdown ends the process on purpose, and the probe of its process tests is a main program.
+  # The JVM runtime of knot-shutdown ends the process on purpose, and the probes of the process tests are main programs.
   ExitOutsideMain:
     active: true
     excludes:
       - '**/shutdown/process/JvmShutdownRuntime.kt'
       - '**/shutdown/process/fixture/ShutdownProbe.kt'
+      - '**/process/fixture/ProcessProbe.kt'
   # Tests cast public collections to MutableList on purpose, to prove that they cannot be changed.
   DontDowncastCollectionTypes:
     active: true
@@ -162,6 +163,7 @@ style:
     excludes:
       - '**/shutdown/process/JvmShutdownRuntime.kt'
       - '**/shutdown/process/fixture/ShutdownProbe.kt'
+      - '**/process/fixture/ProcessProbe.kt'
     methods:
       - value: 'kotlin.io.print'
         reason: 'A library never writes to the standard streams. Return the result and let the caller decide where it goes.'

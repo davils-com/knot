@@ -5,17 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 3.0.1 - 2026-12-07
+## 3.1.0 - 2026-12-11
+
+### Added
+
+- **`knot-process`: the child processes of an application.** `processLauncher(scope, dispatcher) { }` creates a
+  `ProcessLauncher` that runs a `Command` declared with `command(executable) { }`: its arguments, working directory,
+  environment, input, timeout and output limit. `run` returns a `ProcessResult` of `Exited`, `TimedOut`,
+  `OutputExceeded` or `NotStarted` with a `StartFailure`; `start` returns a `RunningProcess` whose `output` delivers
+  what the process writes while it runs, with `await` and `terminate`. A command never runs through a shell, receives
+  only the environment it declares and is bounded by `ProcessLimits`; a bare name is looked up only on the absolute
+  directories of the `PATH` of the command, and batch files are refused on Windows. A timeout, a cancelled caller, a
+  cancelled scope and `terminate` end the process together with its descendants, killing what still runs after the
+  termination grace. Events on the topic `knot.process` and the meters `knot.process.runs`,
+  `knot.process.duration`, `knot.process.running` and `knot.process.rejected_events` carry the name of the launcher
+  and the program only. It is a JVM module and starts processes with `ProcessBuilder`.
+- **`ScriptedLauncher` and `TestProcessResults` in `knot-testing`, on the JVM.** A `ProcessLauncher` that answers commands with
+  scripted results by program and leading arguments and records every command, for tests of code that runs
+  processes.
 
 ### Changed
 
-- **Knot builds with Kotlin 2.5.0** and compiles with language and API version 2.5. Its API and behaviour are those
-  of 3.0.0; the Wasm tests run on Node.js 24.22.1, which the Kotlin Gradle plugin 2.5.0 sets up.
-- **Knot builds with Kreate 5.7.2**, whose local mode replaces a release with a build installed by
-  `kreateLocalPublish`, and runs the pipeline of kotlin-workflow 1.2.3.
-- **Knot ships with Kore 3.2.0, konfetti 2.0.0 and kollect 2.0.0**: `kore-core`, `kore-kheck`, `konfetti-core` and
-  `kollect-core`, and `kore-testing` and `konfetti-testing` for `knot-testing`.
-- **The entries of the version catalog are grouped** after the layout of Kore.
+- **`knot-process` depends on `kotlinx-io-bytestring` 0.9.3** for the input and the output of processes; no other
+  module does.
 
 ## 3.0.0 - 2026-12-06
 

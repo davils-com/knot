@@ -2,9 +2,10 @@
 
 Binding rules for every agent and every person working in this repository. Knot holds the system building blocks of
 Davils applications, the system modules of kide published as a library: the host and runtime a program runs on, its
-environment variables, its coordinated shutdown and the handling of its unexpected failures, for Kotlin on the JVM and
-on WebAssembly (`wasmJs`). The file system lives in [katalog](https://github.com/davils-com/katalog) and the
-configuration in [konfig](https://github.com/davils-com/konfig), both built on Knot. It reports through events on
+environment variables, its coordinated shutdown, the handling of its unexpected failures and the child processes it
+starts, for Kotlin on the JVM and on WebAssembly (`wasmJs`). The file system lives in
+[katalog](https://github.com/davils-com/katalog) and the configuration in [konfig](https://github.com/davils-com/konfig),
+both built on Knot. It reports through events on
 [konfetti](https://github.com/davils-com/konfetti) topics, meters, spans and health in
 [kollect](https://github.com/davils-com/kollect) and structured logs through `kore-kheck`, the logging API of Kore that
 [kheck](https://github.com/davils-com/kheck) implements, is built on
@@ -19,16 +20,20 @@ with security first.
 | `knot-environment` | `com.davils:knot-environment` | Environment variables: the live process environment, the `environment { }` DSL with layers, dotenv texts, overrides, defaults, aliases, filters, scopes and expansion, typed reads and declarative `EnvironmentSchema`s |
 | `knot-shutdown` | `com.davils:knot-shutdown` | The coordinated shutdown: phases, ordered tasks, budgets, reports, exit codes and telemetry in common code, and on the JVM the shutdown hook, the fatal error trigger and the watchdog in package `process` |
 | `knot-failure` | `com.davils:knot-failure` | The failure handler: classification, the storm guard, crash reports rendered as text or JSON and handed to `FailureSink`s of the application, and on the JVM the handler of uncaught exceptions |
-| `knot-testing` | `com.davils:knot-testing` | Test support: host probes of every runtime, recording, failing and slow sinks, test failures, ready shutdown reports and, on the JVM, a recording shutdown runtime |
+| `knot-process` | `com.davils:knot-process` | Child processes: commands without a shell, their environment, input, timeout and output limit, the `ProcessLauncher` that runs them and ends whole process trees, events and meters; JVM only, through `ProcessBuilder` |
+| `knot-testing` | `com.davils:knot-testing` | Test support: host probes of every runtime, recording, failing and slow sinks, test failures, ready shutdown reports, and, on the JVM, a scripted process launcher with ready process results and a recording shutdown runtime |
 | `knot-bom` | `com.davils:knot-bom` | The bill of materials of every module |
-| `build-logic` | - | One convention plugin per Kreate concern, composed by `knot.kotlin-library` for a library module, `knot.bom` for the BOM and `knot.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
+| `build-logic` | - | One convention plugin per Kreate concern, composed by `knot.kotlin-library` for a library module, `knot.jvm-library` for a JVM-only module, `knot.bom` for the BOM and `knot.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
 `knot-platform` and `knot-environment` build on `kore-core` alone. `knot-shutdown` builds on `kore-core`,
-`kore-kheck`, `konfetti-core`, `kollect-core` and `kotlinx-coroutines-core`, and `knot-failure` on `knot-shutdown`. `knot-testing`
-builds on every library module, `kore-testing` and `konfetti-testing`.
+`kore-kheck`, `konfetti-core`, `kollect-core` and `kotlinx-coroutines-core`, and `knot-failure` on `knot-shutdown`.
+`knot-process` builds on `kore-core`, `knot-environment`, `konfetti-core`, `kollect-core`, `kotlinx-coroutines-core`
+and `kotlinx-io-bytestring`; it does not log. `knot-testing` builds on every library module, `kore-testing` and
+`konfetti-testing`.
 
 The root package of a module is `com.davils.knot.<module without knot->`, such as `com.davils.knot.shutdown`. Its
-Java module has the same name. Every library module declares it in `src/jvmMain/java/module-info.java` and exports only
+Java module has the same name. Every library module declares it in `src/jvmMain/java/module-info.java`, or
+`src/main/java/module-info.java` for a JVM-only module, and exports only
 packages with public API, never an `internal` package. `knot-testing` has no `module-info.java`, because
 `kore-testing` is an automatic module.
 
@@ -45,13 +50,18 @@ bounded, every message escapes what it shows and no module touches storage.
 
 ## Targets
 
-Every library module is Kotlin Multiplatform with two targets, `jvm` and `wasmJs`, like Kore. The Wasm tests run under
-Node.js; the published klib runs in the browser, in web workers, under Deno and under Bun as well.
+Every library module is Kotlin Multiplatform with two targets, `jvm` and `wasmJs`, like Kore, except `knot-process`,
+which only the JVM can offer. The Wasm tests run under Node.js; the published klib runs in the browser, in web workers,
+under Deno and under Bun as well.
 
 - Code lives in `src/commonMain/kotlin` unless it needs the JVM. What only the JVM offers lives in
   `src/jvmMain/kotlin`: the `process` package of `knot-shutdown`, `installUncaughtHandler` and `exitThrough` of
-  `knot-failure` and the recording runtime of `knot-testing`. The `wasmJs` target has no shutdown hook, no handler of
-  uncaught exceptions and no way to end its process; an application there calls `Shutdown.initiate` itself.
+  `knot-failure` and the recording runtime and the scripted process launcher of `knot-testing`. The `wasmJs` target
+  has no shutdown hook, no handler of uncaught exceptions and no way to end its process; an application there calls
+  `Shutdown.initiate` itself.
+- `knot-process` is a JVM module built by `knot.jvm-library`: its code lives in `src/main/kotlin` and its tests in
+  `src/unitTest/kotlin`. A later target joins it by moving it to `knot.kotlin-library`, its spawner behind an
+  `internal expect fun`.
 - A platform difference hides behind an `internal expect fun` in `<Role>.kt` with its `actual` in `<Role>.jvm.kt` and
   `<Role>.wasmJs.kt`, such as `HostFacts` of `knot-platform`,
   `ResourceClosing` of `knot-shutdown` and `FailureFrames` of `knot-failure`. Knot declares no `expect` or `actual`
@@ -129,15 +139,18 @@ not analyse them.
   - `ShutdownRuntime.Jvm` in the `process` package of `knot-shutdown`, the one place that adds the shutdown hook
     thread, the daemon timer of the watchdog, the default handler of uncaught exceptions and calls `exit` and `halt`,
     and only after `install` or `installUncaughtHandler` asked for it. Detekt's `ExitOutsideMain`,
-    `ForbiddenMethodCall` and `ForbiddenImport` exclude that file and no other main code; only the probe of the
-    process tests shares the first two excludes.
+    `ForbiddenMethodCall` and `ForbiddenImport` exclude that file and no other main code; only the probes of the
+    process tests, `ShutdownProbe` and `ProcessProbe`, share the first two excludes;
+  - `JvmSpawner` in the `internal` package of `knot-process`, the one place that starts child processes, and only for
+    a command a caller hands to a `ProcessLauncher`. It never runs a shell, clears the inherited environment, looks
+    bare names up only on the absolute directories of the `PATH` of the command and refuses batch files on Windows.
 
-  Creating a shutdown or a failure handler has no effect outside it. Its work runs in children of the scope the
-  caller hands it; Knot never chooses a dispatcher of its own.
+  Creating a shutdown, a failure handler or a process launcher has no effect outside it. Its work runs in children of
+  the scope the caller hands it; Knot never chooses a dispatcher of its own.
 - **Logging through kore-kheck only.** A shutdown and a failure handler log to the `Logger` of `kore-kheck` set in
   their `logging { }` block, a `ShutdownLogging` or a `HandlerLogging` that defaults to `None`; the process installation and
   the handler of uncaught exceptions on the JVM log through the shutdown or the handler they belong to.
-  `knot-platform` and `knot-environment` never log.
+  `knot-platform`, `knot-environment` and `knot-process` never log.
   - `kore-kheck` is the one logging dependency of Knot. Knot never depends on `kheck-core` or `kheck-testing`, not
     even in tests: both depend on a released `knot-shutdown` and `knot-failure`. Tests use the `RecordingLogger`
     fixture of their module.
@@ -218,13 +231,16 @@ failures and messages that reach a failure handler. Knot is built so that a mist
 - Time is virtual: shutdowns and failure handlers take the clock and the time source of the test scheduler of Kotest
   (`coroutineTestScope = true`).
 - What ends a process is tested in a child JVM: the process tests of `knot-shutdown` start `ShutdownProbe` with a
-  scenario and check its exit code and output.
+  scenario and check its exit code and output, and those of `knot-process` start `ProcessProbe` to echo, exit, flood,
+  sleep and spawn a grandchild that must end with its parent. The launcher itself is tested in common code against a
+  fake of its internal `Spawner` seam, on virtual time.
 - Property tests with adversarial generators for every parser and every security invariant.
 - Every change ships with its tests; a fixed weakness ships with a test that would have caught it.
 
 ## Build
 
-- A library module applies exactly one plugin, `id("knot.kotlin-library")`, and declares nothing but its description
+- A library module applies exactly one plugin, `id("knot.kotlin-library")` or, JVM only, `id("knot.jvm-library")`,
+  and declares nothing but its description
   and its dependencies, through the configurations of the source sets such as `commonMainApi`; the BOM applies
   `id("knot.bom")` and declares a constraint for every library module. `kore-testing` reaches every test suite through
   `knot.testing`. Detekt, Kover, Kotest, Trivy, the compiler and publishing are configured only in `build-logic`,
@@ -255,7 +271,8 @@ failures and messages that reach a failure handler. Knot is built so that a mist
   | `knot.license-header` | The license header check |
   | `knot.bom` | The Java platform of the BOM and its publication |
 
-  `knot.kotlin-library` composes them for a module and adds only the class paths the assurance gate reads;
+  `knot.kotlin-library` and `knot.jvm-library` compose them for a module and add only the class paths the assurance
+  gate reads;
   `knot.root` composes them for the root project. A new concern gets a plugin of its own, never a block in a
   composing plugin.
 - A new module is added to `settings.gradle.kts`, to the members of `knot.assurance`, to the constraints of `knot-bom`

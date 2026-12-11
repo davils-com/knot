@@ -30,6 +30,7 @@ dependencies {
     commonMainApi(project(":knot-environment"))
     commonMainApi(project(":knot-shutdown"))
     commonMainApi(project(":knot-failure"))
+    jvmMainApi(project(":knot-process"))
     commonMainApi(libs.kore.testing)
     commonMainApi(libs.konfetti.testing)
 }

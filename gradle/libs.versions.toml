@@ -5,6 +5,7 @@ kore = "3.2.0"
 konfetti = "2.0.0"
 kollect = "2.0.0"
 coroutines = "1.11.0"
+kotlinx-io = "0.9.3"
 
 # classpath patches to fix vulnerabilities
 #noinspection UnusedVersionCatalogEntry
@@ -28,6 +29,7 @@ kollect-core = { module = "com.davils:kollect-core", version.ref = "kollect" }
 
 # coroutines
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-io-bytestring = { module = "org.jetbrains.kotlinx:kotlinx-io-bytestring", version.ref = "kotlinx-io" }
 
 # actual plugins, but needed as dependencies in build-logic
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
