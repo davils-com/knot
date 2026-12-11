@@ -17,8 +17,8 @@
 package com.davils.knot.shutdown.fixture
 
 import com.davils.kollect.core.Payload
-import com.davils.kollect.core.export.Delivery
-import com.davils.kollect.core.export.Transport
+import com.davils.kollect.otlp.export.Delivery
+import com.davils.kollect.otlp.export.Transport
 
 class RecordingTransport(private val delivery: suspend () -> Delivery) : Transport {
     var sent: Int = 0

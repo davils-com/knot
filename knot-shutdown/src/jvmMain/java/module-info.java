@@ -21,6 +21,7 @@ module com.davils.knot.shutdown {
     requires transitive com.davils.kore.kheck;
     requires transitive com.davils.konfetti.core;
     requires transitive com.davils.kollect.core;
+    requires transitive com.davils.kollect.otlp;
     requires transitive kotlinx.coroutines.core;
 
     exports com.davils.knot.shutdown;

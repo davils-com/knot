@@ -19,11 +19,11 @@ package com.davils.knot.shutdown
 import com.davils.knot.shutdown.fixture.RecordingTransport
 import com.davils.knot.shutdown.fixture.virtualShutdown
 import com.davils.knot.shutdown.fixture.withScope
-import com.davils.kollect.core.export.Delivery
-import com.davils.kollect.core.export.DropReason
-import com.davils.kollect.core.export.metricExporter
 import com.davils.kollect.core.meterRegistry
-import com.davils.kollect.core.otlp.resource
+import com.davils.kollect.otlp.export.Delivery
+import com.davils.kollect.otlp.export.DropReason
+import com.davils.kollect.otlp.export.metricExporter
+import com.davils.kollect.otlp.resource
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.longs.shouldBeGreaterThan
 import io.kotest.matchers.shouldBe

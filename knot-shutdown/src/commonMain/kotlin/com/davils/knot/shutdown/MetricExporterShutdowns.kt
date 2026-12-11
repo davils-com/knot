@@ -16,7 +16,7 @@
 
 package com.davils.knot.shutdown
 
-import com.davils.kollect.core.export.MetricExporter
+import com.davils.kollect.otlp.export.MetricExporter
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 

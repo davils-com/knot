@@ -1,9 +1,9 @@
 [versions]
 kotlin = "2.5.0"
-kreate = "5.7.2"
-kore = "3.2.0"
-konfetti = "2.0.0"
-kollect = "2.0.0"
+kreate = "5.10.0"
+kore = "3.4.1"
+konfetti = "2.1.1"
+kollect = "3.0.0"
 coroutines = "1.11.0"
 kotlinx-io = "0.9.3"
 
@@ -12,6 +12,8 @@ kotlinx-io = "0.9.3"
 tooling-jackson = "2.23.0"
 #noinspection UnusedVersionCatalogEntry
 tooling-bouncycastle = "1.87"
+#noinspection UnusedVersionCatalogEntry
+tooling-opentelemetry = "1.67.0"
 
 [libraries]
 # kore
@@ -26,6 +28,7 @@ konfetti-testing = { module = "com.davils:konfetti-testing", version.ref = "konf
 
 # kollect
 kollect-core = { module = "com.davils:kollect-core", version.ref = "kollect" }
+kollect-otlp = { module = "com.davils:kollect-otlp", version.ref = "kollect" }
 
 # coroutines
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
