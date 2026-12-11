@@ -17,7 +17,8 @@
 package com.davils.knot.platform
 
 /**
- * The runtime a program runs in: the JVM, a browser window, a web worker or a JavaScript runtime outside the browser.
+ * The runtime a program runs in: the JVM, a Kotlin/Native binary, a browser window, a web worker or a JavaScript
+ * runtime outside the browser.
  *
  * On the `wasmJs` target the runtime is detected from the global scope, so one klib tells a browser tab, a worker,
  * Node.js, Deno and Bun apart without a build of its own for each.
@@ -32,6 +33,13 @@ public enum class HostRuntime(public val identifier: String) {
      * @since 1.0.0
      */
     Jvm(identifier = "jvm"),
+
+    /**
+     * A binary compiled by Kotlin/Native, which runs on the operating system without a virtual machine.
+     *
+     * @since 4.0.0
+     */
+    Native(identifier = "native"),
 
     /**
      * The main thread of a browser page, with a `window` and a `document`.
@@ -91,11 +99,11 @@ public enum class HostRuntime(public val identifier: String) {
     ;
 
     /**
-     * Whether the program runs on WebAssembly, which every runtime but [Jvm] does.
+     * Whether the program runs on WebAssembly, which every runtime but [Jvm] and [Native] does.
      *
      * @since 1.0.0
      */
-    public val isWasm: Boolean get() = this != Jvm
+    public val isWasm: Boolean get() = this != Jvm && this != Native
 
     /**
      * Whether the runtime is a web worker: [DedicatedWorker], [SharedWorker] or [ServiceWorker].
@@ -112,12 +120,12 @@ public enum class HostRuntime(public val identifier: String) {
     public val isWeb: Boolean get() = this == Browser || isWorker
 
     /**
-     * Whether the runtime is a process of its own with environment variables and an exit: [Jvm], [NodeJs], [Deno] or
-     * [Bun].
+     * Whether the runtime is a process of its own with environment variables and an exit: [Jvm], [Native], [NodeJs],
+     * [Deno] or [Bun].
      *
      * @since 1.0.0
      */
-    public val hasProcess: Boolean get() = this == Jvm || this == NodeJs || this == Deno || this == Bun
+    public val hasProcess: Boolean get() = this in processRuntimes
 
     /**
      * Returns the [identifier] of the runtime.
@@ -126,4 +134,8 @@ public enum class HostRuntime(public val identifier: String) {
      * @since 1.0.0
      */
     override fun toString(): String = identifier
+
+    private companion object {
+        val processRuntimes: Set<HostRuntime> = setOf(Jvm, Native, NodeJs, Deno, Bun)
+    }
 }

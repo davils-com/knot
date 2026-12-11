@@ -1,5 +1,5 @@
 // Klib ABI Dump
-// Targets: [wasmJs]
+// Targets: [linuxX64, macosArm64, mingwX64, wasmJs]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -52,6 +52,12 @@ final object com.davils.knot.testing/HostProbes { // com.davils.knot.testing/Hos
         final fun <get-firefoxOnLinux>(): com.davils.knot.platform/HostProbe // com.davils.knot.testing/HostProbes.firefoxOnLinux.<get-firefoxOnLinux>|<get-firefoxOnLinux>(){}[0]
     final val jvmOnLinux // com.davils.knot.testing/HostProbes.jvmOnLinux|{}jvmOnLinux[0]
         final fun <get-jvmOnLinux>(): com.davils.knot.platform/HostProbe // com.davils.knot.testing/HostProbes.jvmOnLinux.<get-jvmOnLinux>|<get-jvmOnLinux>(){}[0]
+    final val nativeOnLinux // com.davils.knot.testing/HostProbes.nativeOnLinux|{}nativeOnLinux[0]
+        final fun <get-nativeOnLinux>(): com.davils.knot.platform/HostProbe // com.davils.knot.testing/HostProbes.nativeOnLinux.<get-nativeOnLinux>|<get-nativeOnLinux>(){}[0]
+    final val nativeOnMac // com.davils.knot.testing/HostProbes.nativeOnMac|{}nativeOnMac[0]
+        final fun <get-nativeOnMac>(): com.davils.knot.platform/HostProbe // com.davils.knot.testing/HostProbes.nativeOnMac.<get-nativeOnMac>|<get-nativeOnMac>(){}[0]
+    final val nativeOnWindows // com.davils.knot.testing/HostProbes.nativeOnWindows|{}nativeOnWindows[0]
+        final fun <get-nativeOnWindows>(): com.davils.knot.platform/HostProbe // com.davils.knot.testing/HostProbes.nativeOnWindows.<get-nativeOnWindows>|<get-nativeOnWindows>(){}[0]
     final val nodeOnLinux // com.davils.knot.testing/HostProbes.nodeOnLinux|{}nodeOnLinux[0]
         final fun <get-nodeOnLinux>(): com.davils.knot.platform/HostProbe // com.davils.knot.testing/HostProbes.nodeOnLinux.<get-nodeOnLinux>|<get-nodeOnLinux>(){}[0]
     final val safariOnIphone // com.davils.knot.testing/HostProbes.safariOnIphone|{}safariOnIphone[0]

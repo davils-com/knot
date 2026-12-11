@@ -40,6 +40,27 @@ public class HostProbe internal constructor(builder: HostProbeBuilder) {
     public val isJvm: Boolean = builder.isJvm
 
     /**
+     * The fact [HostProbeBuilder.isNative] declared.
+     *
+     * @since 4.0.0
+     */
+    public val isNative: Boolean = builder.isNative
+
+    /**
+     * The fact [HostProbeBuilder.nativeOsFamily] declared.
+     *
+     * @since 4.0.0
+     */
+    public val nativeOsFamily: String? = builder.nativeOsFamily
+
+    /**
+     * The fact [HostProbeBuilder.nativeArchitecture] declared.
+     *
+     * @since 4.0.0
+     */
+    public val nativeArchitecture: String? = builder.nativeArchitecture
+
+    /**
      * The fact [HostProbeBuilder.osName] declared.
      *
      * @since 1.0.0
@@ -194,6 +215,8 @@ public class HostProbe internal constructor(builder: HostProbeBuilder) {
     public val computerNameVariable: String? = builder.computerNameVariable
 
     private val texts: List<String?> get() = listOf(
+        nativeOsFamily,
+        nativeArchitecture,
         osName,
         osArch,
         javaVersion,
@@ -214,6 +237,7 @@ public class HostProbe internal constructor(builder: HostProbeBuilder) {
 
     private val flags: List<Boolean?> get() = listOf(
         isJvm,
+        isNative,
         hasWindow,
         isDedicatedWorker,
         isSharedWorker,
@@ -266,6 +290,8 @@ public class HostProbe internal constructor(builder: HostProbeBuilder) {
         const val MOBILE_NAME: String = "isClientHintsMobile"
 
         val textNames: List<String> = listOf(
+            "nativeOsFamily",
+            "nativeArchitecture",
             "osName",
             "osArch",
             "javaVersion",
@@ -286,6 +312,7 @@ public class HostProbe internal constructor(builder: HostProbeBuilder) {
 
         val flagNames: List<String> = listOf(
             "isJvm",
+            "isNative",
             "hasWindow",
             "isDedicatedWorker",
             "isSharedWorker",

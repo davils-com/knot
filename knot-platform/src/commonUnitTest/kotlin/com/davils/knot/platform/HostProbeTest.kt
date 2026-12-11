@@ -56,10 +56,30 @@ class HostProbeTest : FunSpec({
             probe.clientHintsBitness shouldBe "64"
         }
 
+        test("keeps the facts of a Kotlin/Native binary") {
+            val probe = hostProbe {
+                isNative = true
+                nativeOsFamily = "LINUX"
+                nativeArchitecture = "X64"
+            }
+
+            probe.isNative shouldBe true
+            probe.nativeOsFamily shouldBe "LINUX"
+            probe.nativeArchitecture shouldBe "X64"
+            probe.toString() shouldBe """HostProbe(isNative=true, nativeOsFamily="LINUX", nativeArchitecture="X64")"""
+            probe shouldNotBe hostProbe {
+                isNative = true
+                nativeOsFamily = "MACOSX"
+                nativeArchitecture = "X64"
+            }
+        }
+
         test("leaves every fact that is not declared unreported") {
             val probe = hostProbe {}
 
             probe.isJvm shouldBe false
+            probe.isNative shouldBe false
+            probe.nativeOsFamily shouldBe null
             probe.userAgent shouldBe null
             probe.isClientHintsMobile shouldBe null
         }

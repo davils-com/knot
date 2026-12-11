@@ -44,6 +44,39 @@ public object HostProbes {
     }
 
     /**
+     * A Kotlin/Native binary for Linux x86-64.
+     *
+     * @since 4.0.0
+     */
+    public val nativeOnLinux: HostProbe = hostProbe {
+        isNative = true
+        nativeOsFamily = "LINUX"
+        nativeArchitecture = "X64"
+    }
+
+    /**
+     * A Kotlin/Native binary for macOS on Apple silicon.
+     *
+     * @since 4.0.0
+     */
+    public val nativeOnMac: HostProbe = hostProbe {
+        isNative = true
+        nativeOsFamily = "MACOSX"
+        nativeArchitecture = "ARM64"
+    }
+
+    /**
+     * A Kotlin/Native binary for Windows x86-64.
+     *
+     * @since 4.0.0
+     */
+    public val nativeOnWindows: HostProbe = hostProbe {
+        isNative = true
+        nativeOsFamily = "WINDOWS"
+        nativeArchitecture = "X64"
+    }
+
+    /**
      * Node.js on Linux x86-64.
      *
      * @since 1.0.0

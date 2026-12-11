@@ -15,6 +15,7 @@ public final class com/davils/knot/platform/Architecture$Companion {
 public final class com/davils/knot/platform/DetectionSource : java/lang/Enum {
 	public static final field ClientHints Lcom/davils/knot/platform/DetectionSource;
 	public static final field DenoBuild Lcom/davils/knot/platform/DetectionSource;
+	public static final field NativePlatform Lcom/davils/knot/platform/DetectionSource;
 	public static final field None Lcom/davils/knot/platform/DetectionSource;
 	public static final field Process Lcom/davils/knot/platform/DetectionSource;
 	public static final field SystemProperty Lcom/davils/knot/platform/DetectionSource;
@@ -78,6 +79,8 @@ public final class com/davils/knot/platform/HostProbe {
 	public final fun getHasWindow ()Z
 	public final fun getHostNameVariable ()Ljava/lang/String;
 	public final fun getJavaVersion ()Ljava/lang/String;
+	public final fun getNativeArchitecture ()Ljava/lang/String;
+	public final fun getNativeOsFamily ()Ljava/lang/String;
 	public final fun getNodeVersion ()Ljava/lang/String;
 	public final fun getOsArch ()Ljava/lang/String;
 	public final fun getOsName ()Ljava/lang/String;
@@ -89,6 +92,7 @@ public final class com/davils/knot/platform/HostProbe {
 	public final fun isClientHintsMobile ()Ljava/lang/Boolean;
 	public final fun isDedicatedWorker ()Z
 	public final fun isJvm ()Z
+	public final fun isNative ()Z
 	public final fun isServiceWorker ()Z
 	public final fun isSharedWorker ()Z
 	public fun toString ()Ljava/lang/String;
@@ -106,6 +110,8 @@ public final class com/davils/knot/platform/HostProbeBuilder {
 	public final fun getHasWindow ()Z
 	public final fun getHostNameVariable ()Ljava/lang/String;
 	public final fun getJavaVersion ()Ljava/lang/String;
+	public final fun getNativeArchitecture ()Ljava/lang/String;
+	public final fun getNativeOsFamily ()Ljava/lang/String;
 	public final fun getNodeVersion ()Ljava/lang/String;
 	public final fun getOsArch ()Ljava/lang/String;
 	public final fun getOsName ()Ljava/lang/String;
@@ -116,6 +122,7 @@ public final class com/davils/knot/platform/HostProbeBuilder {
 	public final fun isClientHintsMobile ()Ljava/lang/Boolean;
 	public final fun isDedicatedWorker ()Z
 	public final fun isJvm ()Z
+	public final fun isNative ()Z
 	public final fun isServiceWorker ()Z
 	public final fun isSharedWorker ()Z
 	public final fun setBunVersion (Ljava/lang/String;)V
@@ -132,6 +139,9 @@ public final class com/davils/knot/platform/HostProbeBuilder {
 	public final fun setHostNameVariable (Ljava/lang/String;)V
 	public final fun setJavaVersion (Ljava/lang/String;)V
 	public final fun setJvm (Z)V
+	public final fun setNative (Z)V
+	public final fun setNativeArchitecture (Ljava/lang/String;)V
+	public final fun setNativeOsFamily (Ljava/lang/String;)V
 	public final fun setNodeVersion (Ljava/lang/String;)V
 	public final fun setOsArch (Ljava/lang/String;)V
 	public final fun setOsName (Ljava/lang/String;)V
@@ -153,6 +163,7 @@ public final class com/davils/knot/platform/HostRuntime : java/lang/Enum {
 	public static final field DedicatedWorker Lcom/davils/knot/platform/HostRuntime;
 	public static final field Deno Lcom/davils/knot/platform/HostRuntime;
 	public static final field Jvm Lcom/davils/knot/platform/HostRuntime;
+	public static final field Native Lcom/davils/knot/platform/HostRuntime;
 	public static final field NodeJs Lcom/davils/knot/platform/HostRuntime;
 	public static final field ServiceWorker Lcom/davils/knot/platform/HostRuntime;
 	public static final field SharedWorker Lcom/davils/knot/platform/HostRuntime;

@@ -57,6 +57,7 @@ private val userAgentTokens: List<Pair<String, HostSystem>> = listOf(
 
 private val systemSources: List<Pair<DetectionSource, (HostProbe) -> HostSystem?>> = listOf(
     DetectionSource.SystemProperty to { probe -> probe.osName?.let(::reportedSystem) },
+    DetectionSource.NativePlatform to { probe -> probe.nativeOsFamily?.let(::reportedSystem) },
     DetectionSource.DenoBuild to { probe -> probe.denoOs?.let(::reportedSystem) },
     DetectionSource.Process to { probe -> probe.processPlatform?.let(::reportedSystem) },
     DetectionSource.ClientHints to { probe -> probe.clientHintsPlatform?.let(::clientHintSystem) },

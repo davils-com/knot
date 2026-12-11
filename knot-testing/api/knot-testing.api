@@ -16,6 +16,9 @@ public final class com/davils/knot/testing/HostProbes {
 	public final fun getDenoOnMac ()Lcom/davils/knot/platform/HostProbe;
 	public final fun getFirefoxOnLinux ()Lcom/davils/knot/platform/HostProbe;
 	public final fun getJvmOnLinux ()Lcom/davils/knot/platform/HostProbe;
+	public final fun getNativeOnLinux ()Lcom/davils/knot/platform/HostProbe;
+	public final fun getNativeOnMac ()Lcom/davils/knot/platform/HostProbe;
+	public final fun getNativeOnWindows ()Lcom/davils/knot/platform/HostProbe;
 	public final fun getNodeOnLinux ()Lcom/davils/knot/platform/HostProbe;
 	public final fun getSafariOnIphone ()Lcom/davils/knot/platform/HostProbe;
 	public final fun getSafariOnMac ()Lcom/davils/knot/platform/HostProbe;

@@ -64,6 +64,7 @@ private val userAgentTokens: List<Pair<String, HostArchitecture>> = listOf(
 
 private val architectureSources: List<Pair<DetectionSource, (HostProbe) -> HostArchitecture?>> = listOf(
     DetectionSource.SystemProperty to { probe -> probe.osArch?.let(::reportedArchitecture) },
+    DetectionSource.NativePlatform to { probe -> probe.nativeArchitecture?.let(::reportedArchitecture) },
     DetectionSource.DenoBuild to { probe -> probe.denoArch?.let(::reportedArchitecture) },
     DetectionSource.Process to { probe -> probe.processArch?.let(::reportedArchitecture) },
     DetectionSource.ClientHints to ::clientHintArchitecture,

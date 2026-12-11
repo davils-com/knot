@@ -20,6 +20,7 @@ private const val MOBILE_TOKEN: String = "mobi"
 
 private val runtimeChecks: List<Pair<(HostProbe) -> Boolean, HostRuntime>> = listOf(
     { probe: HostProbe -> probe.isJvm } to HostRuntime.Jvm,
+    { probe: HostProbe -> probe.isNative } to HostRuntime.Native,
     { probe: HostProbe -> probe.denoVersion != null || probe.denoOs != null } to HostRuntime.Deno,
     { probe: HostProbe -> probe.bunVersion != null } to HostRuntime.Bun,
     { probe: HostProbe -> probe.nodeVersion != null } to HostRuntime.NodeJs,
@@ -42,6 +43,7 @@ internal fun runtimeVersionOf(probe: HostProbe, runtime: HostRuntime): String? {
 
         HostRuntime.NodeJs -> probe.nodeVersion
 
+        HostRuntime.Native,
         HostRuntime.Browser,
         HostRuntime.DedicatedWorker,
         HostRuntime.SharedWorker,

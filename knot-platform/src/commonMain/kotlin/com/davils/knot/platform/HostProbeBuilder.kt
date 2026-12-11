@@ -37,6 +37,28 @@ public class HostProbeBuilder internal constructor() {
     public var isJvm: Boolean = false
 
     /**
+     * Whether the program runs as a Kotlin/Native binary.
+     *
+     * @since 4.0.0
+     */
+    public var isNative: Boolean = false
+
+    /**
+     * The operating system family Kotlin/Native was built for, `Platform.osFamily`, such as `LINUX`, `MACOSX` or
+     * `WINDOWS`.
+     *
+     * @since 4.0.0
+     */
+    public var nativeOsFamily: String? = null
+
+    /**
+     * The processor architecture Kotlin/Native was built for, `Platform.cpuArchitecture`, such as `X64` or `ARM64`.
+     *
+     * @since 4.0.0
+     */
+    public var nativeArchitecture: String? = null
+
+    /**
      * The system property `os.name` of the JVM, such as `Linux`.
      *
      * @since 1.0.0

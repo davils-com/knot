@@ -61,6 +61,18 @@ class HostTest : FunSpec({
             }.runtime shouldBe HostRuntime.Jvm
         }
 
+        test("is Kotlin/Native when the probe says so, after the JVM and before every runtime of WebAssembly") {
+            detect {
+                isNative = true
+                nodeVersion = NODE_VERSION
+                hasWindow = true
+            }.runtime shouldBe HostRuntime.Native
+            detect {
+                isJvm = true
+                isNative = true
+            }.runtime shouldBe HostRuntime.Jvm
+        }
+
         test("is Deno or Bun even when they offer the process object of Node.js") {
             detect {
                 denoVersion = DENO_VERSION
@@ -308,6 +320,34 @@ class HostTest : FunSpec({
                 processPlatform = LINUX
                 processArch = X64
             }.platform shouldBe Platform.parse("linux-x86_64")
+        }
+
+        test("is the platform a Kotlin/Native binary was built for, ahead of what a process reports") {
+            val host = detect {
+                isNative = true
+                nativeOsFamily = "MACOSX"
+                nativeArchitecture = "ARM64"
+                processPlatform = LINUX
+                processArch = X64
+            }
+
+            host.platform shouldBe Platform.parse("macos-aarch64")
+            host.systemSource shouldBe DetectionSource.NativePlatform
+            host.architectureSource shouldBe DetectionSource.NativePlatform
+            host.isAuthoritative shouldBe true
+            host.runtimeVersion shouldBe null
+        }
+
+        test("is unknown for a native family or architecture it does not know") {
+            val host = detect {
+                isNative = true
+                nativeOsFamily = "TVOS"
+                nativeArchitecture = "MIPS32"
+            }
+
+            host.systemSource shouldBe DetectionSource.None
+            host.architectureSource shouldBe DetectionSource.None
+            host.platform shouldBe null
         }
 
         test("is the platform the JVM reports") {

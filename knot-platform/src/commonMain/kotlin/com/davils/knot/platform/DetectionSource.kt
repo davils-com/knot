@@ -37,6 +37,13 @@ public enum class DetectionSource(public val identifier: String, public val isAu
     SystemProperty(identifier = "system-property", isAuthoritative = true),
 
     /**
+     * The operating system family and the processor architecture a Kotlin/Native binary was built for.
+     *
+     * @since 4.0.0
+     */
+    NativePlatform(identifier = "native-platform", isAuthoritative = true),
+
+    /**
      * `process.platform` and `process.arch` of Node.js and Bun.
      *
      * @since 1.0.0

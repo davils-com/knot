@@ -22,8 +22,11 @@ import io.kotest.matchers.shouldBe
 
 class HostRuntimeTest : FunSpec({
     context("kinds of runtime") {
-        test("runs every runtime but the JVM on WebAssembly") {
-            HostRuntime.entries.filterNot { runtime -> runtime.isWasm } shouldBe listOf(HostRuntime.Jvm)
+        test("runs every runtime but the JVM and Kotlin/Native on WebAssembly") {
+            HostRuntime.entries.filterNot { runtime -> runtime.isWasm } shouldBe listOf(
+                HostRuntime.Jvm,
+                HostRuntime.Native,
+            )
         }
 
         test("counts the three web workers as workers") {
@@ -43,9 +46,10 @@ class HostRuntimeTest : FunSpec({
             )
         }
 
-        test("gives a process only to the JVM, Node.js, Deno and Bun") {
+        test("gives a process only to the JVM, Kotlin/Native, Node.js, Deno and Bun") {
             HostRuntime.entries.filter { runtime -> runtime.hasProcess } shouldContainExactlyInAnyOrder listOf(
                 HostRuntime.Jvm,
+                HostRuntime.Native,
                 HostRuntime.NodeJs,
                 HostRuntime.Deno,
                 HostRuntime.Bun,
@@ -92,6 +96,7 @@ class HostRuntimeTest : FunSpec({
         test("trust only what a runtime reports about itself") {
             DetectionSource.entries.filter { source -> source.isAuthoritative } shouldContainExactlyInAnyOrder listOf(
                 DetectionSource.SystemProperty,
+                DetectionSource.NativePlatform,
                 DetectionSource.Process,
                 DetectionSource.DenoBuild,
             )
