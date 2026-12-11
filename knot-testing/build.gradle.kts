@@ -21,7 +21,7 @@ plugins {
 kreate {
     project {
         description = "Test support for Knot: host probes of every runtime, recording sinks and runtimes, failing " +
-            "and slow sinks, and ready reports, for the JVM, WebAssembly and Kotlin/Native."
+            "and slow sinks, ready reports and a scripted process launcher, for the JVM, WebAssembly and Kotlin/Native."
     }
 }
 
@@ -30,7 +30,10 @@ dependencies {
     commonMainApi(project(":knot-environment"))
     commonMainApi(project(":knot-shutdown"))
     commonMainApi(project(":knot-failure"))
-    jvmMainApi(project(":knot-process"))
     commonMainApi(libs.kore.testing)
     commonMainApi(libs.konfetti.testing)
+}
+
+configurations.matching { configuration -> configuration.name == "jvmAndNativeMainApi" }.configureEach {
+    dependencies.add(project.dependencies.create(project(":knot-process")))
 }

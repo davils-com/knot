@@ -129,3 +129,24 @@ final class com.davils.knot.testing/RecordingShutdownRuntime : com.davils.knot.s
     final fun toString(): kotlin/String // com.davils.knot.testing/RecordingShutdownRuntime.toString|toString(){}[0]
     final fun uncaughtHandler(): com.davils.knot.shutdown.process/UncaughtHandler? // com.davils.knot.testing/RecordingShutdownRuntime.uncaughtHandler|uncaughtHandler(){}[0]
 }
+
+// Targets: [native]
+final class com.davils.knot.testing/ScriptedLauncher : com.davils.knot.process/ProcessLauncher { // com.davils.knot.testing/ScriptedLauncher|null[0]
+    constructor <init>(com.davils.knot.process/ProcessResult = ...) // com.davils.knot.testing/ScriptedLauncher.<init>|<init>(com.davils.knot.process.ProcessResult){}[0]
+
+    final val commands // com.davils.knot.testing/ScriptedLauncher.commands|{}commands[0]
+        final fun <get-commands>(): kotlin.collections/List<com.davils.knot.process/Command> // com.davils.knot.testing/ScriptedLauncher.commands.<get-commands>|<get-commands>(){}[0]
+
+    final fun clear() // com.davils.knot.testing/ScriptedLauncher.clear|clear(){}[0]
+    final fun on(kotlin/String, kotlin/Array<out kotlin/String>..., com.davils.knot.process/ProcessResult) // com.davils.knot.testing/ScriptedLauncher.on|on(kotlin.String;kotlin.Array<out|kotlin.String>...;com.davils.knot.process.ProcessResult){}[0]
+    final fun toString(): kotlin/String // com.davils.knot.testing/ScriptedLauncher.toString|toString(){}[0]
+    final suspend fun run(com.davils.knot.process/Command): com.davils.knot.process/ProcessResult // com.davils.knot.testing/ScriptedLauncher.run|run(com.davils.knot.process.Command){}[0]
+    final suspend fun start(com.davils.knot.process/Command): com.davils.knot.process/RunningProcess // com.davils.knot.testing/ScriptedLauncher.start|start(com.davils.knot.process.Command){}[0]
+}
+
+// Targets: [native]
+final object com.davils.knot.testing/TestProcessResults { // com.davils.knot.testing/TestProcessResults|null[0]
+    final fun exited(kotlin/Int = ..., kotlin/String = ..., kotlin/String = ..., kotlin.time/Duration = ...): com.davils.knot.process/ProcessResult.Exited // com.davils.knot.testing/TestProcessResults.exited|exited(kotlin.Int;kotlin.String;kotlin.String;kotlin.time.Duration){}[0]
+    final fun notStarted(com.davils.knot.process/StartFailure = ...): com.davils.knot.process/ProcessResult.NotStarted // com.davils.knot.testing/TestProcessResults.notStarted|notStarted(com.davils.knot.process.StartFailure){}[0]
+    final fun timedOut(kotlin/String = ..., kotlin/String = ..., kotlin.time/Duration = ...): com.davils.knot.process/ProcessResult.TimedOut // com.davils.knot.testing/TestProcessResults.timedOut|timedOut(kotlin.String;kotlin.String;kotlin.time.Duration){}[0]
+}
