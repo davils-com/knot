@@ -47,7 +47,7 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
 private const val TERMINATED_BY_SIGTERM: Int = 143
-private const val TREE: String = "/bin/sleep 600 & echo \$!; wait"
+private const val TREE: String = "/bin/sleep 600 & echo $!; wait"
 
 class PosixProcessTest : FunSpec({
     val scope = shellScope()
@@ -67,7 +67,7 @@ class PosixProcessTest : FunSpec({
 
     test("cancelling run ends the process and its descendants") {
         val file = "/tmp/knot-process-${getpid()}-tree"
-        val tree = "/bin/sleep 600 & echo \$! > $file; wait"
+        val tree = "/bin/sleep 600 & echo $! > $file; wait"
         val running = async { launcher.run(script(posix = tree, windows = tree) { timeout = 2.minutes }) }
         val grandchild = pidInFile(file)
 
@@ -78,7 +78,7 @@ class PosixProcessTest : FunSpec({
     }
 
     test("reports a process that a signal ended with 128 and the number of the signal") {
-        val result = launcher.run(script(posix = "kill -TERM \$\$", windows = ""))
+        val result = launcher.run(script(posix = "kill -TERM $$", windows = ""))
 
         result.shouldBeInstanceOf<ProcessResult.Exited>().exitCode shouldBe TERMINATED_BY_SIGTERM
     }

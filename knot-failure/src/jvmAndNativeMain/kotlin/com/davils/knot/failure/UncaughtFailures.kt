@@ -34,7 +34,7 @@ import com.davils.knot.shutdown.process.ShutdownRuntime
  * @return the handle that uninstalls the handler again.
  * @since 1.0.0
  */
-public fun FailureHandler.installUncaughtHandler(runtime: ShutdownRuntime = ShutdownRuntime.Platform,): AutoCloseable {
+public fun FailureHandler.installUncaughtHandler(runtime: ShutdownRuntime = ShutdownRuntime.Platform): AutoCloseable {
     val installation = UncaughtInstallation(runtime = runtime, log = log) { origin, cause ->
         submit(cause, FailureOrigin.Thread(origin))
     }

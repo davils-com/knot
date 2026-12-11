@@ -14,12 +14,11 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalNativeApi::class, ExperimentalForeignApi::class)
+@file:OptIn(ExperimentalNativeApi::class)
 
 package com.davils.knot.platform
 
 import com.davils.kore.core.processVariable
-import kotlinx.cinterop.ExperimentalForeignApi
 import platform.posix.getpid
 import kotlin.experimental.ExperimentalNativeApi
 import kotlin.native.Platform

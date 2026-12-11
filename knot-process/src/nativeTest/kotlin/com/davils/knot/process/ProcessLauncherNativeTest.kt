@@ -55,13 +55,13 @@ class ProcessLauncherNativeTest : FunSpec({
     }
 
     test("gives the process only the variables of its command") {
-        val declared = script(posix = "printf %s \"\$$VARIABLE\"", windows = "echo %$VARIABLE%") {
+        val declared = script(posix = $$"printf %s \"$$$VARIABLE\"", windows = "echo %$VARIABLE%") {
             environment = environment {
                 variable(name = VARIABLE, value = "declared")
                 variable(name = "SystemRoot", value = """C:\Windows""")
             }
         }
-        val inherited = script(posix = "printf %s \"\${HOME-none}\"", windows = "echo %USERNAME%")
+        val inherited = script(posix = $$"printf %s \"${HOME-none}\"", windows = "echo %USERNAME%")
 
         outputOf(launcher.run(declared)) shouldBe "declared"
         outputOf(launcher.run(inherited)) shouldBe ("%USERNAME%".takeIf { isWindows } ?: "none")

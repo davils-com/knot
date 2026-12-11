@@ -14,13 +14,12 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalNativeApi::class, ExperimentalForeignApi::class)
+@file:OptIn(ExperimentalNativeApi::class)
 
 package com.davils.knot.platform
 
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
-import kotlinx.cinterop.ExperimentalForeignApi
 import platform.posix.getpid
 import kotlin.experimental.ExperimentalNativeApi
 import kotlin.native.OsFamily

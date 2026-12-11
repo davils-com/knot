@@ -106,7 +106,7 @@ class NativeShutdownRuntimeTest : FunSpec({
                 setUnhandledExceptionHook { failure -> seen += failure }
                 val foreign = runtime.uncaughtHandler().shouldNotBeNull()
                 foreign.uncaught(NATIVE_ORIGIN, cause)
-                runtime.installUncaughtHandler(UncaughtHandler { _, _ -> })
+                runtime.installUncaughtHandler { _, _ -> }
                 runtime.installUncaughtHandler(foreign)
 
                 runtime.uncaughtHandler() shouldBe foreign

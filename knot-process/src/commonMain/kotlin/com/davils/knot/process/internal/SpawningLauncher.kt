@@ -71,12 +71,9 @@ internal class SpawningLauncher(
         return ProcessResult.OutputExceeded(process.command.outputLimit, ended.elapsed)
     }
 
-    private suspend fun launch(command: Command): Supervised {
-        val spawn = spawnOf(command)
-        return when (spawn) {
-            is Spawn.Failed -> unstarted(command, spawn.reason)
-            is Spawn.Spawned -> started(command, spawn.process)
-        }
+    private suspend fun launch(command: Command): Supervised = when (val spawn = spawnOf(command)) {
+        is Spawn.Failed -> unstarted(command, spawn.reason)
+        is Spawn.Spawned -> started(command, spawn.process)
     }
 
     private suspend fun spawnOf(command: Command): Spawn {
