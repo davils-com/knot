@@ -1,8 +1,8 @@
 # Knot
 
 Knot holds the system building blocks of Davils applications: the host and runtime a program runs on, its environment
-variables, its coordinated shutdown and the handling of its unexpected failures, for Kotlin on the JVM and on
-WebAssembly (`wasmJs`). The file system lives in [katalog](https://github.com/davils-com/katalog) and the configuration
+variables, its coordinated shutdown, the handling of its unexpected failures and the child processes it starts, for
+Kotlin on the JVM and on WebAssembly (`wasmJs`). The file system lives in [katalog](https://github.com/davils-com/katalog) and the configuration
 in [konfig](https://github.com/davils-com/konfig), both built on Knot. It reports through events on [konfetti](https://github.com/davils-com/konfetti) topics,
 meters, spans and health in [kollect](https://github.com/davils-com/kollect) and structured logs through `kore-kheck`,
 the logging API that [kheck](https://github.com/davils-com/kheck) implements, is built on
@@ -14,10 +14,11 @@ the logging API that [kheck](https://github.com/davils-com/kheck) implements, is
 | `knot-environment` | `com.davils:knot-environment` | Environment variables: the `environment { }` DSL, dotenv texts, expansion, typed reads and declarative schemas |
 | `knot-shutdown` | `com.davils:knot-shutdown` | The coordinated shutdown: phases, ordered tasks, budgets and, on the JVM, the shutdown hook, the fatal error trigger and the watchdog |
 | `knot-failure` | `com.davils:knot-failure` | The failure handler: classification, storm protection, crash reports for sinks of the application and, on the JVM, uncaught exceptions |
-| `knot-testing` | `com.davils:knot-testing` | Host probes of every runtime, recording sinks and runtimes, failing and slow sinks and ready reports |
+| `knot-process` | `com.davils:knot-process` | Child processes on the JVM: commands without a shell, bounded in time and output, whole process trees ended on timeout or cancellation |
+| `knot-testing` | `com.davils:knot-testing` | Host probes of every runtime, recording sinks and runtimes, failing and slow sinks, ready reports and a scripted process launcher |
 | `knot-bom` | `com.davils:knot-bom` | The bill of materials of every module |
 
-Every module is a Kotlin Multiplatform library for `jvm` and `wasmJs`, written for Kotlin 2.4 or newer. On the JVM it
+Every module but `knot-process`, which is JVM only, is a Kotlin Multiplatform library for `jvm` and `wasmJs`, written for Kotlin 2.4 or newer. On the JVM it
 requires JDK 25 and is a named Java module, such as `com.davils.knot.shutdown`. On Wasm it runs in the browser, in web
 workers, under Node.js, Deno and Bun, and is tested under Node.js.
 
@@ -41,11 +42,12 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation(platform("com.davils:knot-bom:3.0.0"))
+    implementation(platform("com.davils:knot-bom:3.1.0"))
     implementation("com.davils:knot-platform")
     implementation("com.davils:knot-environment")
     implementation("com.davils:knot-shutdown")
     implementation("com.davils:knot-failure")
+    implementation("com.davils:knot-process")
     testImplementation("com.davils:knot-testing")
 }
 ```
@@ -194,6 +196,37 @@ messages or stack frames for reports that leave the process. The storm guard sup
 fingerprint, fatal failures run the shutdown exactly once after their report was written, and nothing a sink, a rule
 or a renderer throws ever comes back as another failure.
 
+## Processes
+
+```kotlin
+val launcher = processLauncher(applicationScope, Dispatchers.IO) { name = "git" }
+
+val status = command("git") {
+    arguments("status", "--porcelain=v2", "-z")
+    workingDirectory = "/srv/repository"
+    environment = environment(Environment.SYSTEM) { filter { only("PATH", "HOME") } }
+    timeout = 30.seconds
+}
+
+when (val result = launcher.run(status)) {
+    is ProcessResult.Exited -> parse(result.output)       // result.exitCode, result.error
+    is ProcessResult.TimedOut -> retryLater()
+    is ProcessResult.OutputExceeded -> refuse()
+    is ProcessResult.NotStarted -> report(result.reason)   // NotFound, NotExecutable, Refused, Failed
+}
+
+val clone = launcher.start(command("git") { arguments("clone", "--progress", "--", url, target) })
+clone.output.collect { chunk -> progress(chunk) }        // read while the process runs
+clone.await()
+```
+
+A command never runs through a shell: every argument reaches the process as it is. The process receives only the
+environment its command declares, a bare name is looked up only on the absolute directories of that `PATH`, and batch
+files are refused on Windows. A timeout, cancelling the caller or `terminate()` asks the process and its descendants
+to end and kills what still runs after the termination grace. `run` keeps the output up to the output limit of the
+command and ends a process that writes more. Events on the topic `knot.process` and the meters carry the program name
+only, never arguments, variables or output.
+
 ## Logging
 
 `knot-shutdown` and `knot-failure` write what happens in a shutdown and a failure handler as structured records to a
@@ -263,6 +296,9 @@ Host.detect(HostProbes.chromeOnAndroid).isMobile            // true
 val sink = RecordingFailureSink()
 val runtime = RecordingShutdownRuntime()                    // JVM: records hooks, timers, exits and halts
 shutdown.install(runtime).exit()                            // throws ProcessExit instead of ending the JVM
+val launcher = ScriptedLauncher()
+launcher.on("git", "status", result = TestProcessResults.exited(output = "clean"))
+launcher.commands                                           // every command it was asked to run
 ```
 
 ## Security
@@ -281,7 +317,7 @@ records carry text of callers and the messages of failures only as fields, the m
 ```
 
 It needs JDK 25 and network access: besides compilation with warnings as errors, Detekt over main and test sources, the
-tests on the JVM and under Node.js, the process tests of the shutdown and coverage, it runs Trivy, the standards audit
+tests on the JVM and under Node.js, the process tests of the shutdown and of the launcher and coverage, it runs Trivy, the standards audit
 and the Kreate assurance gate. [AGENTS.md](AGENTS.md) holds the rules every change follows and
 [CONTRIBUTING.md](CONTRIBUTING.md) how a change gets in.
 
