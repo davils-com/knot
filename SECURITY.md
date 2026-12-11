@@ -6,8 +6,8 @@ Security fixes are released for the latest minor version of the current major re
 
 | Version | Supported |
 |---------|-----------|
-| 3.0.x   | Yes       |
-| < 3.0   | No        |
+| 4.0.x   | Yes       |
+| < 4.0   | No        |
 
 ## Reporting a Vulnerability
 
@@ -19,7 +19,7 @@ or by email to development@davils.com.
 
 Please include:
 
-- the affected Knot version, module and target (JVM, or Wasm in which runtime),
+- the affected Knot version, module and target (JVM, Kotlin/Native on which system, or Wasm in which runtime),
 - a description of the impact — what an attacker gains,
 - the steps to reproduce it, ideally as a minimal Kotlin snippet or test,
 - any mitigation you are already aware of.
@@ -31,8 +31,9 @@ We acknowledge a report within three working days and agree on a disclosure date
 Knot is a library: it runs with the privileges of the application that uses it. It treats as untrusted the facts a
 runtime reports about itself (the names of its system and architecture, its version, the user agent and the client
 hints of a browser), the names and values of environment variables, dotenv texts and every declaration of an
-environment, the failures and messages that reach a failure handler, the names of tasks, sinks and origins, and what
-shutdown tasks, sinks, rules and renderers of the application do.
+environment, the failures and messages that reach a failure handler, the names of tasks, sinks and origins, the
+executables, arguments, working directories, variables and input of the commands handed to a `ProcessLauncher` and
+everything a child process writes, and what shutdown tasks, sinks, rules and renderers of the application do.
 
 The following are **in scope**:
 
@@ -56,7 +57,16 @@ The following are **in scope**:
   `MAX_LOGGED_TEXT_LENGTH`, or a logger that throws an `Exception`, a cancellation included, and so changes a shutdown
   or what a failure handler does with a failure,
 - a path that ends the process, the fatal error trigger, the handler of uncaught exceptions that hands on to it and
-  the watchdog, that depends on the logger: a logger that throws an `Error` or blocks must not keep the process alive.
+  the watchdog, that depends on the logger: a logger that throws an `Error` or blocks must not keep the process alive,
+- a command that runs through a shell, an argument that reaches the child split, joined or changed, which on Windows
+  means quoted against the rules of `CommandLineToArgvW`, or a batch file that runs on Windows,
+- a child process that receives a variable its command did not declare, a descriptor or handle of the parent other
+  than its three pipes, or an executable that was found in a relative directory of the `PATH`,
+- a timeout, a cancelled caller, a cancelled scope or `terminate()` that leaves a descendant running that stayed in
+  the process group or the Job Object of the child, or output kept beyond the output limit of a command,
+- on Kotlin/Native, a signal or console handler that runs anything but the hand-over to its watcher thread, a signal
+  the process ignored that Knot stops ignoring, or a previous handler that does not come back when the last hook is
+  removed.
 
 The following are **not** vulnerabilities in Knot:
 
@@ -76,7 +86,8 @@ The following are **not** vulnerabilities in Knot:
 
 ## Known Limitations
 
-- `Environment.SYSTEM` reads the process live. On the JVM the environment is fixed when the process starts; under
+- `Environment.SYSTEM` reads the process live. On the JVM and Kotlin/Native the environment is fixed when the process
+  starts unless native code of the same process changes it; under
   Node.js, code of the same process may change `process.env` at any time, and a built environment sees the change.
 - The operating system and the platform of the running program are read once, on first use of
   `OperatingSystem.current` and `Platform.current`, and kept.
@@ -86,9 +97,22 @@ The following are **not** vulnerabilities in Knot:
   is empty.
 - A shutdown task that blocks a thread and ignores its cancellation keeps running after its budget; it is reported as
   abandoned. On the JVM the watchdog of a process installation halts the process when the whole shutdown overruns.
-- On the JVM, `install` of `knot-shutdown` and `installUncaughtHandler` of `knot-failure` change state of the whole
-  process: a shutdown hook, the default handler of uncaught exceptions and, while a shutdown runs, a timer thread.
-  These are the only places where Knot touches the process; `knot-failure` never touches a file.
+- On the JVM and Kotlin/Native, `install` of `knot-shutdown` and `installUncaughtHandler` of `knot-failure` change
+  state of the whole process: a shutdown hook, on Kotlin/Native the handlers of `SIGTERM`, `SIGINT` and `SIGHUP` or the
+  console control handler with a watcher thread, the default handler of uncaught exceptions and, while a shutdown runs,
+  a timer thread. On Kotlin/Native a plain return from `main` runs no shutdown hook, and an unhandled exception ends the
+  process after its handler ran, whatever `FatalErrorPolicy` says. These and the spawners of `knot-process` are the
+  only places where Knot touches the process; `knot-failure` never touches a file.
+- `knot-process` ends a tree by what the platform can see: on the JVM the descendants `ProcessHandle` lists when the
+  end begins, on Linux and macOS the process group of the child, and on Windows its Job Object. A descendant that
+  leaves the group, such as one that calls `setsid`, or that breaks away from the job survives. On Windows a graceful
+  end is a forcible one, as on the JVM.
+- On Linux and macOS the first launcher sets `SIGPIPE` of the process to ignored if it was at its default, as the JVM
+  does, so that a child that closes its input fails a write instead of ending the application. `posix_spawn` is
+  resolved through `dlsym` because Kotlin/Native does not bind it; a C library without it fails every start closed. On
+  Linux a descriptor that another thread of the same process opens without `O_CLOEXEC` while a child starts may reach
+  the child where the C library cannot close every inherited descriptor; macOS closes every descriptor the child is
+  not handed.
 - The storm guard forgets the oldest windows once it tracks `FailureLimits.MAX_TRACKED_FINGERPRINTS` fingerprints, so
   a flood of distinct failures can be reported more often than `maxReports` per fingerprint.
 - `@DavilsInternal` is a compile-time opt-in, not an access boundary. Kotlin `internal` is public in JVM bytecode:

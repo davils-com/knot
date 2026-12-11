@@ -2,25 +2,33 @@
 
 Knot holds the system building blocks of Davils applications: the host and runtime a program runs on, its environment
 variables, its coordinated shutdown, the handling of its unexpected failures and the child processes it starts, for
-Kotlin on the JVM and on WebAssembly (`wasmJs`). The file system lives in [katalog](https://github.com/davils-com/katalog) and the configuration
-in [konfig](https://github.com/davils-com/konfig), both built on Knot. It reports through events on [konfetti](https://github.com/davils-com/konfetti) topics,
-meters, spans and health in [kollect](https://github.com/davils-com/kollect) and structured logs through `kore-kheck`,
-the logging API that [kheck](https://github.com/davils-com/kheck) implements, is built on
+Kotlin on the JVM, on Kotlin/Native and on WebAssembly (`wasmJs`). The file system lives in
+[katalog](https://github.com/davils-com/katalog) and the configuration in [konfig](https://github.com/davils-com/konfig),
+both built on Knot. It reports through events on [konfetti](https://github.com/davils-com/konfetti) topics, meters,
+spans and health in [kollect](https://github.com/davils-com/kollect) and structured logs through `kore-kheck`, the
+logging API that [kheck](https://github.com/davils-com/kheck) implements, is built on
 [Kore](https://github.com/davils-com/kore) and is published under the [Apache License 2.0](LICENSE).
 
 | Module | Artifact | What it holds |
 |---|---|---|
-| `knot-platform` | `com.davils:knot-platform` | The host: runtime (JVM, browser, web workers, Node.js, Deno, Bun), system and architecture behind it, and the native platforms |
+| `knot-platform` | `com.davils:knot-platform` | The host: runtime (JVM, Kotlin/Native, browser, web workers, Node.js, Deno, Bun), system and architecture behind it, and the native platforms |
 | `knot-environment` | `com.davils:knot-environment` | Environment variables: the `environment { }` DSL, dotenv texts, expansion, typed reads and declarative schemas |
-| `knot-shutdown` | `com.davils:knot-shutdown` | The coordinated shutdown: phases, ordered tasks, budgets and, on the JVM, the shutdown hook, the fatal error trigger and the watchdog |
-| `knot-failure` | `com.davils:knot-failure` | The failure handler: classification, storm protection, crash reports for sinks of the application and, on the JVM, uncaught exceptions |
-| `knot-process` | `com.davils:knot-process` | Child processes on the JVM: commands without a shell, bounded in time and output, whole process trees ended on timeout or cancellation |
+| `knot-shutdown` | `com.davils:knot-shutdown` | The coordinated shutdown: phases, ordered tasks, budgets and, on the JVM and Kotlin/Native, the shutdown hook, the fatal error trigger and the watchdog |
+| `knot-failure` | `com.davils:knot-failure` | The failure handler: classification, storm protection, crash reports for sinks of the application and, on the JVM and Kotlin/Native, uncaught exceptions |
+| `knot-process` | `com.davils:knot-process` | Child processes on the JVM and Kotlin/Native: commands without a shell, bounded in time and output, whole process trees ended on timeout or cancellation |
 | `knot-testing` | `com.davils:knot-testing` | Host probes of every runtime, recording sinks and runtimes, failing and slow sinks, ready reports and a scripted process launcher |
 | `knot-bom` | `com.davils:knot-bom` | The bill of materials of every module |
 
-Every module but `knot-process`, which is JVM only, is a Kotlin Multiplatform library for `jvm` and `wasmJs`, written for Kotlin 2.4 or newer. On the JVM it
-requires JDK 25 and is a named Java module, such as `com.davils.knot.shutdown`. On Wasm it runs in the browser, in web
-workers, under Node.js, Deno and Bun, and is tested under Node.js.
+| Module | `jvm` | `linuxX64` | `macosArm64` | `mingwX64` | `wasmJs` |
+|---|---|---|---|---|---|
+| `knot-platform`, `knot-environment` | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `knot-shutdown`, `knot-failure`, `knot-testing` | ✓ | ✓ | ✓ | ✓ | ✓, without the process hooks |
+| `knot-process` | ✓ | ✓ | ✓ | ✓ | - |
+
+Every module is a Kotlin Multiplatform library written for Kotlin 2.4 or newer. On the JVM it requires JDK 25 and is a
+named Java module, such as `com.davils.knot.shutdown`. On Kotlin/Native it runs on Linux x64, macOS on Apple silicon
+and Windows x64. On Wasm it runs in the browser, in web workers, under Node.js, Deno and Bun, and is tested under
+Node.js; a browser has no child processes, so `knot-process` has no Wasm target.
 
 ## Installation
 
@@ -42,7 +50,7 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation(platform("com.davils:knot-bom:3.1.0"))
+    implementation(platform("com.davils:knot-bom:4.0.0"))
     implementation("com.davils:knot-platform")
     implementation("com.davils:knot-environment")
     implementation("com.davils:knot-shutdown")
@@ -59,7 +67,7 @@ the JVM artifacts directly, such as `com.davils:knot-shutdown-jvm`.
 
 ```kotlin
 val host = Host.current
-host.runtime                  // Jvm, Browser, DedicatedWorker, SharedWorker, ServiceWorker, NodeJs, Deno, Bun
+host.runtime                  // Jvm, Native, Browser, DedicatedWorker, SharedWorker, ServiceWorker, NodeJs, Deno, Bun
 host.system                   // Linux, MacOs, Windows, Android, Ios, ChromeOs, FreeBsd or Unknown
 host.architecture             // X64, Arm64, X86, Arm32 or Unknown
 host.systemSource             // where the system comes from, such as Process or UserAgent
@@ -73,11 +81,11 @@ val visitor = Host.detect(hostProbe { userAgent = request.userAgent })
 
 Platform.requireCurrent()                      // throws on a machine without a native build
 Platform.parse("windows-x86_64").operatingSystem
-OperatingSystem.current                        // Wasm on every wasmJs runtime, the native system on the JVM
+OperatingSystem.current                        // Wasm on every wasmJs runtime, the native system on the JVM and native
 ```
 
 The same klib tells a browser tab, a web worker, Node.js, Deno and Bun apart without a build target of its own. A fact
-from the JVM, `process` or `Deno.build` is authoritative; the client hints and the user agent of a browser are hints,
+from the JVM, Kotlin/Native, `process` or `Deno.build` is authoritative; the client hints and the user agent of a browser are hints,
 and Knot never derives a native platform from them. A system or an architecture that matches nothing is `Unknown` or
 `null`: Knot never guesses, and a 32-bit machine never resolves to a 64-bit build.
 
@@ -153,7 +161,7 @@ val shutdown = shutdown(applicationScope) {
     }
 }
 
-val installation = shutdown.install {            // JVM only
+val installation = shutdown.install {            // JVM and Kotlin/Native
     fatalErrors = FatalErrorPolicy.Exit()
     escalation = Escalation.Halt(after = 10.seconds)
 }
@@ -161,10 +169,12 @@ installation.exit()                              // runs the shutdown and ends t
 ```
 
 Phases run one after another, the tasks of a phase side by side after the tasks they wait on. A task that throws, runs
-out of its budget or never ends is reported and never stops the shutdown; the report chooses the exit code. On the JVM,
-`install` adds the shutdown hook, the fatal error trigger and the watchdog that halts an overrunning shutdown. The
-`wasmJs` target has no such hooks: an application calls `shutdown.initiate()` itself, such as when a page is hidden or
-a Node.js process receives a signal.
+out of its budget or never ends is reported and never stops the shutdown; the report chooses the exit code. On the JVM
+and Kotlin/Native, `install` adds the shutdown hook, the fatal error trigger and the watchdog that halts an overrunning
+shutdown. On Kotlin/Native the hook runs on `SIGTERM`, `SIGINT` and `SIGHUP`, and on Windows on the console events;
+a signal handler only wakes a watcher thread, a signal the process ignored stays ignored, and a plain return from
+`main` runs no hook, unlike on the JVM. The `wasmJs` target has no such hooks: an application calls
+`shutdown.initiate()` itself, such as when a page is hidden or a Node.js process receives a signal.
 
 ## Failures
 
@@ -176,7 +186,7 @@ val diskSink = FailureSink { report ->
 }
 
 val failures = failures(applicationScope) {
-    shutdown = applicationShutdown                // or exitThrough(installation) on the JVM
+    shutdown = applicationShutdown                // or exitThrough(installation) on the JVM and native
     classify { fatal<DatabaseCorruptedException>() }
     storm { maxReports = 20 }
     sinks {
@@ -185,7 +195,7 @@ val failures = failures(applicationScope) {
     }
 }
 
-failures.installUncaughtHandler()                 // JVM only
+failures.installUncaughtHandler()                 // JVM and Kotlin/Native
 val job = applicationScope.launch(failures.coroutineHandler()) { work() }
 failures.report(cause, FailureOrigin.Job("nightly-import"))
 ```
@@ -223,7 +233,9 @@ clone.await()
 A command never runs through a shell: every argument reaches the process as it is. The process receives only the
 environment its command declares, a bare name is looked up only on the absolute directories of that `PATH`, and batch
 files are refused on Windows. A timeout, cancelling the caller or `terminate()` asks the process and its descendants
-to end and kills what still runs after the termination grace. `run` keeps the output up to the output limit of the
+to end and kills what still runs after the termination grace. The JVM starts processes with `ProcessBuilder`; Linux and
+macOS use `posix_spawn` and give every child its own process group, and Windows uses `CreateProcessW`, hands the child
+only its pipes and puts it into a Job Object, so that ending it ends its tree. `run` keeps the output up to the output limit of the
 command and ends a process that writes more. Events on the topic `knot.process` and the meters carry the program name
 only, never arguments, variables or output.
 
@@ -294,8 +306,8 @@ records after that, such as the end of the shutdown, go nowhere.
 ```kotlin
 Host.detect(HostProbes.chromeOnAndroid).isMobile            // true
 val sink = RecordingFailureSink()
-val runtime = RecordingShutdownRuntime()                    // JVM: records hooks, timers, exits and halts
-shutdown.install(runtime).exit()                            // throws ProcessExit instead of ending the JVM
+val runtime = RecordingShutdownRuntime()                    // JVM and native: records hooks, timers, exits and halts
+shutdown.install(runtime).exit()                            // throws ProcessExit instead of ending the process
 val launcher = ScriptedLauncher()
 launcher.on("git", "status", result = TestProcessResults.exited(output = "clean"))
 launcher.commands                                           // every command it was asked to run
@@ -317,7 +329,7 @@ records carry text of callers and the messages of failures only as fields, the m
 ```
 
 It needs JDK 25 and network access: besides compilation with warnings as errors, Detekt over main and test sources, the
-tests on the JVM and under Node.js, the process tests of the shutdown and of the launcher and coverage, it runs Trivy, the standards audit
+tests on the JVM, on the native target of the host and under Node.js, the process tests of the shutdown and of the launcher and coverage, it runs Trivy, the standards audit
 and the Kreate assurance gate. [AGENTS.md](AGENTS.md) holds the rules every change follows and
 [CONTRIBUTING.md](CONTRIBUTING.md) how a change gets in.
 

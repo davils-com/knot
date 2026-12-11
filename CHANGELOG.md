@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Kotlin/Native.** Every module is built for `linuxX64`, `macosArm64` and `mingwX64` next to `jvm` and, except
+  `knot-process`, `wasmJs`, and is published with a klib of every native target.
+- **The process hooks of `knot-shutdown` and `knot-failure` on Kotlin/Native.** The `process` package,
+  `installUncaughtHandler` and `exitThrough` move to the source set the JVM shares with Kotlin/Native. There the
+  shutdown hook runs on `SIGTERM`, `SIGINT` and `SIGHUP`, through a self-pipe whose signal handler only writes one
+  byte for a watcher thread, and on Windows on the console events; the process ends with 128 plus the number of the
+  signal, as on the JVM. A signal the process ignored stays ignored, and the previous handlers come back when the
+  last hook is removed. The unhandled exception hook of Kotlin/Native carries the handler of uncaught exceptions, a
+  worker per scheduled action the watchdog, and `halt` calls `_exit`. A plain return from `main` runs no hook.
+- **`ShutdownRuntime.Platform`**, the runtime of the real process on the JVM and on Kotlin/Native, and
+  **`UncaughtHandler`**, the platform-neutral handler of uncaught exceptions that takes the origin, such as the name
+  of a thread, and the exception.
+- **Native host detection in `knot-platform`.** `HostRuntime.Native`, `DetectionSource.NativePlatform`, which is
+  authoritative, and `isNative`, `nativeOsFamily` and `nativeArchitecture` of `HostProbe` and its builder: on
+  Kotlin/Native `Host.current` reads the system, the architecture and the process id from the platform of
+  Kotlin/Native. `HostProbes` of `knot-testing` gains `nativeOnLinux`, `nativeOnMac` and `nativeOnWindows`.
 - **`knot-process`: the child processes of an application.** `processLauncher(scope, dispatcher) { }` creates a
   `ProcessLauncher` that runs a `Command` declared with `command(executable) { }`: its arguments, working directory,
   environment, input, timeout and output limit. `run` returns a `ProcessResult` of `Exited`, `TimedOut`,
@@ -19,15 +35,56 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   cancelled scope and `terminate` end the process together with its descendants, killing what still runs after the
   termination grace. Events on the topic `knot.process` and the meters `knot.process.runs`,
   `knot.process.duration`, `knot.process.running` and `knot.process.rejected_events` carry the name of the launcher
-  and the program only. It is a JVM module and starts processes with `ProcessBuilder`.
-- **`ScriptedLauncher` and `TestProcessResults` in `knot-testing`, on the JVM.** A `ProcessLauncher` that answers commands with
-  scripted results by program and leading arguments and records every command, for tests of code that runs
+  and the program only. It starts processes on the JVM with `ProcessBuilder`, on Linux and macOS with `posix_spawn`
+  and on Windows with `CreateProcessW` and a Job Object; it has no Wasm target, because a browser has no child
   processes.
+- **`ScriptedLauncher` and `TestProcessResults` in `knot-testing`, on the JVM and Kotlin/Native.** A
+  `ProcessLauncher` that answers commands with scripted results by program and leading arguments and records every
+  command, for tests of code that runs processes. `RecordingShutdownRuntime`, `ProcessExit` and `ProcessHalt` are
+  available on Kotlin/Native as well.
 
 ### Changed
 
+- **Breaking: `ShutdownRuntime` no longer names `Thread`.** `uncaughtHandler` and `installUncaughtHandler` use an
+  `UncaughtHandler` instead of a `Thread.UncaughtExceptionHandler`, `reportUncaught` takes the origin as a `String`
+  instead of a `Thread`, and `RecordingShutdownRuntime.crash` takes the origin as well. The default runtime of
+  `install`, `processShutdowns`, `installUncaughtHandler` and `exitThrough` is `ShutdownRuntime.Platform`.
+- **Breaking: `metricExporter` of `knot-shutdown` takes the `MetricExporter` of `kollect-otlp`.** kollect 3.0.0 moved
+  the OTLP exporter out of `kollect-core`; `knot-shutdown` depends on `com.davils:kollect-otlp` and its Java module
+  requires `com.davils.kollect.otlp` transitively.
+- **`FatalErrorPolicy.Exit` matches the fatal errors of its platform** by default: `VirtualMachineError` on the JVM and
+  `OutOfMemoryError` on Kotlin/Native, where an unhandled exception always ends the process.
+- **`HostRuntime.isWasm` names the web runtimes**, so it is `false` for `Native` as for `Jvm`.
+- **Knot builds on Kore 3.4.1, konfetti 2.1.1 and kollect 3.0.0**, with Kotlin 2.5.0 at language version 2.5 and API
+  version 2.4, so it runs with Kotlin 2.4 or newer, with Gradle 9.9.4 and Kreate 5.10.0, and runs the pipeline of
+  kotlin-workflow 2.0.3, which also runs the tests of `macosArm64` on macOS. The entries of the version catalog are
+  grouped after the layout of Kore.
 - **`knot-process` depends on `kotlinx-io-bytestring` 0.9.3** for the input and the output of processes; no other
   module does.
+
+### Deprecated
+
+- **`ShutdownRuntime.Jvm`**, now an extension of the companion on the JVM; use `ShutdownRuntime.Platform`.
+
+### Fixed
+
+- **A process installation arms its watchdog before the state of the shutdown says that it started**, so a caller
+  that waits for `ShutdownState.ShuttingDown` always finds the watchdog armed.
+
+### Migration
+
+| 3.0 | 4.0 |
+|---|---|
+| `ShutdownRuntime.Jvm` | `ShutdownRuntime.Platform` |
+| `Thread.UncaughtExceptionHandler { thread, cause -> }` for a `ShutdownRuntime` | `UncaughtHandler { origin, cause -> }` |
+| `runtime.reportUncaught(thread, cause)` | `runtime.reportUncaught(thread.name, cause)` |
+| `RecordingShutdownRuntime.crash(cause, thread)` | `RecordingShutdownRuntime.crash(cause, origin)` |
+| `import com.davils.kollect.core.export.MetricExporter` | `import com.davils.kollect.otlp.export.MetricExporter`, with `com.davils:kollect-otlp` |
+| `HostRuntime.isWasm` to tell "not the JVM" | `runtime != HostRuntime.Jvm && runtime != HostRuntime.Native`, or `isWasm` for the web runtimes |
+| `knot-process` as a JVM artifact `com.davils:knot-process` | `com.davils:knot-process` in `commonMain`, or `com.davils:knot-process-jvm` from Maven |
+
+A Java caller that read `ShutdownRuntime.Companion.getJvm()` calls `JvmRuntimesKt.getJvm(ShutdownRuntime.Companion)`
+until it moves to `ShutdownRuntime.Companion.getPlatform()`; the binary signature of the accessor changed.
 
 ## 3.0.0 - 2026-12-06
 
