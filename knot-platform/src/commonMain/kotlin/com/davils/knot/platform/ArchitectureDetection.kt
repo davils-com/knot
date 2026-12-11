@@ -72,7 +72,7 @@ private val architectureSources: List<Pair<DetectionSource, (HostProbe) -> HostA
 )
 
 internal fun architectureOf(probe: HostProbe): Detected<HostArchitecture> {
-    val detected = architectureSources.firstNotNullOfOrNull { (source, read) ->
+    val detected = architectureSources.firstNotNullOfOrNull { [source, read] ->
         read(probe)?.let { architecture -> Detected(architecture, source) }
     }
     return detected ?: Detected(HostArchitecture.Unknown, DetectionSource.None)
@@ -92,5 +92,5 @@ private fun clientHintArchitecture(probe: HostProbe): HostArchitecture? {
 
 private fun userAgentArchitecture(reported: String): HostArchitecture? {
     val agent = comparableName(reported, maxLength = PlatformLimits.MAX_USER_AGENT_LENGTH) ?: return null
-    return userAgentTokens.firstOrNull { (token, _) -> token in agent }?.second
+    return userAgentTokens.firstOrNull { [token, _] -> token in agent }?.second
 }

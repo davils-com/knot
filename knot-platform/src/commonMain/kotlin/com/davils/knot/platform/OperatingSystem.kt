@@ -109,7 +109,7 @@ public enum class OperatingSystem(public val identifier: String, public val isUn
          */
         public fun resolve(osName: String): OperatingSystem? {
             val name = comparableName(osName) ?: return null
-            val prefixed = namePrefixes.firstOrNull { (prefix, _) -> name.startsWith(prefix) }?.second
+            val prefixed = namePrefixes.firstOrNull { [prefix, _] -> name.startsWith(prefix) }?.second
             return exactNames[name] ?: prefixed
         }
 

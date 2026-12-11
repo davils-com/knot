@@ -148,7 +148,7 @@ class HostTest : FunSpec({
                 "android" to HostSystem.Android,
             )
 
-            reported.forEach { (platform, system) ->
+            reported.forEach { [platform, system] ->
                 val host = detect {
                     nodeVersion = NODE_VERSION
                     processPlatform = platform
@@ -191,7 +191,7 @@ class HostTest : FunSpec({
                 "FreeBSD" to HostSystem.FreeBsd,
             )
 
-            hinted.forEach { (platform, system) ->
+            hinted.forEach { [platform, system] ->
                 detect { clientHintsPlatform = platform }.system shouldBe system
             }
         }
@@ -219,7 +219,7 @@ class HostTest : FunSpec({
                 FIREFOX_FREEBSD to HostSystem.FreeBsd,
             )
 
-            agents.forEach { (agent, system) -> detect { userAgent = agent }.system shouldBe system }
+            agents.forEach { [agent, system] -> detect { userAgent = agent }.system shouldBe system }
         }
 
         test("is unknown when no source names a known system") {
@@ -266,7 +266,7 @@ class HostTest : FunSpec({
                 Pair(first = "arm", second = "32") to HostArchitecture.Arm32,
             )
 
-            hinted.forEach { (hints, architecture) ->
+            hinted.forEach { [hints, architecture] ->
                 val host = detect {
                     clientHintsArchitecture = hints.first
                     clientHintsBitness = hints.second
@@ -296,7 +296,7 @@ class HostTest : FunSpec({
                 "Mozilla/5.0 (X11; Linux i686)" to HostArchitecture.X86,
             )
 
-            agents.forEach { (agent, architecture) ->
+            agents.forEach { [agent, architecture] ->
                 detect { userAgent = agent }.architecture shouldBe architecture
             }
         }

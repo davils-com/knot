@@ -22,11 +22,11 @@ internal class DependencyCycles(nodes: Collection<GraphNode>) {
     private val byName: Map<ShutdownTaskName, GraphNode> = nodes.associateBy { node -> node.name }
 
     fun members(): Set<ShutdownTaskName> {
-        var pending = byName.mapValues { (_, node) -> blockersOf(node) }
+        var pending = byName.mapValues { [_, node] -> blockersOf(node) }
         var ready = readyOf(pending)
         while (ready.isNotEmpty()) {
             val rest = pending - ready
-            pending = rest.mapValues { (_, blockers) -> blockers - ready }
+            pending = rest.mapValues { [_, blockers] -> blockers - ready }
             ready = readyOf(pending)
         }
         return pending.keys

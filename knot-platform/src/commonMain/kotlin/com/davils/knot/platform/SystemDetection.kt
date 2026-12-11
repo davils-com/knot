@@ -65,7 +65,7 @@ private val systemSources: List<Pair<DetectionSource, (HostProbe) -> HostSystem?
 )
 
 internal fun systemOf(probe: HostProbe): Detected<HostSystem> {
-    val detected = systemSources.firstNotNullOfOrNull { (source, read) ->
+    val detected = systemSources.firstNotNullOfOrNull { [source, read] ->
         read(probe)?.let { system -> Detected(system, source) }
     }
     return detected ?: Detected(HostSystem.Unknown, DetectionSource.None)
@@ -73,7 +73,7 @@ internal fun systemOf(probe: HostProbe): Detected<HostSystem> {
 
 internal fun reportedSystem(reported: String): HostSystem? {
     val name = comparableName(reported) ?: return null
-    return reportedPrefixes.firstOrNull { (prefix, _) -> name.startsWith(prefix) }?.second
+    return reportedPrefixes.firstOrNull { [prefix, _] -> name.startsWith(prefix) }?.second
 }
 
 private fun clientHintSystem(reported: String): HostSystem? {
@@ -83,5 +83,5 @@ private fun clientHintSystem(reported: String): HostSystem? {
 
 private fun userAgentSystem(reported: String): HostSystem? {
     val agent = comparableName(reported, maxLength = PlatformLimits.MAX_USER_AGENT_LENGTH) ?: return null
-    return userAgentTokens.firstOrNull { (token, _) -> token in agent }?.second
+    return userAgentTokens.firstOrNull { [token, _] -> token in agent }?.second
 }

@@ -31,7 +31,7 @@ private val runtimeChecks: List<Pair<(HostProbe) -> Boolean, HostRuntime>> = lis
 )
 
 internal fun runtimeOf(probe: HostProbe): HostRuntime =
-    runtimeChecks.firstOrNull { (check, _) -> check(probe) }?.second ?: HostRuntime.UnknownWasm
+    runtimeChecks.firstOrNull { [check, _] -> check(probe) }?.second ?: HostRuntime.UnknownWasm
 
 internal fun runtimeVersionOf(probe: HostProbe, runtime: HostRuntime): String? {
     val reported = when (runtime) {

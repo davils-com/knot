@@ -36,7 +36,7 @@ class ArchitectureTest : FunSpec({
             "aarch_64" to Architecture.Arm64,
             "arm64" to Architecture.Arm64,
             " AMD64 " to Architecture.X64,
-        ).forEach { (reported, expected) ->
+        ).forEach { [reported, expected] ->
             test("'$reported' is ${expected.identifier}") {
                 Architecture.resolve(reported) shouldBe expected
             }

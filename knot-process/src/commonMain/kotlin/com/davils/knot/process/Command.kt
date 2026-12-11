@@ -165,8 +165,8 @@ public class Command internal constructor(executable: String, builder: CommandBu
         if (hasTooManyArguments) {
             fail(::arguments, TOO_MANY_ARGUMENTS_MESSAGE, ProcessViolationCodes.TOO_MANY_ARGUMENTS)
         }
-        val invalid = arguments.withIndex().filter { (_, argument) -> !isValidArgument(argument) }
-        each(::arguments, invalid.associate { (index, _) -> index.toString() to index }) {
+        val invalid = arguments.withIndex().filter { [_, argument] -> !isValidArgument(argument) }
+        each(::arguments, invalid.associate { [index, _] -> index.toString() to index }) {
             fail(ARGUMENT_MESSAGE, ProcessViolationCodes.INVALID_ARGUMENT)
         }
         val length = arguments.sumOf { argument -> argument.length.toLong() }

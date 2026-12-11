@@ -70,7 +70,7 @@ internal class JsonRenderer(private val options: RenderOptions) : CrashReportRen
     )
 
     private fun objectOf(fields: List<Pair<String, String>>): String =
-        fields.joinToString(prefix = "{", postfix = "}", separator = ",") { (key, value) -> "${string(key)}:$value" }
+        fields.joinToString(prefix = "{", postfix = "}", separator = ",") { [key, value] -> "${string(key)}:$value" }
 
     private fun arrayOf(values: List<String>): String = values.joinToString(
         prefix = "[",

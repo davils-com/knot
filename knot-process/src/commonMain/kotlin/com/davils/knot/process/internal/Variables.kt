@@ -34,7 +34,7 @@ private fun readVariables(environment: Environment): Map<String, String>? {
 }
 
 private fun isPassable(variable: Pair<String, String>): Boolean {
-    val (name, value) = variable
+    val [name, value] = variable
     val isBounded = name.isNotEmpty() && name.length + value.length <= ProcessLimits.MAX_VARIABLE_LENGTH
     val isClean = !hasNul(name) && !hasNul(value) && ASSIGNMENT !in name
     return isBounded && isClean

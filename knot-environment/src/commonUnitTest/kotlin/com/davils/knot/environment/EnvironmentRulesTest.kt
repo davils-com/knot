@@ -318,7 +318,7 @@ class EnvironmentRulesTest : FunSpec({
             violationsOf {
                 repeat(EnvironmentLimits.MAX_RULES + 1) { index -> require("V$index") }
                 filter { include(HOME) }
-            }.filter { (_, code) -> code == EnvironmentViolationCodes.TOO_MANY_RULES } shouldBe
+            }.filter { [_, code] -> code == EnvironmentViolationCodes.TOO_MANY_RULES } shouldBe
                 listOf("aliases" to EnvironmentViolationCodes.TOO_MANY_RULES)
         }
 

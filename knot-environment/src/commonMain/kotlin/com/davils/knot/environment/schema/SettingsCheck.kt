@@ -50,7 +50,7 @@ internal class SettingsCheck(
         }
         schema.settings.forEach { setting -> read(setting) }
         if (schema.isStrict) unknownNames().forEach { name -> problems[name] = UNKNOWN to UNKNOWN_MESSAGE }
-        each(::settings, problems) { (code, message) -> fail(message, code) }
+        each(::settings, problems) { [code, message] -> fail(message, code) }
     }
 
     private fun <T : Any> read(setting: Setting<T>) {

@@ -174,7 +174,7 @@ public class EnvironmentBuilder internal constructor(private val base: Environme
      * @since 1.0.0
      */
     public fun variables(variables: Map<String, String>) {
-        variables.forEach { (name, value) -> variable(name, value) }
+        variables.forEach { [name, value] -> variable(name, value) }
     }
 
     /**
@@ -219,7 +219,7 @@ public class EnvironmentBuilder internal constructor(private val base: Environme
      * @since 1.0.0
      */
     public fun defaults(defaults: Map<String, String>) {
-        defaults.forEach { (name, value) -> default(name, value) }
+        defaults.forEach { [name, value] -> default(name, value) }
     }
 
     /**

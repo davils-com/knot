@@ -176,7 +176,7 @@ class ShutdownValidationTest : FunSpec({
                         action {}
                     }
                 }
-            }.map { (path, _) -> path } shouldContainExactlyInAnyOrder listOf(
+            }.map { [path, _] -> path } shouldContainExactlyInAnyOrder listOf(
                 TASK_PATH,
                 """tasks["other"]""",
                 """tasks["waiting"]""",

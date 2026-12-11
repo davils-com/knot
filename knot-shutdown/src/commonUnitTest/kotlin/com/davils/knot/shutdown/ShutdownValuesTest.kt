@@ -122,7 +122,7 @@ class ShutdownValuesTest : FunSpec({
                 TaskOutcome.Abandoned(1.seconds) to TaskOutcome.Abandoned(2.seconds),
             )
 
-            outcomes.forEach { (one, other) ->
+            outcomes.forEach { [one, other] ->
                 one shouldBe one
                 one.hashCode() shouldNotBe other.hashCode()
                 one shouldNotBe other

@@ -58,7 +58,7 @@ public class RecordingShutdownRuntime : ShutdownRuntime {
      *
      * @since 1.0.0
      */
-    public val timerDelays: List<Duration> get() = lock.locked { timers.values.map { (delay, _) -> delay } }
+    public val timerDelays: List<Duration> get() = lock.locked { timers.values.map { [delay, _] -> delay } }
 
     /**
      * The codes of every call of [exit].
@@ -179,7 +179,7 @@ public class RecordingShutdownRuntime : ShutdownRuntime {
      * @since 1.0.0
      */
     public fun fireTimers() {
-        val firing = lock.locked { timers.values.map { (_, action) -> action } }
+        val firing = lock.locked { timers.values.map { [_, action] -> action } }
         firing.forEach { action -> action() }
     }
 

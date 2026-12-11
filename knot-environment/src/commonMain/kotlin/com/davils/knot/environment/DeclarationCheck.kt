@@ -78,7 +78,7 @@ internal class DeclarationCheck(private val declarations: Declarations) {
     }
 
     private fun ValidationScope.checkDotenv() {
-        val (tooLong, unreadable) = declarations.dotenvProblems.partition { problem -> problem.isTooLong }
+        val [tooLong, unreadable] = declarations.dotenvProblems.partition { problem -> problem.isTooLong }
         tooLong.forEach { problem -> fail(::layers, problem.reason, EnvironmentViolationCodes.TOO_LONG) }
         unreadable.forEach { (val line, val reason) ->
             fail(::layers, "line $line $reason", EnvironmentViolationCodes.INVALID_DOTENV)
@@ -98,8 +98,8 @@ internal class DeclarationCheck(private val declarations: Declarations) {
     private fun ValidationScope.checkRemovals() {
         val valid = validNames(::removals, changes.removals)
         failDuplicates(::removals, valid)
-        val overridden = changes.variables.map { (name, _) -> fold(name) }.toSet()
-        val defaulted = changes.defaults.map { (name, _) -> fold(name) }.toSet()
+        val overridden = changes.variables.map { [name, _] -> fold(name) }.toSet()
+        val defaulted = changes.defaults.map { [name, _] -> fold(name) }.toSet()
         val conflicts = valid.mapNotNull { name ->
             conflictOf(
                 name,
@@ -116,11 +116,11 @@ internal class DeclarationCheck(private val declarations: Declarations) {
     }
 
     private fun ValidationScope.checkAliases() {
-        val names = validNames(::aliases, rules.aliases.map { (name, _) -> name })
+        val names = validNames(::aliases, rules.aliases.map { [name, _] -> name })
         failDuplicates(::aliases, names)
-        val valid = rules.aliases.filter { (name, _) -> name in names }
-        valid.forEach { (_, fallbacks) -> validNames(::aliases, fallbacks) }
-        val refusals = valid.mapNotNull { (name, fallbacks) ->
+        val valid = rules.aliases.filter { [name, _] -> name in names }
+        valid.forEach { [_, fallbacks] -> validNames(::aliases, fallbacks) }
+        val refusals = valid.mapNotNull { [name, fallbacks] ->
             aliasRefusal(
                 name,
                 fallbacks,
@@ -143,11 +143,11 @@ internal class DeclarationCheck(private val declarations: Declarations) {
     }
 
     private fun ValidationScope.checkedValues(property: KProperty<*>, pairs: List<Pair<String, String>>): List<String> {
-        val valid = validNames(property, pairs.map { (name, _) -> name })
+        val valid = validNames(property, pairs.map { [name, _] -> name })
         val validSet = valid.toSet()
         val refusals = pairs
-            .filter { (name, _) -> name in validSet }
-            .mapNotNull { (name, value) -> valueRefusal(value)?.let { refusal -> name to refusal } }
+            .filter { [name, _] -> name in validSet }
+            .mapNotNull { [name, value] -> valueRefusal(value)?.let { refusal -> name to refusal } }
         each(property, refusals.toMap()) { refusal -> fail(refusal.message, refusal.code) }
         return valid
     }
@@ -157,7 +157,7 @@ internal class DeclarationCheck(private val declarations: Declarations) {
         names.forEach { name ->
             val refusal = refusalOf(name)
             if (refusal == null) valid += name
-            refusal?.let { (message, code) -> fail(property, message, code) }
+            refusal?.let { [message, code] -> fail(property, message, code) }
         }
         return valid
     }

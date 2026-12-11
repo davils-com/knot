@@ -37,7 +37,7 @@ class RecordingRuntime(private val removal: () -> Unit = {}) : ShutdownRuntime {
 
     val hookNames: Set<String> get() = lock.locked { hooks.keys.toSet() }
     val timerNames: Set<String> get() = lock.locked { timers.keys.toSet() }
-    val timerDelays: List<Duration> get() = lock.locked { timers.values.map { (delay, _) -> delay } }
+    val timerDelays: List<Duration> get() = lock.locked { timers.values.map { [delay, _] -> delay } }
     val reported: MutableList<Throwable> = mutableListOf()
     val ends: List<ProcessEnd> get() = lock.locked { ended.toList() }
 
@@ -73,7 +73,7 @@ class RecordingRuntime(private val removal: () -> Unit = {}) : ShutdownRuntime {
     }
 
     fun fireTimers() {
-        val firing = lock.locked { timers.values.map { (_, action) -> action } }
+        val firing = lock.locked { timers.values.map { [_, action] -> action } }
         firing.forEach { action -> action() }
     }
 

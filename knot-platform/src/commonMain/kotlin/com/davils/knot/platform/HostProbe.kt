@@ -271,10 +271,10 @@ public class HostProbe internal constructor(builder: HostProbeBuilder) {
      * @since 1.0.0
      */
     override fun toString(): String {
-        val shownTexts = textNames.zip(texts).mapNotNull { (name, value) ->
+        val shownTexts = textNames.zip(texts).mapNotNull { [name, value] ->
             value?.let { text -> "$name=${SafeText.quoted(text)}" }
         }
-        val shownFlags = flagNames.zip(flags).mapNotNull { (name, value) ->
+        val shownFlags = flagNames.zip(flags).mapNotNull { [name, value] ->
             value?.takeIf { flag -> flag || name == MOBILE_NAME }?.let { flag -> "$name=$flag" }
         }
         val shownProcess = listOfNotNull(processId?.let { id -> "processId=$id" })

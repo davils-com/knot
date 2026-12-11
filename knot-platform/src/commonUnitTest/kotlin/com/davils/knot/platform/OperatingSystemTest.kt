@@ -42,7 +42,7 @@ class OperatingSystemTest : FunSpec({
             "  LINUX  " to OperatingSystem.Linux,
             "wasm" to OperatingSystem.Wasm,
             " WASM " to OperatingSystem.Wasm,
-        ).forEach { (reported, expected) ->
+        ).forEach { [reported, expected] ->
             test("'$reported' is ${expected.identifier}") {
                 OperatingSystem.resolve(reported) shouldBe expected
             }

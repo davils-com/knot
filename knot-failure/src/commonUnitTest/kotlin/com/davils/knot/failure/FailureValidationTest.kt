@@ -81,7 +81,7 @@ class FailureValidationTest : FunSpec({
                 sink("x".repeat(FailureLimits.MAX_SINK_NAME_LENGTH + 1), RecordingSink())
                 sink("tab\tname", RecordingSink())
             }
-        }.map { (_, code) -> code } shouldBe List(2) { FailureViolationCodes.INVALID_SINK_NAME }
+        }.map { [_, code] -> code } shouldBe List(2) { FailureViolationCodes.INVALID_SINK_NAME }
     }
 
     test("shows its declaration") {

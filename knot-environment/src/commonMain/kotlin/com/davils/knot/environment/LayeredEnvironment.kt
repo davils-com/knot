@@ -152,10 +152,10 @@ public class LayeredEnvironment internal constructor(private val declarations: D
 
     private fun unscopedNames(): Set<String> {
         val collected = LinkedHashMap<String, String>()
-        val declared = declarations.changes.variables.map { (name, _) -> name }
+        val declared = declarations.changes.variables.map { [name, _] -> name }
         val layered = layers.flatMap { layer -> layer.names }
-        val defaulted = declarations.changes.defaults.map { (name, _) -> name }
-        val aliased = declarations.rules.aliases.map { (name, _) -> name }
+        val defaulted = declarations.changes.defaults.map { [name, _] -> name }
+        val aliased = declarations.rules.aliases.map { [name, _] -> name }
         val candidates = buildList {
             addAll(declared)
             addAll(layered)
@@ -177,7 +177,7 @@ public class LayeredEnvironment internal constructor(private val declarations: D
 
     private fun <V> keyed(pairs: List<Pair<String, V>>): Map<String, V> {
         val keyed = LinkedHashMap<String, V>()
-        pairs.forEach { (name, value) ->
+        pairs.forEach { [name, value] ->
             val key = keyOf(name)
             if (key !in keyed) keyed[key] = value
         }

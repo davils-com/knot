@@ -49,9 +49,9 @@ internal class StormGuard(private val storm: FailureStormConfiguration) {
     }
 
     private fun makeRoom(at: Instant) {
-        windows.entries.removeAll { (_, window) -> !isOpen(window, at) && window.suppressed == 0 }
+        windows.entries.removeAll { [_, window] -> !isOpen(window, at) && window.suppressed == 0 }
         if (windows.size < FailureLimits.MAX_TRACKED_FINGERPRINTS) return
-        val uncounted = windows.entries.firstOrNull { (_, window) -> window.suppressed == 0 }
+        val uncounted = windows.entries.firstOrNull { [_, window] -> window.suppressed == 0 }
         val evicted = uncounted ?: windows.entries.first()
         windows.remove(evicted.key)
     }

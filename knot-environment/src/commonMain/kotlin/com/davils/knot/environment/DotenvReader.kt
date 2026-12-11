@@ -84,7 +84,7 @@ internal class DotenvReader(private val lines: List<String>) {
             NO_NAME_REASON to name.isEmpty(),
             SPACED_NAME_REASON to name.any(Char::isWhitespace),
         )
-        return problems.firstOrNull { (_, isProblem) -> isProblem }?.first
+        return problems.firstOrNull { [_, isProblem] -> isProblem }?.first
     }
 
     private fun valueOf(number: Int, raw: String): String? {
