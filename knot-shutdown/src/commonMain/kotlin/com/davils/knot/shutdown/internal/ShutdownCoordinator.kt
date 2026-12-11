@@ -71,9 +71,10 @@ internal class ShutdownCoordinator(
     private fun start(reason: ShutdownReason) {
         if (!started.compareAndSet(expectedValue = false, newValue = true)) return
         val tasks = registry.seal()
-        mutableState.value = ShutdownState.ShuttingDown(reason, ShutdownPhase.entries.first())
         val listening = guard.locked { observers.toList() }
-        val resources = RunResources(parent = scope.coroutineContext[Job], armed = listening.mapNotNull { it(reason) })
+        val armed = listening.mapNotNull { observer -> observer(reason) }
+        mutableState.value = ShutdownState.ShuttingDown(reason, ShutdownPhase.entries.first())
+        val resources = RunResources(parent = scope.coroutineContext[Job], armed = armed)
         val coordinator = CoroutineScope(scope.coroutineContext + resources.coordinator + CoroutineName(COORDINATOR))
         val workers = CoroutineScope(scope.coroutineContext + resources.workers + CoroutineName(WORKERS))
         val sequence = ShutdownSequence(configuration, telemetry, workers) { running, phase ->
