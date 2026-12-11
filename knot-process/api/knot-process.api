@@ -19,12 +19,10 @@ public final class com/davils/knot/process/CommandBuilder : com/davils/kore/core
 	public final fun argument (Ljava/lang/String;)V
 	public final fun arguments (Ljava/lang/Iterable;)V
 	public final fun arguments ([Ljava/lang/String;)V
-	protected fun assemble ()Lcom/davils/knot/process/Command;
 	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
 	public final fun getEnvironment ()Lcom/davils/knot/environment/Environment;
 	public final fun getInput ()Lkotlinx/io/bytestring/ByteString;
 	public final fun getOutputLimit ()I
-	protected fun getSubject ()Ljava/lang/String;
 	public final fun getTimeout-UwyO8pc ()J
 	public final fun getWorkingDirectory ()Ljava/lang/String;
 	public final fun setEnvironment (Lcom/davils/knot/environment/Environment;)V
@@ -69,7 +67,7 @@ public final class com/davils/knot/process/ProcessEvent$Started : com/davils/kno
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface com/davils/knot/process/ProcessLauncher {
+public abstract interface class com/davils/knot/process/ProcessLauncher {
 	public abstract fun run (Lcom/davils/knot/process/Command;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun start (Lcom/davils/knot/process/Command;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
@@ -77,12 +75,10 @@ public abstract interface com/davils/knot/process/ProcessLauncher {
 public final class com/davils/knot/process/ProcessLauncherBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
 	public static final field Companion Lcom/davils/knot/process/ProcessLauncherBuilder$Companion;
 	public static final field DEFAULT_NAME Ljava/lang/String;
-	protected fun assemble ()Lcom/davils/knot/process/ProcessLauncherConfiguration;
 	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
 	public final fun getEvents ()Lcom/davils/konfetti/core/EventBus;
 	public final fun getMeters ()Lcom/davils/kollect/core/MeterRegistry;
 	public final fun getName ()Ljava/lang/String;
-	protected fun getSubject ()Ljava/lang/String;
 	public final fun getTerminationGrace-UwyO8pc ()J
 	public final fun getTimeSource ()Lkotlin/time/TimeSource$WithComparableMarks;
 	public final fun setEvents (Lcom/davils/konfetti/core/EventBus;)V
@@ -133,7 +129,6 @@ public final class com/davils/knot/process/ProcessOutcome : java/lang/Enum {
 }
 
 public final class com/davils/knot/process/ProcessOutput {
-	public static final field HASH_FACTOR I
 	public fun <init> (Lcom/davils/knot/process/ProcessStream;Lkotlinx/io/bytestring/ByteString;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBytes ()Lkotlinx/io/bytestring/ByteString;
@@ -142,7 +137,7 @@ public final class com/davils/knot/process/ProcessOutput {
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface com/davils/knot/process/ProcessResult {
+public abstract interface class com/davils/knot/process/ProcessResult {
 	public static final field Companion Lcom/davils/knot/process/ProcessResult$Companion;
 	public static final field SUCCESS_EXIT_CODE I
 	public abstract fun getElapsed-UwyO8pc ()J
@@ -219,7 +214,7 @@ public final class com/davils/knot/process/ProcessesKt {
 	public static synthetic fun processLauncher$default (Lkotlinx/coroutines/CoroutineScope;Lkotlinx/coroutines/CoroutineDispatcher;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/knot/process/ProcessLauncher;
 }
 
-public abstract interface com/davils/knot/process/RunningProcess {
+public abstract interface class com/davils/knot/process/RunningProcess {
 	public abstract fun await (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getCommand ()Lcom/davils/knot/process/Command;
 	public abstract fun getOutput ()Lkotlinx/coroutines/flow/Flow;

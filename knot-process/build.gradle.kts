@@ -15,26 +15,26 @@
  */
 
 plugins {
-    id("knot.jvm-library")
+    id("knot.host-library")
 }
 
 kreate {
     project {
         description = "The child processes of a Davils application: commands without a shell, bounded output, " +
-            "timeouts that end the whole process tree, events and meters, for the JVM."
+            "timeouts that end the whole process tree, events and meters, for the JVM and Kotlin/Native."
     }
 }
 
 dependencies {
-    api(libs.kore.core)
-    api(project(":knot-environment"))
-    api(libs.konfetti.core)
-    api(libs.kollect.core)
-    api(libs.kotlinx.coroutines.core)
-    api(libs.kotlinx.io.bytestring)
+    commonMainApi(libs.kore.core)
+    commonMainApi(project(":knot-environment"))
+    commonMainApi(libs.konfetti.core)
+    commonMainApi(libs.kollect.core)
+    commonMainApi(libs.kotlinx.coroutines.core)
+    commonMainApi(libs.kotlinx.io.bytestring)
 }
 
-val testConfigurations: Set<String> = setOf("unitTestImplementation")
+val testConfigurations: Set<String> = setOf("commonUnitTestImplementation", "nativeTestImplementation")
 
 configurations.matching { configuration -> configuration.name in testConfigurations }.configureEach {
     dependencies.add(project.dependencies.create(libs.konfetti.testing.get()))

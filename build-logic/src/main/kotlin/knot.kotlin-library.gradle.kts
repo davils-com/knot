@@ -22,6 +22,7 @@ plugins {
     id("knot.trivy")
     id("knot.assurance")
     id("knot.platform")
+    id("knot.web-platform")
     id("knot.web-tools")
     id("knot.testing")
     id("knot.detekt")
