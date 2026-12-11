@@ -35,7 +35,7 @@ check:
       - ":knot-environment:jvmJar"
       - ":knot-shutdown:jvmJar"
       - ":knot-failure:jvmJar"
-      - ":knot-process:jar"
+      - ":knot-process:jvmJar"
       - ":knot-testing:jvmJar"
     artifacts:
       - "knot-platform/build/libs/*.jar"
@@ -46,11 +46,13 @@ check:
       - "knot-testing/build/libs/*.jar"
 
 policy:
-  # The detection of the host and the process tests of the shutdown differ between operating systems, so develop,
-  # main and a tag run on Windows too.
+  # The detection of the host, the process tests of the shutdown, the signals and console events and the spawners of
+  # knot-process differ between operating systems, so develop, main and a tag run on Windows too. develop also runs
+  # on macOS, the only host whose tests reach the macosArm64 target. kotlin-workflow makes it an optional runner
+  # there, which runs only the tests of its own platform and holds nothing up.
   push-develop:
     stages: [check, snapshot]
-    os: [ubuntu-latest, windows-latest]
+    os: [ubuntu-latest, windows-latest, macos-latest]
     overrides:
       check:
         reproducible: { enabled: true }
@@ -94,6 +96,15 @@ release:
       - path: com/davils/knot-platform-wasm-js
         artifact: knot-platform-wasm-js
         task: ":knot-platform:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/knot-platform-linuxx64
+        artifact: knot-platform-linuxx64
+        task: ":knot-platform:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/knot-platform-macosarm64
+        artifact: knot-platform-macosarm64
+        task: ":knot-platform:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/knot-platform-mingwx64
+        artifact: knot-platform-mingwx64
+        task: ":knot-platform:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/knot-platform
         artifact: knot-platform
         task: ":knot-platform:publishKotlinMultiplatformPublicationToDavilsRepository"
@@ -103,6 +114,15 @@ release:
       - path: com/davils/knot-environment-wasm-js
         artifact: knot-environment-wasm-js
         task: ":knot-environment:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/knot-environment-linuxx64
+        artifact: knot-environment-linuxx64
+        task: ":knot-environment:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/knot-environment-macosarm64
+        artifact: knot-environment-macosarm64
+        task: ":knot-environment:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/knot-environment-mingwx64
+        artifact: knot-environment-mingwx64
+        task: ":knot-environment:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/knot-environment
         artifact: knot-environment
         task: ":knot-environment:publishKotlinMultiplatformPublicationToDavilsRepository"
@@ -112,6 +132,15 @@ release:
       - path: com/davils/knot-shutdown-wasm-js
         artifact: knot-shutdown-wasm-js
         task: ":knot-shutdown:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/knot-shutdown-linuxx64
+        artifact: knot-shutdown-linuxx64
+        task: ":knot-shutdown:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/knot-shutdown-macosarm64
+        artifact: knot-shutdown-macosarm64
+        task: ":knot-shutdown:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/knot-shutdown-mingwx64
+        artifact: knot-shutdown-mingwx64
+        task: ":knot-shutdown:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/knot-shutdown
         artifact: knot-shutdown
         task: ":knot-shutdown:publishKotlinMultiplatformPublicationToDavilsRepository"
@@ -121,18 +150,48 @@ release:
       - path: com/davils/knot-failure-wasm-js
         artifact: knot-failure-wasm-js
         task: ":knot-failure:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/knot-failure-linuxx64
+        artifact: knot-failure-linuxx64
+        task: ":knot-failure:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/knot-failure-macosarm64
+        artifact: knot-failure-macosarm64
+        task: ":knot-failure:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/knot-failure-mingwx64
+        artifact: knot-failure-mingwx64
+        task: ":knot-failure:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/knot-failure
         artifact: knot-failure
         task: ":knot-failure:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/knot-process-jvm
+        artifact: knot-process-jvm
+        task: ":knot-process:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/knot-process-linuxx64
+        artifact: knot-process-linuxx64
+        task: ":knot-process:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/knot-process-macosarm64
+        artifact: knot-process-macosarm64
+        task: ":knot-process:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/knot-process-mingwx64
+        artifact: knot-process-mingwx64
+        task: ":knot-process:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/knot-process
         artifact: knot-process
-        task: ":knot-process:publishMavenPublicationToDavilsRepository"
+        task: ":knot-process:publishKotlinMultiplatformPublicationToDavilsRepository"
       - path: com/davils/knot-testing-jvm
         artifact: knot-testing-jvm
         task: ":knot-testing:publishJvmPublicationToDavilsRepository"
       - path: com/davils/knot-testing-wasm-js
         artifact: knot-testing-wasm-js
         task: ":knot-testing:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/knot-testing-linuxx64
+        artifact: knot-testing-linuxx64
+        task: ":knot-testing:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/knot-testing-macosarm64
+        artifact: knot-testing-macosarm64
+        task: ":knot-testing:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/knot-testing-mingwx64
+        artifact: knot-testing-mingwx64
+        task: ":knot-testing:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/knot-testing
         artifact: knot-testing
         task: ":knot-testing:publishKotlinMultiplatformPublicationToDavilsRepository"
@@ -148,8 +207,9 @@ release:
       - "knot-shutdown/build/libs/*.jar"
       - "knot-shutdown/build/libs/*.klib"
       - "knot-failure/build/libs/*.jar"
-      - "knot-process/build/libs/*.jar"
       - "knot-failure/build/libs/*.klib"
+      - "knot-process/build/libs/*.jar"
+      - "knot-process/build/libs/*.klib"
       - "knot-testing/build/libs/*.jar"
       - "knot-testing/build/libs/*.klib"
   github-release:
