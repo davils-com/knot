@@ -14,7 +14,12 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalForeignApi::class, ExperimentalAtomicApi::class, ObsoleteWorkersApi::class, DavilsInternal::class)
+@file:OptIn(
+    ExperimentalForeignApi::class,
+    ExperimentalAtomicApi::class,
+    ObsoleteWorkersApi::class,
+    DavilsInternal::class,
+)
 
 package com.davils.knot.shutdown.process
 
@@ -49,19 +54,17 @@ private const val SLOTS: Int = 64
 private const val UNSET: Int = -1
 private const val WATCHER: String = "knot-shutdown-signals"
 
-private typealias SignalHandler = CPointer<CFunction<(Int) -> Unit>>
-
 private val writeEnd: AtomicInt = AtomicInt(UNSET)
 private val slots: CPointer<ByteVar> = nativeHeap.allocArray<ByteVar>(SLOTS)
 private val slotPointers: List<CPointer<ByteVar>> = List(SLOTS) { index ->
     slots[index] = index.toByte()
-    slots + index
+    checkNotNull(slots + index)
 }
 private val listener: AtomicReference<((Int) -> Unit)?> = AtomicReference(null)
 private val lock: Guard = guard()
-private val replaced: MutableList<Pair<Int, SignalHandler?>> = mutableListOf()
+private val replaced: MutableList<Pair<Int, CPointer<CFunction<(Int) -> Unit>>?>> = mutableListOf()
 
-private val relay: SignalHandler = staticCFunction { number: Int ->
+private val relay: CPointer<CFunction<(Int) -> Unit>> = staticCFunction { number: Int ->
     val descriptor = writeEnd.load()
     val isRelayed = descriptor != UNSET && number in 0 until SLOTS
     if (isRelayed) write(descriptor, slotPointers[number], 1.convert())
@@ -103,7 +106,7 @@ private fun watch(readEnd: Int) {
     val buffer = nativeHeap.allocArray<ByteVar>(1)
     var isOpen = true
     while (isOpen) {
-        val count = read(readEnd, buffer, 1.convert()).toLong()
+        val count = read(readEnd, buffer, 1.convert()).convert<Long>()
         if (count == 1L) listener.load()?.invoke(buffer[0].toInt())
         isOpen = count > 0L || errno == EINTR
     }

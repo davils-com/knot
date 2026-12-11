@@ -14,26 +14,32 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.knot.shutdown.process.fixture
 
 import com.davils.knot.shutdown.exit.ExitCode
 import com.davils.knot.shutdown.process.ShutdownRuntime
-import java.util.concurrent.locks.ReentrantLock
-import kotlin.concurrent.withLock
+import com.davils.knot.shutdown.process.UncaughtHandler
+import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.core.concurrency.Guard
+import com.davils.kore.core.concurrency.guard
 import kotlin.time.Duration
 
+const val CRASH_ORIGIN: String = "worker-1"
+
 class RecordingRuntime(private val removal: () -> Unit = {}) : ShutdownRuntime {
-    private val lock: ReentrantLock = ReentrantLock()
+    private val lock: Guard = guard()
     private val hooks: MutableMap<String, () -> Unit> = linkedMapOf()
     private val timers: MutableMap<String, Pair<Duration, () -> Unit>> = linkedMapOf()
     private val ended: MutableList<ProcessEnd> = mutableListOf()
-    private var handler: Thread.UncaughtExceptionHandler? = null
+    private var handler: UncaughtHandler? = null
 
-    val hookNames: Set<String> get() = lock.withLock { hooks.keys.toSet() }
-    val timerNames: Set<String> get() = lock.withLock { timers.keys.toSet() }
-    val timerDelays: List<Duration> get() = lock.withLock { timers.values.map { (delay, _) -> delay } }
+    val hookNames: Set<String> get() = lock.locked { hooks.keys.toSet() }
+    val timerNames: Set<String> get() = lock.locked { timers.keys.toSet() }
+    val timerDelays: List<Duration> get() = lock.locked { timers.values.map { (delay, _) -> delay } }
     val reported: MutableList<Throwable> = mutableListOf()
-    val ends: List<ProcessEnd> get() = lock.withLock { ended.toList() }
+    val ends: List<ProcessEnd> get() = lock.locked { ended.toList() }
 
     override fun addHook(name: String, action: () -> Unit): AutoCloseable {
         hooks[name] = action
@@ -43,19 +49,19 @@ class RecordingRuntime(private val removal: () -> Unit = {}) : ShutdownRuntime {
         }
     }
 
-    override fun uncaughtHandler(): Thread.UncaughtExceptionHandler? = handler
+    override fun uncaughtHandler(): UncaughtHandler? = handler
 
-    override fun installUncaughtHandler(handler: Thread.UncaughtExceptionHandler?) {
+    override fun installUncaughtHandler(handler: UncaughtHandler?) {
         this.handler = handler
     }
 
-    override fun reportUncaught(thread: Thread, cause: Throwable) {
+    override fun reportUncaught(origin: String, cause: Throwable) {
         reported += cause
     }
 
     override fun schedule(name: String, after: Duration, action: () -> Unit): AutoCloseable {
-        lock.withLock { timers[name] = after to action }
-        return AutoCloseable { lock.withLock { timers -= name } }
+        lock.locked { timers[name] = after to action }
+        return AutoCloseable { lock.locked { timers -= name } }
     }
 
     override fun exit(code: ExitCode): Nothing = end(ProcessEnd(code, isHalt = false))
@@ -67,23 +73,22 @@ class RecordingRuntime(private val removal: () -> Unit = {}) : ShutdownRuntime {
     }
 
     fun fireTimers() {
-        val firing = lock.withLock { timers.values.map { (_, action) -> action } }
+        val firing = lock.locked { timers.values.map { (_, action) -> action } }
         firing.forEach { action -> action() }
     }
 
     fun fire(name: String) {
-        val action = lock.withLock { timers.getValue(name).second }
+        val action = lock.locked { timers.getValue(name).second }
         action()
     }
 
     fun crash(cause: Throwable) {
-        val thread = Thread.currentThread()
-        val current = handler ?: return reportUncaught(thread, cause)
-        current.uncaughtException(thread, cause)
+        val current = handler ?: return reportUncaught(CRASH_ORIGIN, cause)
+        current.uncaught(CRASH_ORIGIN, cause)
     }
 
     private fun end(signal: ProcessEnd): Nothing {
-        lock.withLock { ended += signal }
+        lock.locked { ended += signal }
         throw signal
     }
 }

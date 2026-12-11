@@ -22,7 +22,7 @@ import com.davils.kore.core.dsl.ValidatingBuilder
 private const val SUBJECT: String = "process installation"
 
 /**
- * Declares how a shutdown is bound to the JVM, for [install].
+ * Declares how a shutdown is bound to the process, for [install].
  *
  * @since 1.0.0
  */
@@ -31,8 +31,9 @@ public class ProcessInstallationBuilder internal constructor() : ValidatingBuild
     override val subject: String get() = SUBJECT
 
     /**
-     * Whether a shutdown hook runs the shutdown when the JVM shuts down, such as on `System.exit`, at the end of
-     * `main` or on `SIGTERM`; `true` by default. The process then ends with the status the JVM chose.
+     * Whether a shutdown hook runs the shutdown when the process shuts down, such as on `System.exit` or `exit`, on
+     * `SIGTERM` and, on the JVM, at the end of `main`; `true` by default. The process then ends with the status the
+     * platform chose.
      *
      * @since 1.0.0
      */

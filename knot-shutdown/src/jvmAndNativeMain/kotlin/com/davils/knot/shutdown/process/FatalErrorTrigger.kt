@@ -24,24 +24,24 @@ internal class FatalErrorTrigger(
     private val installation: ProcessInstallation,
     private val runtime: ShutdownRuntime,
     private val policy: FatalErrorPolicy.Exit,
-    val previous: Thread.UncaughtExceptionHandler?,
-) : Thread.UncaughtExceptionHandler {
-    override fun uncaughtException(thread: Thread, cause: Throwable) {
+    val previous: UncaughtHandler?,
+) : UncaughtHandler {
+    override fun uncaught(origin: String, cause: Throwable) {
         try {
-            delegate(thread, cause)
+            delegate(origin, cause)
         } finally {
-            endIfFatal(thread, cause)
+            endIfFatal(origin, cause)
         }
     }
 
-    private fun endIfFatal(thread: Thread, cause: Throwable) {
+    private fun endIfFatal(origin: String, cause: Throwable) {
         val isFatal = isolated { policy.matching(cause) }.getOrDefault(false)
         if (!isFatal || installation.shutdown.isStarted) return
-        runBlocking { installation.exit(ShutdownReason.FatalError(cause = cause, origin = thread.name)) }
+        runBlocking { installation.exit(ShutdownReason.FatalError(cause = cause, origin = origin)) }
     }
 
-    private fun delegate(thread: Thread, cause: Throwable) {
-        val handler = previous ?: return runtime.reportUncaught(thread, cause)
-        isolated { handler.uncaughtException(thread, cause) }
+    private fun delegate(origin: String, cause: Throwable) {
+        val handler = previous ?: return runtime.reportUncaught(origin, cause)
+        isolated { handler.uncaught(origin, cause) }
     }
 }

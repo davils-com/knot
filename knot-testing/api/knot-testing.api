@@ -45,8 +45,8 @@ public final class com/davils/knot/testing/RecordingFailureSink : com/davils/kno
 public final class com/davils/knot/testing/RecordingShutdownRuntime : com/davils/knot/shutdown/process/ShutdownRuntime {
 	public fun <init> ()V
 	public fun addHook (Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Ljava/lang/AutoCloseable;
-	public final fun crash (Ljava/lang/Throwable;Ljava/lang/Thread;)V
-	public static synthetic fun crash$default (Lcom/davils/knot/testing/RecordingShutdownRuntime;Ljava/lang/Throwable;Ljava/lang/Thread;ILjava/lang/Object;)V
+	public final fun crash (Ljava/lang/Throwable;Ljava/lang/String;)V
+	public static synthetic fun crash$default (Lcom/davils/knot/testing/RecordingShutdownRuntime;Ljava/lang/Throwable;Ljava/lang/String;ILjava/lang/Object;)V
 	public fun exit-j5FA_6U (I)Ljava/lang/Void;
 	public final fun fireTimers ()V
 	public final fun getExits ()Ljava/util/List;
@@ -55,12 +55,12 @@ public final class com/davils/knot/testing/RecordingShutdownRuntime : com/davils
 	public final fun getReported ()Ljava/util/List;
 	public final fun getTimerDelays ()Ljava/util/List;
 	public fun halt-j5FA_6U (I)Ljava/lang/Void;
-	public fun installUncaughtHandler (Ljava/lang/Thread$UncaughtExceptionHandler;)V
-	public fun reportUncaught (Ljava/lang/Thread;Ljava/lang/Throwable;)V
+	public fun installUncaughtHandler (Lcom/davils/knot/shutdown/process/UncaughtHandler;)V
+	public fun reportUncaught (Ljava/lang/String;Ljava/lang/Throwable;)V
 	public final fun runHooks ()V
 	public fun schedule-8Mi8wO0 (Ljava/lang/String;JLkotlin/jvm/functions/Function0;)Ljava/lang/AutoCloseable;
 	public fun toString ()Ljava/lang/String;
-	public fun uncaughtHandler ()Ljava/lang/Thread$UncaughtExceptionHandler;
+	public fun uncaughtHandler ()Lcom/davils/knot/shutdown/process/UncaughtHandler;
 }
 
 public final class com/davils/knot/testing/ScriptedLauncher : com/davils/knot/process/ProcessLauncher {

@@ -31,9 +31,9 @@ import kotlin.concurrent.atomics.ExperimentalAtomicApi
 private const val HOOK_PREFIX: String = "knot-shutdown-"
 
 /**
- * A shutdown bound to the JVM by [install]: its shutdown hook, its fatal error trigger and its watchdog.
+ * A shutdown bound to the process by [install]: its shutdown hook, its fatal error trigger and its watchdog.
  *
- * The hook runs the shutdown with [ShutdownReason.ProcessExit] when the JVM shuts down. The trigger runs it with
+ * The hook runs the shutdown with [ShutdownReason.ProcessExit] when the process shuts down. The trigger runs it with
  * [ShutdownReason.FatalError] and ends the process when an exception that no thread handled is fatal. The watchdog
  * halts the process when the shutdown overruns its grace period by the span of its [Escalation]. An installation is
  * safe to use from every thread.
@@ -65,7 +65,7 @@ public class ProcessInstallation internal constructor(
     }
 
     /**
-     * Whether the installation is still bound to the JVM.
+     * Whether the installation is still bound to the process.
      *
      * @since 1.0.0
      */
@@ -89,9 +89,10 @@ public class ProcessInstallation internal constructor(
     }
 
     /**
-     * Unbinds the shutdown from the JVM: removes the hook and gives the handler of uncaught exceptions back, if it is
-     * still the one of this installation. The watchdog of a shutdown that started stays armed. A hook that cannot be
-     * removed, because the JVM shuts down already, is contained and logged as a warning to the logger of the shutdown.
+     * Unbinds the shutdown from the process: removes the hook and gives the handler of uncaught exceptions back, if it
+     * is still the one of this installation. The watchdog of a shutdown that started stays armed. A hook that cannot be
+     * removed, because the process shuts down already, is contained and logged as a warning to the logger of the
+     * shutdown.
      *
      * @return `true` the first time, before the shutdown started; `false` otherwise.
      * @since 1.0.0

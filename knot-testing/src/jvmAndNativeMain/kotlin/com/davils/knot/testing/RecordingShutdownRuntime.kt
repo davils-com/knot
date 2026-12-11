@@ -14,17 +14,23 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.knot.testing
 
 import com.davils.knot.shutdown.exit.ExitCode
 import com.davils.knot.shutdown.process.ShutdownRuntime
-import java.util.concurrent.locks.ReentrantLock
-import kotlin.concurrent.withLock
+import com.davils.knot.shutdown.process.UncaughtHandler
+import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.core.concurrency.Guard
+import com.davils.kore.core.concurrency.guard
 import kotlin.time.Duration
 
+private const val DEFAULT_ORIGIN: String = "main"
+
 /**
- * A [ShutdownRuntime] that records instead of touching the JVM, for tests of process installations and of handlers of
- * uncaught exceptions.
+ * A [ShutdownRuntime] that records instead of touching the process, for tests of process installations and of
+ * handlers of uncaught exceptions, on the JVM and, since 4.0.0, on Kotlin/Native.
  *
  * Hooks and timers are kept and run only by [runHooks] and [fireTimers]; [exit] and [halt] record the code and throw
  * [ProcessExit] and [ProcessHalt]. It is safe to use from every thread.
@@ -32,48 +38,48 @@ import kotlin.time.Duration
  * @since 1.0.0
  */
 public class RecordingShutdownRuntime : ShutdownRuntime {
-    private val lock: ReentrantLock = ReentrantLock()
+    private val lock: Guard = guard()
     private val hooks: MutableMap<String, () -> Unit> = linkedMapOf()
     private val timers: MutableMap<String, Pair<Duration, () -> Unit>> = linkedMapOf()
     private val exitCodes: MutableList<ExitCode> = mutableListOf()
     private val haltCodes: MutableList<ExitCode> = mutableListOf()
     private val uncaught: MutableList<Throwable> = mutableListOf()
-    private var handler: Thread.UncaughtExceptionHandler? = null
+    private var handler: UncaughtHandler? = null
 
     /**
      * The names of the hooks that are installed.
      *
      * @since 1.0.0
      */
-    public val hookNames: Set<String> get() = lock.withLock { hooks.keys.toSet() }
+    public val hookNames: Set<String> get() = lock.locked { hooks.keys.toSet() }
 
     /**
      * The delays of the timers that are scheduled.
      *
      * @since 1.0.0
      */
-    public val timerDelays: List<Duration> get() = lock.withLock { timers.values.map { (delay, _) -> delay } }
+    public val timerDelays: List<Duration> get() = lock.locked { timers.values.map { (delay, _) -> delay } }
 
     /**
      * The codes of every call of [exit].
      *
      * @since 1.0.0
      */
-    public val exits: List<ExitCode> get() = lock.withLock { exitCodes.toList() }
+    public val exits: List<ExitCode> get() = lock.locked { exitCodes.toList() }
 
     /**
      * The codes of every call of [halt].
      *
      * @since 1.0.0
      */
-    public val halts: List<ExitCode> get() = lock.withLock { haltCodes.toList() }
+    public val halts: List<ExitCode> get() = lock.locked { haltCodes.toList() }
 
     /**
      * The exceptions reported because no handler took them.
      *
      * @since 1.0.0
      */
-    public val reported: List<Throwable> get() = lock.withLock { uncaught.toList() }
+    public val reported: List<Throwable> get() = lock.locked { uncaught.toList() }
 
     /**
      * Keeps [action] under [name] until [runHooks] or the returned handle closes.
@@ -84,37 +90,37 @@ public class RecordingShutdownRuntime : ShutdownRuntime {
      * @since 1.0.0
      */
     override fun addHook(name: String, action: () -> Unit): AutoCloseable {
-        lock.withLock { hooks[name] = action }
-        return AutoCloseable { lock.withLock { hooks -= name } }
+        lock.locked { hooks[name] = action }
+        return AutoCloseable { lock.locked { hooks -= name } }
     }
 
     /**
      * Returns the handler of uncaught exceptions that is installed.
      *
      * @return the handler, or `null`.
-     * @since 1.0.0
+     * @since 4.0.0
      */
-    override fun uncaughtHandler(): Thread.UncaughtExceptionHandler? = lock.withLock { handler }
+    override fun uncaughtHandler(): UncaughtHandler? = lock.locked { handler }
 
     /**
      * Installs [handler] as the handler of uncaught exceptions.
      *
      * @param handler the handler, or `null` for none.
-     * @since 1.0.0
+     * @since 4.0.0
      */
-    override fun installUncaughtHandler(handler: Thread.UncaughtExceptionHandler?) {
-        lock.withLock { this.handler = handler }
+    override fun installUncaughtHandler(handler: UncaughtHandler?) {
+        lock.locked { this.handler = handler }
     }
 
     /**
      * Records [cause] in [reported].
      *
-     * @param thread the thread it ended.
+     * @param origin where it ended.
      * @param cause the exception.
-     * @since 1.0.0
+     * @since 4.0.0
      */
-    override fun reportUncaught(thread: Thread, cause: Throwable) {
-        lock.withLock { uncaught += cause }
+    override fun reportUncaught(origin: String, cause: Throwable) {
+        lock.locked { uncaught += cause }
     }
 
     /**
@@ -127,8 +133,8 @@ public class RecordingShutdownRuntime : ShutdownRuntime {
      * @since 1.0.0
      */
     override fun schedule(name: String, after: Duration, action: () -> Unit): AutoCloseable {
-        lock.withLock { timers[name] = after to action }
-        return AutoCloseable { lock.withLock { timers -= name } }
+        lock.locked { timers[name] = after to action }
+        return AutoCloseable { lock.locked { timers -= name } }
     }
 
     /**
@@ -140,7 +146,7 @@ public class RecordingShutdownRuntime : ShutdownRuntime {
      * @since 1.0.0
      */
     override fun exit(code: ExitCode): Nothing {
-        lock.withLock { exitCodes += code }
+        lock.locked { exitCodes += code }
         throw ProcessExit(code)
     }
 
@@ -153,17 +159,17 @@ public class RecordingShutdownRuntime : ShutdownRuntime {
      * @since 1.0.0
      */
     override fun halt(code: ExitCode): Nothing {
-        lock.withLock { haltCodes += code }
+        lock.locked { haltCodes += code }
         throw ProcessHalt(code)
     }
 
     /**
-     * Runs every hook on the calling thread, as the JVM does when it shuts down.
+     * Runs every hook on the calling thread, as the process does when it shuts down.
      *
      * @since 1.0.0
      */
     public fun runHooks() {
-        val running = lock.withLock { hooks.values.toList() }
+        val running = lock.locked { hooks.values.toList() }
         running.forEach { hook -> hook() }
     }
 
@@ -173,21 +179,21 @@ public class RecordingShutdownRuntime : ShutdownRuntime {
      * @since 1.0.0
      */
     public fun fireTimers() {
-        val firing = lock.withLock { timers.values.map { (_, action) -> action } }
+        val firing = lock.locked { timers.values.map { (_, action) -> action } }
         firing.forEach { action -> action() }
     }
 
     /**
-     * Hands [cause] to the installed handler of uncaught exceptions, as the JVM does when [thread] ends with it, or
-     * reports it when no handler is installed.
+     * Hands [cause] to the installed handler of uncaught exceptions, as the process does when a thread at [origin]
+     * ends with it, or reports it when no handler is installed.
      *
      * @param cause the exception.
-     * @param thread the thread it ends; the calling thread by default.
-     * @since 1.0.0
+     * @param origin where it ends, such as the name of a thread; `main` by default.
+     * @since 4.0.0
      */
-    public fun crash(cause: Throwable, thread: Thread = Thread.currentThread()) {
-        val current = uncaughtHandler() ?: return reportUncaught(thread, cause)
-        current.uncaughtException(thread, cause)
+    public fun crash(cause: Throwable, origin: String = DEFAULT_ORIGIN) {
+        val current = uncaughtHandler() ?: return reportUncaught(origin, cause)
+        current.uncaught(origin, cause)
     }
 
     /**

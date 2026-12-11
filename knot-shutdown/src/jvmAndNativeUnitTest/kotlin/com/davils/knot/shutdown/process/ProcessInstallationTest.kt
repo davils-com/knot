@@ -33,10 +33,9 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
-import java.util.concurrent.Executors
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
@@ -47,7 +46,7 @@ private const val BROKEN: String = "broken"
 private const val TASK: String = "task"
 private const val REQUESTED_CODE: Int = 2
 
-private val background: CoroutineScope = CoroutineScope(Executors.newCachedThreadPool().asCoroutineDispatcher())
+private val background: CoroutineScope = CoroutineScope(Job())
 
 private fun quickShutdown(): Shutdown = shutdown(background) { stop { task(TASK) { action {} } } }
 
@@ -148,7 +147,7 @@ class ProcessInstallationTest : FunSpec({
             val seen = mutableListOf<Throwable>()
             runtime.installUncaughtHandler { _, cause -> seen += cause }
             quickShutdown().install(runtime) { fatalErrors = FatalErrorPolicy.Exit() }
-            val error = StackOverflowError(BROKEN)
+            val error = OutOfMemoryError(BROKEN)
 
             val end = shouldThrow<ProcessEnd> { runtime.crash(error) }
 
@@ -173,7 +172,7 @@ class ProcessInstallationTest : FunSpec({
                 fatalErrors = FatalErrorPolicy.Exit { error(BROKEN) }
             }
 
-            runtime.crash(StackOverflowError(BROKEN))
+            runtime.crash(OutOfMemoryError(BROKEN))
 
             installation.shutdown.isStarted shouldBe false
         }
@@ -184,7 +183,7 @@ class ProcessInstallationTest : FunSpec({
                 fatalErrors = FatalErrorPolicy.Exit { throw CancellationException(BROKEN) }
             }
 
-            runtime.crash(StackOverflowError(BROKEN))
+            runtime.crash(OutOfMemoryError(BROKEN))
 
             installation.shutdown.isStarted shouldBe false
             runtime.ends.shouldBeEmpty()
@@ -195,7 +194,7 @@ class ProcessInstallationTest : FunSpec({
             runtime.installUncaughtHandler { _, _ -> throw CancellationException(BROKEN) }
             quickShutdown().install(runtime) { fatalErrors = FatalErrorPolicy.Exit() }
 
-            val end = shouldThrow<ProcessEnd> { runtime.crash(StackOverflowError(BROKEN)) }
+            val end = shouldThrow<ProcessEnd> { runtime.crash(OutOfMemoryError(BROKEN)) }
 
             end.code shouldBe ExitCode.SOFTWARE
         }
@@ -205,7 +204,7 @@ class ProcessInstallationTest : FunSpec({
             runtime.installUncaughtHandler { _, _ -> throw OutOfMemoryError(BROKEN) }
             val installation = quickShutdown().install(runtime) { fatalErrors = FatalErrorPolicy.Exit() }
 
-            val end = shouldThrow<ProcessEnd> { runtime.crash(StackOverflowError(BROKEN)) }
+            val end = shouldThrow<ProcessEnd> { runtime.crash(OutOfMemoryError(BROKEN)) }
 
             end.code shouldBe ExitCode.SOFTWARE
             installation.shutdown.isStarted shouldBe true
@@ -216,7 +215,7 @@ class ProcessInstallationTest : FunSpec({
             val installation = quickShutdown().install(runtime) { fatalErrors = FatalErrorPolicy.Exit() }
             installation.shutdown.initiate()
 
-            runtime.crash(StackOverflowError(BROKEN))
+            runtime.crash(OutOfMemoryError(BROKEN))
 
             runtime.ends.shouldBeEmpty()
         }
@@ -232,7 +231,7 @@ class ProcessInstallationTest : FunSpec({
     context("uninstalling") {
         test("removes the hook and gives the previous handler back, once") {
             val runtime = RecordingRuntime()
-            val previous = Thread.UncaughtExceptionHandler { _, _ -> }
+            val previous = UncaughtHandler { _, _ -> }
             runtime.installUncaughtHandler(previous)
             val installation = quickShutdown().install(runtime) { fatalErrors = FatalErrorPolicy.Exit() }
 
@@ -246,7 +245,7 @@ class ProcessInstallationTest : FunSpec({
         test("keeps a handler installed later") {
             val runtime = RecordingRuntime()
             val installation = quickShutdown().install(runtime) { fatalErrors = FatalErrorPolicy.Exit() }
-            val later = Thread.UncaughtExceptionHandler { _, _ -> }
+            val later = UncaughtHandler { _, _ -> }
             runtime.installUncaughtHandler(later)
 
             installation.uninstall() shouldBe true

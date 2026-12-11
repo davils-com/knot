@@ -21,8 +21,8 @@ plugins {
 kreate {
     project {
         description = "The handling of unexpected failures of a Davils application: classification, storm protection, " +
-            "crash reports handed to sinks of the application, events, meters and, on the JVM, the handler of " +
-            "uncaught exceptions. It never touches a file."
+            "crash reports handed to sinks of the application, events, meters and, on the JVM and Kotlin/Native, the " +
+            "handler of uncaught exceptions. It never touches a file."
     }
 }
 

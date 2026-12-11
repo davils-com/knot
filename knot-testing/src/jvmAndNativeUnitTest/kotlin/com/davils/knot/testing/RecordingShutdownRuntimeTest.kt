@@ -26,13 +26,12 @@ import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.asCoroutineDispatcher
-import java.util.concurrent.Executors
+import kotlinx.coroutines.Job
 import kotlin.time.Duration.Companion.seconds
 
 private const val BROKEN: String = "broken"
 
-private val background: CoroutineScope = CoroutineScope(Executors.newCachedThreadPool().asCoroutineDispatcher())
+private val background: CoroutineScope = CoroutineScope(Job())
 
 class RecordingShutdownRuntimeTest : FunSpec({
     test("records hooks, timers, exits and halts instead of touching the JVM") {
@@ -71,7 +70,7 @@ class RecordingShutdownRuntimeTest : FunSpec({
         runtime.reported shouldBe listOf(failure)
 
         shutdown(background) {}.install(runtime) { fatalErrors = FatalErrorPolicy.Exit() }
-        val fatal = StackOverflowError(BROKEN)
+        val fatal = OutOfMemoryError(BROKEN)
 
         shouldThrow<ProcessExit> { runtime.crash(fatal) }.code shouldBe ExitCode.SOFTWARE
         runtime.reported shouldBe listOf(failure, fatal)

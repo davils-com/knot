@@ -1,5 +1,6 @@
 // Klib ABI Dump
 // Targets: [linuxX64, macosArm64, mingwX64, wasmJs]
+// Alias: native => [linuxX64, macosArm64, mingwX64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -87,4 +88,44 @@ final object com.davils.knot.testing/TestShutdownReports { // com.davils.knot.te
     final fun phase(com.davils.knot.shutdown/ShutdownPhase, kotlin/Array<out com.davils.knot.shutdown.report/TaskReport>...): com.davils.knot.shutdown.report/PhaseReport // com.davils.knot.testing/TestShutdownReports.phase|phase(com.davils.knot.shutdown.ShutdownPhase;kotlin.Array<out|com.davils.knot.shutdown.report.TaskReport>...){}[0]
     final fun report(kotlin/Array<out com.davils.knot.shutdown.report/PhaseReport>..., com.davils.knot.shutdown/ShutdownReason = ..., com.davils.knot.shutdown.exit/ExitCode = ...): com.davils.knot.shutdown.report/ShutdownReport // com.davils.knot.testing/TestShutdownReports.report|report(kotlin.Array<out|com.davils.knot.shutdown.report.PhaseReport>...;com.davils.knot.shutdown.ShutdownReason;com.davils.knot.shutdown.exit.ExitCode){}[0]
     final fun task(kotlin/String, com.davils.knot.shutdown/ShutdownPhase = ..., com.davils.knot.shutdown.report/TaskOutcome = ...): com.davils.knot.shutdown.report/TaskReport // com.davils.knot.testing/TestShutdownReports.task|task(kotlin.String;com.davils.knot.shutdown.ShutdownPhase;com.davils.knot.shutdown.report.TaskOutcome){}[0]
+}
+
+// Targets: [native]
+final class com.davils.knot.testing/ProcessExit : kotlin/RuntimeException { // com.davils.knot.testing/ProcessExit|null[0]
+    final val code // com.davils.knot.testing/ProcessExit.code|{}code[0]
+        final fun <get-code>(): com.davils.knot.shutdown.exit/ExitCode // com.davils.knot.testing/ProcessExit.code.<get-code>|<get-code>(){}[0]
+}
+
+// Targets: [native]
+final class com.davils.knot.testing/ProcessHalt : kotlin/RuntimeException { // com.davils.knot.testing/ProcessHalt|null[0]
+    final val code // com.davils.knot.testing/ProcessHalt.code|{}code[0]
+        final fun <get-code>(): com.davils.knot.shutdown.exit/ExitCode // com.davils.knot.testing/ProcessHalt.code.<get-code>|<get-code>(){}[0]
+}
+
+// Targets: [native]
+final class com.davils.knot.testing/RecordingShutdownRuntime : com.davils.knot.shutdown.process/ShutdownRuntime { // com.davils.knot.testing/RecordingShutdownRuntime|null[0]
+    constructor <init>() // com.davils.knot.testing/RecordingShutdownRuntime.<init>|<init>(){}[0]
+
+    final val exits // com.davils.knot.testing/RecordingShutdownRuntime.exits|{}exits[0]
+        final fun <get-exits>(): kotlin.collections/List<com.davils.knot.shutdown.exit/ExitCode> // com.davils.knot.testing/RecordingShutdownRuntime.exits.<get-exits>|<get-exits>(){}[0]
+    final val halts // com.davils.knot.testing/RecordingShutdownRuntime.halts|{}halts[0]
+        final fun <get-halts>(): kotlin.collections/List<com.davils.knot.shutdown.exit/ExitCode> // com.davils.knot.testing/RecordingShutdownRuntime.halts.<get-halts>|<get-halts>(){}[0]
+    final val hookNames // com.davils.knot.testing/RecordingShutdownRuntime.hookNames|{}hookNames[0]
+        final fun <get-hookNames>(): kotlin.collections/Set<kotlin/String> // com.davils.knot.testing/RecordingShutdownRuntime.hookNames.<get-hookNames>|<get-hookNames>(){}[0]
+    final val reported // com.davils.knot.testing/RecordingShutdownRuntime.reported|{}reported[0]
+        final fun <get-reported>(): kotlin.collections/List<kotlin/Throwable> // com.davils.knot.testing/RecordingShutdownRuntime.reported.<get-reported>|<get-reported>(){}[0]
+    final val timerDelays // com.davils.knot.testing/RecordingShutdownRuntime.timerDelays|{}timerDelays[0]
+        final fun <get-timerDelays>(): kotlin.collections/List<kotlin.time/Duration> // com.davils.knot.testing/RecordingShutdownRuntime.timerDelays.<get-timerDelays>|<get-timerDelays>(){}[0]
+
+    final fun addHook(kotlin/String, kotlin/Function0<kotlin/Unit>): kotlin/AutoCloseable // com.davils.knot.testing/RecordingShutdownRuntime.addHook|addHook(kotlin.String;kotlin.Function0<kotlin.Unit>){}[0]
+    final fun crash(kotlin/Throwable, kotlin/String = ...) // com.davils.knot.testing/RecordingShutdownRuntime.crash|crash(kotlin.Throwable;kotlin.String){}[0]
+    final fun exit(com.davils.knot.shutdown.exit/ExitCode): kotlin/Nothing // com.davils.knot.testing/RecordingShutdownRuntime.exit|exit(com.davils.knot.shutdown.exit.ExitCode){}[0]
+    final fun fireTimers() // com.davils.knot.testing/RecordingShutdownRuntime.fireTimers|fireTimers(){}[0]
+    final fun halt(com.davils.knot.shutdown.exit/ExitCode): kotlin/Nothing // com.davils.knot.testing/RecordingShutdownRuntime.halt|halt(com.davils.knot.shutdown.exit.ExitCode){}[0]
+    final fun installUncaughtHandler(com.davils.knot.shutdown.process/UncaughtHandler?) // com.davils.knot.testing/RecordingShutdownRuntime.installUncaughtHandler|installUncaughtHandler(com.davils.knot.shutdown.process.UncaughtHandler?){}[0]
+    final fun reportUncaught(kotlin/String, kotlin/Throwable) // com.davils.knot.testing/RecordingShutdownRuntime.reportUncaught|reportUncaught(kotlin.String;kotlin.Throwable){}[0]
+    final fun runHooks() // com.davils.knot.testing/RecordingShutdownRuntime.runHooks|runHooks(){}[0]
+    final fun schedule(kotlin/String, kotlin.time/Duration, kotlin/Function0<kotlin/Unit>): kotlin/AutoCloseable // com.davils.knot.testing/RecordingShutdownRuntime.schedule|schedule(kotlin.String;kotlin.time.Duration;kotlin.Function0<kotlin.Unit>){}[0]
+    final fun toString(): kotlin/String // com.davils.knot.testing/RecordingShutdownRuntime.toString|toString(){}[0]
+    final fun uncaughtHandler(): com.davils.knot.shutdown.process/UncaughtHandler? // com.davils.knot.testing/RecordingShutdownRuntime.uncaughtHandler|uncaughtHandler(){}[0]
 }

@@ -19,7 +19,7 @@ package com.davils.knot.shutdown.process
 import com.davils.knot.shutdown.Shutdown
 
 /**
- * Binds this shutdown to the JVM: a shutdown hook, a fatal error trigger and a watchdog, as [block] declares them.
+ * Binds this shutdown to the process: a shutdown hook, a fatal error trigger and a watchdog, as [block] declares them.
  *
  * ```kotlin
  * val installation = shutdown.install {
@@ -29,19 +29,20 @@ import com.davils.knot.shutdown.Shutdown
  * installation.exit()
  * ```
  *
- * This is the only place where Knot touches the process: it adds a JVM shutdown hook, replaces the default handler of
- * uncaught exceptions for [FatalErrorPolicy.Exit], starts a timer thread for the watchdog once the shutdown starts and
- * ends the process on [ProcessInstallation.exit], on a fatal error or when the watchdog fires. There is no such
- * installation on the `wasmJs` target.
+ * This is the only place where Knot touches the process: it adds a shutdown hook, replaces the handler of uncaught
+ * exceptions for [FatalErrorPolicy.Exit], starts a timer thread for the watchdog once the shutdown starts and ends the
+ * process on [ProcessInstallation.exit], on a fatal error or when the watchdog fires. It exists on the JVM and, since
+ * 4.0.0, on Kotlin/Native, where the hook runs on the termination signals of the system, as
+ * [ShutdownRuntime.addHook] describes. There is no such installation on the `wasmJs` target.
  *
- * @param runtime the JVM to bind to; [ShutdownRuntime.Jvm] by default.
+ * @param runtime the process to bind to; [ShutdownRuntime.Platform] by default.
  * @param block declares the triggers and the escalation.
  * @return the installation.
  * @throws com.davils.kore.core.validation.report.ValidationException if the declaration breaks a rule.
  * @since 1.0.0
  */
 public fun Shutdown.install(
-    runtime: ShutdownRuntime = ShutdownRuntime.Jvm,
+    runtime: ShutdownRuntime = ShutdownRuntime.Platform,
     block: ProcessInstallationBuilder.() -> Unit = {},
 ): ProcessInstallation {
     val builder = ProcessInstallationBuilder()

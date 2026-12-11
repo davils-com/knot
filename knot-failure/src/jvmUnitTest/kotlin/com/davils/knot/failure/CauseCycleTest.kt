@@ -20,12 +20,12 @@ import com.davils.knot.failure.render.CrashReportRenderer
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlin.time.Clock
 
 private const val BROKEN: String = "broken"
 
-private val background: CoroutineScope = CoroutineScope(Dispatchers.Default)
+private val background: CoroutineScope = CoroutineScope(Job())
 
 class CauseCycleTest : FunSpec({
     context("the text report on the JVM") {

@@ -20,25 +20,26 @@ package com.davils.knot.failure.internal
 
 import com.davils.knot.failure.internal.log.FailureLog
 import com.davils.knot.shutdown.process.ShutdownRuntime
+import com.davils.knot.shutdown.process.UncaughtHandler
 import com.davils.kore.core.failure.isolated
 import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
-internal class ThreadInstallation(
+internal class UncaughtInstallation(
     private val runtime: ShutdownRuntime,
     private val log: FailureLog,
-    private val handle: (Thread, Throwable) -> Unit,
+    private val handle: (String, Throwable) -> Unit,
 ) {
     private val hasHandlingFailed: AtomicBoolean = AtomicBoolean(false)
     private val hasPreviousFailed: AtomicBoolean = AtomicBoolean(false)
 
     fun install(): AutoCloseable {
         val previous = runtime.uncaughtHandler()
-        val own = Thread.UncaughtExceptionHandler { thread, cause ->
+        val own = UncaughtHandler { origin, cause ->
             try {
-                isolated { handle(thread, cause) }.onFailure(::handlingFailed)
+                isolated { handle(origin, cause) }.onFailure(::handlingFailed)
             } finally {
-                delegate(previous, thread, cause)
+                delegate(previous, origin, cause)
             }
         }
         runtime.installUncaughtHandler(own)
@@ -49,9 +50,9 @@ internal class ThreadInstallation(
         }
     }
 
-    private fun delegate(previous: Thread.UncaughtExceptionHandler?, thread: Thread, cause: Throwable) {
-        if (previous == null) return runtime.reportUncaught(thread, cause)
-        isolated { previous.uncaughtException(thread, cause) }.onFailure(::previousFailed)
+    private fun delegate(previous: UncaughtHandler?, origin: String, cause: Throwable) {
+        if (previous == null) return runtime.reportUncaught(origin, cause)
+        isolated { previous.uncaught(origin, cause) }.onFailure(::previousFailed)
     }
 
     private fun handlingFailed(cause: Throwable) {

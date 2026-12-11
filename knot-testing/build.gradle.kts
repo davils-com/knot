@@ -21,7 +21,7 @@ plugins {
 kreate {
     project {
         description = "Test support for Knot: host probes of every runtime, recording sinks and runtimes, failing " +
-            "and slow sinks, and ready reports, for the JVM and WebAssembly."
+            "and slow sinks, and ready reports, for the JVM, WebAssembly and Kotlin/Native."
     }
 }
 

@@ -21,7 +21,7 @@ plugins {
 kreate {
     project {
         description = "The coordinated shutdown of a Davils application: phases, ordered tasks, time budgets, events, " +
-            "meters and, on the JVM, the shutdown hook, the fatal error trigger and the watchdog."
+            "meters and, on the JVM and Kotlin/Native, the shutdown hook, the fatal error trigger and the watchdog."
     }
 }
 

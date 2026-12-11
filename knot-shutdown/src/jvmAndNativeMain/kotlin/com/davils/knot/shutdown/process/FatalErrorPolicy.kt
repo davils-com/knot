@@ -19,6 +19,9 @@ package com.davils.knot.shutdown.process
 /**
  * What a [ProcessInstallation] does with an exception that no thread handled.
  *
+ * On Kotlin/Native an uncaught exception ends the process after its handler returns, whatever the policy; [Exit]
+ * runs the shutdown first, [Ignore] lets the runtime end the process without it.
+ *
  * @since 1.0.0
  */
 public sealed interface FatalErrorPolicy {
@@ -41,11 +44,11 @@ public sealed interface FatalErrorPolicy {
      * Runs the shutdown and ends the process with the fatal exit code when [matching] takes the exception, after the
      * handler that was installed before has seen it.
      *
-     * @property matching tells whether an exception is fatal; a `VirtualMachineError`, such as an
-     * `OutOfMemoryError`, by default.
+     * @property matching tells whether an exception is fatal; by default a `VirtualMachineError`, such as an
+     * `OutOfMemoryError`, on the JVM and an `OutOfMemoryError` on Kotlin/Native.
      * @since 1.0.0
      */
-    public class Exit(public val matching: (Throwable) -> Boolean = { cause -> cause is VirtualMachineError }) :
+    public class Exit(public val matching: (Throwable) -> Boolean = ::isFatalOnPlatform) :
         FatalErrorPolicy {
         /**
          * Returns the name of the policy.

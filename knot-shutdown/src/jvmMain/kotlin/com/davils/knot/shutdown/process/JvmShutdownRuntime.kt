@@ -37,14 +37,18 @@ internal object JvmShutdownRuntime : ShutdownRuntime {
         return AutoCloseable { removeHook(hook) }
     }
 
-    override fun uncaughtHandler(): Thread.UncaughtExceptionHandler? = Thread.getDefaultUncaughtExceptionHandler()
-
-    override fun installUncaughtHandler(handler: Thread.UncaughtExceptionHandler?) {
-        Thread.setDefaultUncaughtExceptionHandler(handler)
+    override fun uncaughtHandler(): UncaughtHandler? {
+        val current = Thread.getDefaultUncaughtExceptionHandler() ?: return null
+        return (current as? ThreadHandler)?.handler ?: ForeignHandler(current)
     }
 
-    override fun reportUncaught(thread: Thread, cause: Throwable) {
-        System.err.print(UNCAUGHT_PREFIX + thread.name + UNCAUGHT_SUFFIX)
+    override fun installUncaughtHandler(handler: UncaughtHandler?) {
+        val foreign = (handler as? ForeignHandler)?.handler
+        Thread.setDefaultUncaughtExceptionHandler(foreign ?: handler?.let(::ThreadHandler))
+    }
+
+    override fun reportUncaught(origin: String, cause: Throwable) {
+        System.err.print(UNCAUGHT_PREFIX + origin + UNCAUGHT_SUFFIX)
         cause.printStackTrace(System.err)
     }
 
@@ -63,5 +67,21 @@ internal object JvmShutdownRuntime : ShutdownRuntime {
 
     private fun removeHook(hook: Thread) {
         Runtime.getRuntime().removeShutdownHook(hook)
+    }
+
+    private class ThreadHandler(val handler: UncaughtHandler) : Thread.UncaughtExceptionHandler {
+        override fun uncaughtException(thread: Thread, cause: Throwable) {
+            handler.uncaught(thread.name, cause)
+        }
+    }
+
+    private class ForeignHandler(val handler: Thread.UncaughtExceptionHandler) : UncaughtHandler {
+        override fun uncaught(origin: String, cause: Throwable) {
+            handler.uncaughtException(Thread.currentThread(), cause)
+        }
+
+        override fun equals(other: Any?): Boolean = other is ForeignHandler && handler == other.handler
+
+        override fun hashCode(): Int = handler.hashCode()
     }
 }

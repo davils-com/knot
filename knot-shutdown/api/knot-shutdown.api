@@ -383,6 +383,10 @@ public final class com/davils/knot/shutdown/process/FatalErrorPolicy$Ignore : co
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class com/davils/knot/shutdown/process/JvmRuntimesKt {
+	public static final fun getJvm (Lcom/davils/knot/shutdown/process/ShutdownRuntime$Companion;)Lcom/davils/knot/shutdown/process/ShutdownRuntime;
+}
+
 public final class com/davils/knot/shutdown/process/ProcessInstallation {
 	public final fun exit (Lcom/davils/knot/shutdown/ShutdownReason;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun exit$default (Lcom/davils/knot/shutdown/process/ProcessInstallation;Lcom/davils/knot/shutdown/ShutdownReason;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
@@ -421,14 +425,18 @@ public abstract interface class com/davils/knot/shutdown/process/ShutdownRuntime
 	public abstract fun addHook (Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Ljava/lang/AutoCloseable;
 	public abstract fun exit-j5FA_6U (I)Ljava/lang/Void;
 	public abstract fun halt-j5FA_6U (I)Ljava/lang/Void;
-	public abstract fun installUncaughtHandler (Ljava/lang/Thread$UncaughtExceptionHandler;)V
-	public abstract fun reportUncaught (Ljava/lang/Thread;Ljava/lang/Throwable;)V
+	public abstract fun installUncaughtHandler (Lcom/davils/knot/shutdown/process/UncaughtHandler;)V
+	public abstract fun reportUncaught (Ljava/lang/String;Ljava/lang/Throwable;)V
 	public abstract fun schedule-8Mi8wO0 (Ljava/lang/String;JLkotlin/jvm/functions/Function0;)Ljava/lang/AutoCloseable;
-	public abstract fun uncaughtHandler ()Ljava/lang/Thread$UncaughtExceptionHandler;
+	public abstract fun uncaughtHandler ()Lcom/davils/knot/shutdown/process/UncaughtHandler;
 }
 
 public final class com/davils/knot/shutdown/process/ShutdownRuntime$Companion {
-	public final fun getJvm ()Lcom/davils/knot/shutdown/process/ShutdownRuntime;
+	public final fun getPlatform ()Lcom/davils/knot/shutdown/process/ShutdownRuntime;
+}
+
+public abstract interface class com/davils/knot/shutdown/process/UncaughtHandler {
+	public abstract fun uncaught (Ljava/lang/String;Ljava/lang/Throwable;)V
 }
 
 public final class com/davils/knot/shutdown/report/PhaseReport {

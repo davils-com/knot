@@ -22,11 +22,11 @@ import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 
 private const val BROKEN: String = "broken"
 
-private val background: CoroutineScope = CoroutineScope(Dispatchers.Default)
+private val background: CoroutineScope = CoroutineScope(Job())
 
 class UncaughtFatalTest : FunSpec({
     test("hands the exception on even when the failure handler throws a virtual machine error") {

@@ -62,7 +62,7 @@ public sealed class FailureOrigin(public val kind: String, public val subject: S
     /**
      * A thread that no code handled the failure of.
      *
-     * @property name the name of the thread.
+     * @property name the name of the thread, `native` on Kotlin/Native, which names no threads.
      * @since 1.0.0
      */
     public class Thread(public val name: String) : FailureOrigin(kind = "thread", subject = name)

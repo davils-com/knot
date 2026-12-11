@@ -31,9 +31,9 @@ import com.davils.kore.core.concurrency.Guard
 import com.davils.kore.core.concurrency.guard
 import com.davils.kore.core.failure.isolated
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.convert
 import kotlinx.cinterop.usePinned
-import kotlinx.cinterop.addressOf
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.runBlocking
 import platform.posix.STDERR_FILENO
@@ -79,8 +79,7 @@ internal object NativeShutdownRuntime : ShutdownRuntime {
 
     override fun uncaughtHandler(): UncaughtHandler? {
         val current = getUnhandledExceptionHook() ?: return null
-        val isOwn = current === dispatcher
-        return if (isOwn) installed.load() else ForeignHook(current)
+        return installed.load().takeIf { current === dispatcher } ?: ForeignHook(current)
     }
 
     override fun installUncaughtHandler(handler: UncaughtHandler?) {
@@ -99,10 +98,7 @@ internal object NativeShutdownRuntime : ShutdownRuntime {
         val worker = Worker.start(name = name)
         val isCancelled = AtomicBoolean(false)
         worker.executeAfter(after.inWholeMicroseconds) { if (!isCancelled.load()) action() }
-        return AutoCloseable {
-            isCancelled.store(true)
-            worker.requestTermination(processScheduledJobs = false)
-        }
+        return AutoCloseable { cancel(worker, isCancelled) }
     }
 
     override fun exit(code: ExitCode): Nothing = end(code.value)
@@ -110,6 +106,11 @@ internal object NativeShutdownRuntime : ShutdownRuntime {
     override fun halt(code: ExitCode): Nothing {
         _exit(code.value)
         error(NOT_HALTED)
+    }
+
+    private fun cancel(worker: Worker, isCancelled: AtomicBoolean) {
+        isCancelled.store(true)
+        val _ = worker.requestTermination(processScheduledJobs = false)
     }
 
     private fun signalled(number: Int) {
@@ -150,5 +151,9 @@ internal object NativeShutdownRuntime : ShutdownRuntime {
         override fun uncaught(origin: String, cause: Throwable) {
             hook(cause)
         }
+
+        override fun equals(other: Any?): Boolean = other is ForeignHook && hook == other.hook
+
+        override fun hashCode(): Int = hook.hashCode()
     }
 }

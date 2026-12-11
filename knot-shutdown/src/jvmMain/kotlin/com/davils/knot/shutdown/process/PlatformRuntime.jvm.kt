@@ -16,9 +16,6 @@
 
 package com.davils.knot.shutdown.process
 
-import kotlin.Deprecated
-import kotlin.ReplaceWith
-
 internal actual fun platformShutdownRuntime(): ShutdownRuntime = JvmShutdownRuntime
 
 internal actual fun isFatalOnPlatform(cause: Throwable): Boolean = cause is VirtualMachineError

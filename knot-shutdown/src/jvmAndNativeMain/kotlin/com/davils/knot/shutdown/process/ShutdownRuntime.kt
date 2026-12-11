@@ -20,50 +20,61 @@ import com.davils.knot.shutdown.exit.ExitCode
 import kotlin.time.Duration
 
 /**
- * The parts of the JVM a [ProcessInstallation] binds a shutdown to: the shutdown hooks, the default handler of
- * uncaught exceptions, a timer for the watchdog and the end of the process.
+ * The parts of the process a [ProcessInstallation] binds a shutdown to: the shutdown hooks, the handler of uncaught
+ * exceptions, a timer for the watchdog and the end of the process.
  *
- * [Jvm] is the real JVM; a test hands in a runtime that records instead, such as `RecordingShutdownRuntime` of
- * `knot-testing`. An implementation is safe to call from every thread.
+ * [Platform] is the real process of the JVM or of a Kotlin/Native binary; a test hands in a runtime that records
+ * instead, such as `RecordingShutdownRuntime` of `knot-testing`. An implementation is safe to call from every thread.
+ * It exists on the JVM and on Kotlin/Native; the `wasmJs` target has no process to bind to.
  *
  * @since 1.0.0
  */
 public interface ShutdownRuntime {
     /**
-     * Adds a hook that runs [action] when the JVM shuts down.
+     * Adds a hook that runs [action] when the process shuts down.
      *
-     * @param name the name of the thread of the hook.
+     * On the JVM the hook is a shutdown hook of `Runtime`. On Kotlin/Native it runs on `SIGTERM`, `SIGINT` and
+     * `SIGHUP` on Linux and macOS, on the console events of Windows and on [exit]; a signal that was ignored when the
+     * first hook was added stays ignored. The process then ends with `128` plus the number of the signal, as the JVM
+     * does. A Kotlin/Native binary that returns from `main` runs no hook.
+     *
+     * @param name the name of the hook, the name of its thread on the JVM.
      * @param action what the hook runs.
-     * @return a handle whose `close` removes the hook again; on the real JVM, `close` throws an
-     * [IllegalStateException] once the JVM shuts down already, which a [ProcessInstallation] contains and logs.
+     * @return a handle whose `close` removes the hook again; on the real process, `close` throws an
+     * [IllegalStateException] once the process shuts down already, which a [ProcessInstallation] contains and logs.
+     * @throws IllegalStateException if the process shuts down already.
      * @since 1.0.0
      */
     public fun addHook(name: String, action: () -> Unit): AutoCloseable
 
     /**
-     * Returns the default handler of uncaught exceptions.
+     * Returns the handler of uncaught exceptions of the process.
      *
      * @return the handler, or `null` if there is none.
-     * @since 1.0.0
+     * @since 4.0.0
      */
-    public fun uncaughtHandler(): Thread.UncaughtExceptionHandler?
+    public fun uncaughtHandler(): UncaughtHandler?
 
     /**
-     * Sets the default handler of uncaught exceptions.
+     * Sets the handler of uncaught exceptions of the process.
+     *
+     * On the JVM it is the default handler of `Thread`; on Kotlin/Native it is the unhandled exception hook, after
+     * which the runtime ends the process in any case.
      *
      * @param handler the handler, or `null` for none.
-     * @since 1.0.0
+     * @since 4.0.0
      */
-    public fun installUncaughtHandler(handler: Thread.UncaughtExceptionHandler?)
+    public fun installUncaughtHandler(handler: UncaughtHandler?)
 
     /**
-     * Reports an exception that no handler took, as the JVM does without a default handler.
+     * Reports an exception that no handler took, as the platform does without a handler: on standard error, with
+     * [origin] and the stack trace of [cause].
      *
-     * @param thread the thread it ended.
+     * @param origin where the exception ended, the name of a thread on the JVM.
      * @param cause the exception.
-     * @since 1.0.0
+     * @since 4.0.0
      */
-    public fun reportUncaught(thread: Thread, cause: Throwable)
+    public fun reportUncaught(origin: String, cause: Throwable)
 
     /**
      * Runs [action] once after [after], on a thread of its own.
@@ -77,7 +88,8 @@ public interface ShutdownRuntime {
     public fun schedule(name: String, after: Duration, action: () -> Unit): AutoCloseable
 
     /**
-     * Ends the process with [code], running the shutdown hooks.
+     * Ends the process with [code], running the shutdown hooks. A second call while the hooks run waits for the
+     * process to end with the code of the first.
      *
      * @param code the exit code.
      * @return never.
@@ -95,17 +107,22 @@ public interface ShutdownRuntime {
     public fun halt(code: ExitCode): Nothing
 
     /**
-     * The runtime of the real JVM.
+     * The runtime of the real process.
      *
      * @since 1.0.0
      */
     public companion object {
         /**
-         * The real JVM: `Runtime.addShutdownHook`, `Thread.setDefaultUncaughtExceptionHandler`, a daemon
-         * `java.util.Timer` per scheduled action, `System.exit` and `Runtime.halt`.
+         * The real process: on the JVM `Runtime.addShutdownHook`, `Thread.setDefaultUncaughtExceptionHandler`, a
+         * daemon `java.util.Timer` per scheduled action, `System.exit` and `Runtime.halt`; on Kotlin/Native the
+         * termination signals or console events of the system, the unhandled exception hook, a `Worker` per scheduled
+         * action, `exit` and `_exit`.
          *
-         * @since 1.0.0
+         * It is the one runtime that changes the process, and only once a [ProcessInstallation] or a handler of
+         * uncaught exceptions asks for it.
+         *
+         * @since 4.0.0
          */
-        public val Jvm: ShutdownRuntime = JvmShutdownRuntime
+        public val Platform: ShutdownRuntime = platformShutdownRuntime()
     }
 }

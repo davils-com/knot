@@ -18,8 +18,9 @@ package com.davils.knot.failure
 
 import com.davils.knot.failure.fixture.ProcessEnd
 import com.davils.knot.failure.fixture.RecordingRuntime
-import com.davils.knot.failure.render.CrashReportRenderer
 import com.davils.knot.shutdown.exit.ExitCode
+import com.davils.knot.shutdown.process.ShutdownRuntime
+import com.davils.knot.shutdown.process.UncaughtHandler
 import com.davils.knot.shutdown.process.install
 import com.davils.knot.shutdown.shutdown
 import io.kotest.core.spec.style.FunSpec
@@ -27,14 +28,12 @@ import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.asCoroutineDispatcher
-import java.util.concurrent.Executors
+import kotlinx.coroutines.Job
 import kotlin.coroutines.cancellation.CancellationException
-import kotlin.time.Clock
 
 private const val BROKEN: String = "broken"
 
-private val background: CoroutineScope = CoroutineScope(Executors.newCachedThreadPool().asCoroutineDispatcher())
+private val background: CoroutineScope = CoroutineScope(Job())
 
 class UncaughtFailuresTest : FunSpec({
     context("the handler of uncaught exceptions") {
@@ -80,7 +79,7 @@ class UncaughtFailuresTest : FunSpec({
 
         test("gives the previous handler back once and keeps a later one") {
             val runtime = RecordingRuntime()
-            val previous = Thread.UncaughtExceptionHandler { _, _ -> }
+            val previous = UncaughtHandler { _, _ -> }
             runtime.installUncaughtHandler(previous)
             val handler = failures(background)
             val handle = handler.installUncaughtHandler(runtime)
@@ -89,7 +88,7 @@ class UncaughtFailuresTest : FunSpec({
             handle.close()
             runtime.uncaughtHandler() shouldBe previous
             val second = handler.installUncaughtHandler(runtime)
-            val later = Thread.UncaughtExceptionHandler { _, _ -> }
+            val later = UncaughtHandler { _, _ -> }
             runtime.installUncaughtHandler(later)
             second.close()
             runtime.uncaughtHandler() shouldBe later
@@ -105,13 +104,13 @@ class UncaughtFailuresTest : FunSpec({
             runtime.uncaughtHandler() shouldBe null
         }
 
-        test("installs into the real JVM by default") {
-            val original = Thread.getDefaultUncaughtExceptionHandler()
+        test("installs into the real process by default") {
+            val original = ShutdownRuntime.Platform.uncaughtHandler()
             val handler = failures(background)
 
             handler.installUncaughtHandler().close()
 
-            Thread.getDefaultUncaughtExceptionHandler() shouldBe original
+            ShutdownRuntime.Platform.uncaughtHandler() shouldBe original
         }
     }
 
@@ -128,31 +127,6 @@ class UncaughtFailuresTest : FunSpec({
 
             runtime.ends.single().code shouldBe ExitCode.SOFTWARE
             runtime.ends.single().shouldBeEnd()
-        }
-    }
-
-    context("the text report on the JVM") {
-        test("survives a cycle of causes") {
-            val first = IllegalStateException(BROKEN)
-            val second = IllegalArgumentException(BROKEN, first)
-            first.initCause(second)
-            val failure = UnexpectedFailure(
-                id = FailureId(BROKEN),
-                cause = first,
-                origin = FailureOrigin.Thread(BROKEN),
-                severity = FailureSeverity.Fatal,
-                fingerprint = FailureFingerprint.of(first),
-                at = Clock.System.now(),
-                thread = null,
-                suppressed = 0,
-            )
-
-            val text = CrashReportRenderer.text().render(failure)
-
-            text.lines().count { line -> line.startsWith("caused by") } shouldBe 1
-            val classifying = failures(background) { classify { fatal<UnsupportedOperationException>() } }
-            val classification = classifying.configuration.classification
-            classification.isFatal(first) shouldBe false
         }
     }
 })

@@ -18,12 +18,15 @@ package com.davils.knot.failure.fixture
 
 import com.davils.knot.shutdown.exit.ExitCode
 import com.davils.knot.shutdown.process.ShutdownRuntime
+import com.davils.knot.shutdown.process.UncaughtHandler
 import kotlin.time.Duration
+
+const val CRASH_ORIGIN: String = "worker-1"
 
 class RecordingRuntime : ShutdownRuntime {
     private val hooks: MutableMap<String, () -> Unit> = linkedMapOf()
     private val timers: MutableMap<String, Pair<Duration, () -> Unit>> = linkedMapOf()
-    private var handler: Thread.UncaughtExceptionHandler? = null
+    private var handler: UncaughtHandler? = null
 
     val reported: MutableList<Throwable> = mutableListOf()
     val ends: MutableList<ProcessEnd> = mutableListOf()
@@ -33,13 +36,13 @@ class RecordingRuntime : ShutdownRuntime {
         return AutoCloseable { hooks -= name }
     }
 
-    override fun uncaughtHandler(): Thread.UncaughtExceptionHandler? = handler
+    override fun uncaughtHandler(): UncaughtHandler? = handler
 
-    override fun installUncaughtHandler(handler: Thread.UncaughtExceptionHandler?) {
+    override fun installUncaughtHandler(handler: UncaughtHandler?) {
         this.handler = handler
     }
 
-    override fun reportUncaught(thread: Thread, cause: Throwable) {
+    override fun reportUncaught(origin: String, cause: Throwable) {
         reported += cause
     }
 
@@ -53,9 +56,8 @@ class RecordingRuntime : ShutdownRuntime {
     override fun halt(code: ExitCode): Nothing = end(ProcessEnd(code, isHalt = true))
 
     fun crash(cause: Throwable) {
-        val thread = Thread.currentThread()
-        val current = handler ?: return reportUncaught(thread, cause)
-        current.uncaughtException(thread, cause)
+        val current = handler ?: return reportUncaught(CRASH_ORIGIN, cause)
+        current.uncaught(CRASH_ORIGIN, cause)
     }
 
     private fun end(signal: ProcessEnd): Nothing {

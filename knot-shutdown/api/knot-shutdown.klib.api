@@ -1,5 +1,6 @@
 // Klib ABI Dump
 // Targets: [linuxX64, macosArm64, mingwX64, wasmJs]
+// Alias: native => [linuxX64, macosArm64, mingwX64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -625,3 +626,103 @@ final object com.davils.knot.shutdown/ShutdownViolationCodes { // com.davils.kno
 final fun (com.davils.knot.shutdown/ShutdownPlanBuilder<*>).com.davils.knot.shutdown/eventBus(com.davils.konfetti.core/EventBus, kotlin.time/Duration = ..., kotlin/String = ...) // com.davils.knot.shutdown/eventBus|eventBus@com.davils.knot.shutdown.ShutdownPlanBuilder<*>(com.davils.konfetti.core.EventBus;kotlin.time.Duration;kotlin.String){}[0]
 final fun (com.davils.knot.shutdown/ShutdownPlanBuilder<*>).com.davils.knot.shutdown/metricExporter(com.davils.kollect.otlp.export/MetricExporter, kotlin.time/Duration = ..., kotlin/String = ...) // com.davils.knot.shutdown/metricExporter|metricExporter@com.davils.knot.shutdown.ShutdownPlanBuilder<*>(com.davils.kollect.otlp.export.MetricExporter;kotlin.time.Duration;kotlin.String){}[0]
 final fun com.davils.knot.shutdown/shutdown(kotlinx.coroutines/CoroutineScope, kotlin/Function1<com.davils.knot.shutdown/ShutdownBuilder, kotlin/Unit> = ...): com.davils.knot.shutdown/Shutdown // com.davils.knot.shutdown/shutdown|shutdown(kotlinx.coroutines.CoroutineScope;kotlin.Function1<com.davils.knot.shutdown.ShutdownBuilder,kotlin.Unit>){}[0]
+
+// Targets: [native]
+abstract fun interface com.davils.knot.shutdown.process/UncaughtHandler { // com.davils.knot.shutdown.process/UncaughtHandler|null[0]
+    abstract fun uncaught(kotlin/String, kotlin/Throwable) // com.davils.knot.shutdown.process/UncaughtHandler.uncaught|uncaught(kotlin.String;kotlin.Throwable){}[0]
+}
+
+// Targets: [native]
+abstract interface com.davils.knot.shutdown.process/ShutdownRuntime { // com.davils.knot.shutdown.process/ShutdownRuntime|null[0]
+    abstract fun addHook(kotlin/String, kotlin/Function0<kotlin/Unit>): kotlin/AutoCloseable // com.davils.knot.shutdown.process/ShutdownRuntime.addHook|addHook(kotlin.String;kotlin.Function0<kotlin.Unit>){}[0]
+    abstract fun exit(com.davils.knot.shutdown.exit/ExitCode): kotlin/Nothing // com.davils.knot.shutdown.process/ShutdownRuntime.exit|exit(com.davils.knot.shutdown.exit.ExitCode){}[0]
+    abstract fun halt(com.davils.knot.shutdown.exit/ExitCode): kotlin/Nothing // com.davils.knot.shutdown.process/ShutdownRuntime.halt|halt(com.davils.knot.shutdown.exit.ExitCode){}[0]
+    abstract fun installUncaughtHandler(com.davils.knot.shutdown.process/UncaughtHandler?) // com.davils.knot.shutdown.process/ShutdownRuntime.installUncaughtHandler|installUncaughtHandler(com.davils.knot.shutdown.process.UncaughtHandler?){}[0]
+    abstract fun reportUncaught(kotlin/String, kotlin/Throwable) // com.davils.knot.shutdown.process/ShutdownRuntime.reportUncaught|reportUncaught(kotlin.String;kotlin.Throwable){}[0]
+    abstract fun schedule(kotlin/String, kotlin.time/Duration, kotlin/Function0<kotlin/Unit>): kotlin/AutoCloseable // com.davils.knot.shutdown.process/ShutdownRuntime.schedule|schedule(kotlin.String;kotlin.time.Duration;kotlin.Function0<kotlin.Unit>){}[0]
+    abstract fun uncaughtHandler(): com.davils.knot.shutdown.process/UncaughtHandler? // com.davils.knot.shutdown.process/ShutdownRuntime.uncaughtHandler|uncaughtHandler(){}[0]
+
+    final object Companion { // com.davils.knot.shutdown.process/ShutdownRuntime.Companion|null[0]
+        final val Platform // com.davils.knot.shutdown.process/ShutdownRuntime.Companion.Platform|{}Platform[0]
+            final fun <get-Platform>(): com.davils.knot.shutdown.process/ShutdownRuntime // com.davils.knot.shutdown.process/ShutdownRuntime.Companion.Platform.<get-Platform>|<get-Platform>(){}[0]
+    }
+}
+
+// Targets: [native]
+sealed interface com.davils.knot.shutdown.process/Escalation { // com.davils.knot.shutdown.process/Escalation|null[0]
+    final class Halt : com.davils.knot.shutdown.process/Escalation { // com.davils.knot.shutdown.process/Escalation.Halt|null[0]
+        constructor <init>(kotlin.time/Duration = ..., com.davils.knot.shutdown.exit/ExitCode = ...) // com.davils.knot.shutdown.process/Escalation.Halt.<init>|<init>(kotlin.time.Duration;com.davils.knot.shutdown.exit.ExitCode){}[0]
+
+        final val after // com.davils.knot.shutdown.process/Escalation.Halt.after|{}after[0]
+            final fun <get-after>(): kotlin.time/Duration // com.davils.knot.shutdown.process/Escalation.Halt.after.<get-after>|<get-after>(){}[0]
+        final val exitCode // com.davils.knot.shutdown.process/Escalation.Halt.exitCode|{}exitCode[0]
+            final fun <get-exitCode>(): com.davils.knot.shutdown.exit/ExitCode // com.davils.knot.shutdown.process/Escalation.Halt.exitCode.<get-exitCode>|<get-exitCode>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.knot.shutdown.process/Escalation.Halt.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.knot.shutdown.process/Escalation.Halt.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.knot.shutdown.process/Escalation.Halt.toString|toString(){}[0]
+    }
+
+    final object None : com.davils.knot.shutdown.process/Escalation { // com.davils.knot.shutdown.process/Escalation.None|null[0]
+        final fun toString(): kotlin/String // com.davils.knot.shutdown.process/Escalation.None.toString|toString(){}[0]
+    }
+}
+
+// Targets: [native]
+sealed interface com.davils.knot.shutdown.process/FatalErrorPolicy { // com.davils.knot.shutdown.process/FatalErrorPolicy|null[0]
+    final class Exit : com.davils.knot.shutdown.process/FatalErrorPolicy { // com.davils.knot.shutdown.process/FatalErrorPolicy.Exit|null[0]
+        constructor <init>(kotlin/Function1<kotlin/Throwable, kotlin/Boolean> = ...) // com.davils.knot.shutdown.process/FatalErrorPolicy.Exit.<init>|<init>(kotlin.Function1<kotlin.Throwable,kotlin.Boolean>){}[0]
+
+        final val matching // com.davils.knot.shutdown.process/FatalErrorPolicy.Exit.matching|{}matching[0]
+            final fun <get-matching>(): kotlin/Function1<kotlin/Throwable, kotlin/Boolean> // com.davils.knot.shutdown.process/FatalErrorPolicy.Exit.matching.<get-matching>|<get-matching>(){}[0]
+
+        final fun toString(): kotlin/String // com.davils.knot.shutdown.process/FatalErrorPolicy.Exit.toString|toString(){}[0]
+    }
+
+    final object Ignore : com.davils.knot.shutdown.process/FatalErrorPolicy { // com.davils.knot.shutdown.process/FatalErrorPolicy.Ignore|null[0]
+        final fun toString(): kotlin/String // com.davils.knot.shutdown.process/FatalErrorPolicy.Ignore.toString|toString(){}[0]
+    }
+}
+
+// Targets: [native]
+final class com.davils.knot.shutdown.process/ProcessInstallation { // com.davils.knot.shutdown.process/ProcessInstallation|null[0]
+    final val configuration // com.davils.knot.shutdown.process/ProcessInstallation.configuration|{}configuration[0]
+        final fun <get-configuration>(): com.davils.knot.shutdown.process/ProcessInstallationConfiguration // com.davils.knot.shutdown.process/ProcessInstallation.configuration.<get-configuration>|<get-configuration>(){}[0]
+    final val isInstalled // com.davils.knot.shutdown.process/ProcessInstallation.isInstalled|{}isInstalled[0]
+        final fun <get-isInstalled>(): kotlin/Boolean // com.davils.knot.shutdown.process/ProcessInstallation.isInstalled.<get-isInstalled>|<get-isInstalled>(){}[0]
+    final val shutdown // com.davils.knot.shutdown.process/ProcessInstallation.shutdown|{}shutdown[0]
+        final fun <get-shutdown>(): com.davils.knot.shutdown/Shutdown // com.davils.knot.shutdown.process/ProcessInstallation.shutdown.<get-shutdown>|<get-shutdown>(){}[0]
+
+    final fun toString(): kotlin/String // com.davils.knot.shutdown.process/ProcessInstallation.toString|toString(){}[0]
+    final fun uninstall(): kotlin/Boolean // com.davils.knot.shutdown.process/ProcessInstallation.uninstall|uninstall(){}[0]
+    final suspend fun exit(com.davils.knot.shutdown/ShutdownReason = ...): kotlin/Nothing // com.davils.knot.shutdown.process/ProcessInstallation.exit|exit(com.davils.knot.shutdown.ShutdownReason){}[0]
+}
+
+// Targets: [native]
+final class com.davils.knot.shutdown.process/ProcessInstallationBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.knot.shutdown.process/ProcessInstallationConfiguration> { // com.davils.knot.shutdown.process/ProcessInstallationBuilder|null[0]
+    final var escalation // com.davils.knot.shutdown.process/ProcessInstallationBuilder.escalation|{}escalation[0]
+        final fun <get-escalation>(): com.davils.knot.shutdown.process/Escalation // com.davils.knot.shutdown.process/ProcessInstallationBuilder.escalation.<get-escalation>|<get-escalation>(){}[0]
+        final fun <set-escalation>(com.davils.knot.shutdown.process/Escalation) // com.davils.knot.shutdown.process/ProcessInstallationBuilder.escalation.<set-escalation>|<set-escalation>(com.davils.knot.shutdown.process.Escalation){}[0]
+    final var fatalErrors // com.davils.knot.shutdown.process/ProcessInstallationBuilder.fatalErrors|{}fatalErrors[0]
+        final fun <get-fatalErrors>(): com.davils.knot.shutdown.process/FatalErrorPolicy // com.davils.knot.shutdown.process/ProcessInstallationBuilder.fatalErrors.<get-fatalErrors>|<get-fatalErrors>(){}[0]
+        final fun <set-fatalErrors>(com.davils.knot.shutdown.process/FatalErrorPolicy) // com.davils.knot.shutdown.process/ProcessInstallationBuilder.fatalErrors.<set-fatalErrors>|<set-fatalErrors>(com.davils.knot.shutdown.process.FatalErrorPolicy){}[0]
+    final var hasExitHook // com.davils.knot.shutdown.process/ProcessInstallationBuilder.hasExitHook|{}hasExitHook[0]
+        final fun <get-hasExitHook>(): kotlin/Boolean // com.davils.knot.shutdown.process/ProcessInstallationBuilder.hasExitHook.<get-hasExitHook>|<get-hasExitHook>(){}[0]
+        final fun <set-hasExitHook>(kotlin/Boolean) // com.davils.knot.shutdown.process/ProcessInstallationBuilder.hasExitHook.<set-hasExitHook>|<set-hasExitHook>(kotlin.Boolean){}[0]
+}
+
+// Targets: [native]
+final class com.davils.knot.shutdown.process/ProcessInstallationConfiguration : com.davils.kore.core.validation/Validatable { // com.davils.knot.shutdown.process/ProcessInstallationConfiguration|null[0]
+    final val escalation // com.davils.knot.shutdown.process/ProcessInstallationConfiguration.escalation|{}escalation[0]
+        final fun <get-escalation>(): com.davils.knot.shutdown.process/Escalation // com.davils.knot.shutdown.process/ProcessInstallationConfiguration.escalation.<get-escalation>|<get-escalation>(){}[0]
+    final val fatalErrors // com.davils.knot.shutdown.process/ProcessInstallationConfiguration.fatalErrors|{}fatalErrors[0]
+        final fun <get-fatalErrors>(): com.davils.knot.shutdown.process/FatalErrorPolicy // com.davils.knot.shutdown.process/ProcessInstallationConfiguration.fatalErrors.<get-fatalErrors>|<get-fatalErrors>(){}[0]
+    final val hasExitHook // com.davils.knot.shutdown.process/ProcessInstallationConfiguration.hasExitHook|{}hasExitHook[0]
+        final fun <get-hasExitHook>(): kotlin/Boolean // com.davils.knot.shutdown.process/ProcessInstallationConfiguration.hasExitHook.<get-hasExitHook>|<get-hasExitHook>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.knot.shutdown.process/ProcessInstallationConfiguration.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun toString(): kotlin/String // com.davils.knot.shutdown.process/ProcessInstallationConfiguration.toString|toString(){}[0]
+}
+
+// Targets: [native]
+final fun (com.davils.knot.shutdown/Shutdown).com.davils.knot.shutdown.process/install(com.davils.knot.shutdown.process/ShutdownRuntime = ..., kotlin/Function1<com.davils.knot.shutdown.process/ProcessInstallationBuilder, kotlin/Unit> = ...): com.davils.knot.shutdown.process/ProcessInstallation // com.davils.knot.shutdown.process/install|install@com.davils.knot.shutdown.Shutdown(com.davils.knot.shutdown.process.ShutdownRuntime;kotlin.Function1<com.davils.knot.shutdown.process.ProcessInstallationBuilder,kotlin.Unit>){}[0]
