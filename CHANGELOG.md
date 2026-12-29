@@ -48,7 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking: `ShutdownRuntime` no longer names `Thread`.** `uncaughtHandler` and `installUncaughtHandler` use an
   `UncaughtHandler` instead of a `Thread.UncaughtExceptionHandler`, `reportUncaught` takes the origin as a `String`
   instead of a `Thread`, and `RecordingShutdownRuntime.crash` takes the origin as well. The default runtime of
-  `install`, `processShutdowns`, `installUncaughtHandler` and `exitThrough` is `ShutdownRuntime.Platform`.
+  `install`, `installUncaughtHandler` and `exitThrough` is `ShutdownRuntime.Platform`.
 - **Breaking: `metricExporter` of `knot-shutdown` takes the `MetricExporter` of `kollect-otlp`.** kollect 3.0.0 moved
   the OTLP exporter out of `kollect-core`; `knot-shutdown` depends on `com.davils:kollect-otlp` and its Java module
   requires `com.davils.kollect.otlp` transitively.
@@ -81,7 +81,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | `RecordingShutdownRuntime.crash(cause, thread)` | `RecordingShutdownRuntime.crash(cause, origin)` |
 | `import com.davils.kollect.core.export.MetricExporter` | `import com.davils.kollect.otlp.export.MetricExporter`, with `com.davils:kollect-otlp` |
 | `HostRuntime.isWasm` to tell "not the JVM" | `runtime != HostRuntime.Jvm && runtime != HostRuntime.Native`, or `isWasm` for the web runtimes |
-| `knot-process` as a JVM artifact `com.davils:knot-process` | `com.davils:knot-process` in `commonMain`, or `com.davils:knot-process-jvm` from Maven |
 
 A Java caller that read `ShutdownRuntime.Companion.getJvm()` calls `JvmRuntimesKt.getJvm(ShutdownRuntime.Companion)`
 until it moves to `ShutdownRuntime.Companion.getPlatform()`; the binary signature of the accessor changed.

@@ -34,7 +34,7 @@ import kotlinx.coroutines.CoroutineScope
  * ```
  *
  * Creating a handler has no effect outside it: it neither touches a file nor installs a handler of uncaught
- * exceptions; on the JVM, `installUncaughtHandler` does that.
+ * exceptions; on the JVM and Kotlin/Native, `installUncaughtHandler` does that.
  *
  * @param scope the scope the reports are written on; a fatal action runs outside its job, so cancelling it never
  * stops a running shutdown.

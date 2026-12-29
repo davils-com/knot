@@ -243,7 +243,7 @@ val launcher = processLauncher(applicationScope, Dispatchers.IO) { name = "git" 
 val status = command("git") {
     arguments("status", "--porcelain=v2", "-z")
     workingDirectory = "/srv/repository"
-    environment = environment(Environment.SYSTEM) { filter { only("PATH", "HOME") } }
+    environment = environment(Environment.SYSTEM) { filter { include("PATH", "HOME") } }
     timeout = 30.seconds
 }
 
@@ -297,8 +297,8 @@ made once per instance, so each gets its own level in the configuration of kheck
 
 | Logger | Records |
 |---|---|
-| `<logger>.shutdown` | Refused registrations with the names of their tasks that follow the rules of a name and the count of the others (Warn), the start of a shutdown with its reason, such as `process_exit` from the shutdown hook or `fatal_error` with the origin and the type of the error (Info), phases started and completed with the count of every outcome (Debug), completed tasks (Debug), failed, timed out and skipped tasks (Warn), abandoned tasks (Error), the end (Info, Warn when a task did not complete), a coordination that failed (Error) or was cancelled (Warn), written once the callers that wait for the shutdown are released; on the JVM the escalation of the watchdog, written before the halt, which follows at the latest after `ShutdownLimits.MAX_ESCALATION_RECORD_WAIT` even when the logger blocks or throws an `Error` (Error), the uninstallation (Debug) and a hook that cannot be removed (Warn) |
-| `<logger>.failure` | Reported failures (Warn, Error when fatal), ignored failures (Trace), crash reports a sink wrote (Debug), failed or late sinks (Warn), the first classification rule that throws (Warn, once per handler), a failing fatal action and a failing write of the reports (Error), on the JVM a handler of uncaught exceptions that fails and a previous handler that fails (Warn, the first of each per installation), and the closing of the handler (Info) |
+| `<logger>.shutdown` | Refused registrations with the names of their tasks that follow the rules of a name and the count of the others (Warn), the start of a shutdown with its reason, such as `process_exit` from the shutdown hook or `fatal_error` with the origin and the type of the error (Info), phases started and completed with the count of every outcome (Debug), completed tasks (Debug), failed, timed out and skipped tasks (Warn), abandoned tasks (Error), the end (Info, Warn when a task did not complete), a coordination that failed (Error) or was cancelled (Warn), written once the callers that wait for the shutdown are released; on the JVM and Kotlin/Native the escalation of the watchdog, written before the halt, which follows at the latest after `ShutdownLimits.MAX_ESCALATION_RECORD_WAIT` even when the logger blocks or throws an `Error` (Error), the uninstallation (Debug) and a hook that cannot be removed (Warn) |
+| `<logger>.failure` | Reported failures (Warn, Error when fatal), ignored failures (Trace), crash reports a sink wrote (Debug), failed or late sinks (Warn), the first classification rule that throws (Warn, once per handler), a failing fatal action and a failing write of the reports (Error), on the JVM and Kotlin/Native a handler of uncaught exceptions that fails and a previous handler that fails (Warn, the first of each per installation), and the closing of the handler (Info) |
 
 Messages are constant sentences; the details are fields. Failures follow OpenTelemetry with `error.type`, the simple
 name of the type; the rest start with `knot.`, such as `knot.shutdown.name`, `knot.shutdown.reason`,
@@ -316,7 +316,7 @@ count in `knot.failure.suppressed`, unless `FailureLimits.MAX_TRACKED_FINGERPRIN
 once and the guard had to forget that one; the meter and `FailureMetrics.suppressed` count every one. A disabled level costs one level check and allocates nothing. The logger is never
 called under a lock of Knot. A logger that throws, a cancellation included, is contained, never changes a shutdown or
 what the handler does with a failure, and is counted in `loggingFailures` of `Shutdown.metrics()` and
-`FailureHandler.metrics()`. As everywhere with `isolated` of Kore, a `VirtualMachineError` or an
+`FailureHandler.metrics()`. As everywhere with `isolated` of Kore, a fatal error of the platform or an
 `InterruptedException` of the logger passes through and a logger that blocks blocks the thread that writes; the paths
 that end the process, the watchdog, the fatal error trigger and the handler of uncaught exceptions, never depend on
 the logger. A logger that reports a failure into its own failure handler while it writes is not called

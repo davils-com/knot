@@ -26,20 +26,20 @@ private const val HASH_FACTOR: Int = 31
  *
  * A result shows the sizes of what a process wrote in its [toString], never the bytes, which may hold secrets.
  *
- * @since 3.1.0
+ * @since 4.0.0
  */
 public sealed interface ProcessResult {
     /**
      * How long the process ran, from its start to its end; zero for a process that never started.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val elapsed: Duration
 
     /**
      * Whether the process exited with the exit code `0`.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val isSuccess: Boolean get() = this is Exited && exitCode == SUCCESS_EXIT_CODE
 
@@ -51,7 +51,7 @@ public sealed interface ProcessResult {
      * delivers it through [RunningProcess.output] instead.
      * @property error what the process wrote to its standard error; empty after [ProcessLauncher.start].
      * @property elapsed how long the process ran.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public class Exited(
         public val exitCode: Int,
@@ -67,7 +67,7 @@ public sealed interface ProcessResult {
          *
          * @param other the value to compare with.
          * @return whether [other] is an equal result.
-         * @since 3.1.0
+         * @since 4.0.0
          */
         override fun equals(other: Any?): Boolean = other is Exited && fields == other.fields
 
@@ -75,7 +75,7 @@ public sealed interface ProcessResult {
          * Returns the hash of the values [equals] compares.
          *
          * @return the hash code.
-         * @since 3.1.0
+         * @since 4.0.0
          */
         override fun hashCode(): Int = fields.hashCode()
 
@@ -83,7 +83,7 @@ public sealed interface ProcessResult {
          * Returns the exit code, the sizes of the output and the error and the elapsed time.
          *
          * @return the result.
-         * @since 3.1.0
+         * @since 4.0.0
          */
         override fun toString(): String =
             "Exited(exitCode=$exitCode, output=${output.size}, error=${error.size}, elapsed=$elapsed)"
@@ -97,7 +97,7 @@ public sealed interface ProcessResult {
      * @property error what the process wrote to its standard error before it was ended; empty after
      * [ProcessLauncher.start].
      * @property elapsed how long the process ran until it was ended.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public class TimedOut(
         public val output: ByteString,
@@ -112,7 +112,7 @@ public sealed interface ProcessResult {
          *
          * @param other the value to compare with.
          * @return whether [other] is an equal result.
-         * @since 3.1.0
+         * @since 4.0.0
          */
         override fun equals(other: Any?): Boolean = other is TimedOut && fields == other.fields
 
@@ -120,7 +120,7 @@ public sealed interface ProcessResult {
          * Returns the hash of the values [equals] compares.
          *
          * @return the hash code.
-         * @since 3.1.0
+         * @since 4.0.0
          */
         override fun hashCode(): Int = fields.hashCode()
 
@@ -128,7 +128,7 @@ public sealed interface ProcessResult {
          * Returns the sizes of the output and the error and the elapsed time.
          *
          * @return the result.
-         * @since 3.1.0
+         * @since 4.0.0
          */
         override fun toString(): String = "TimedOut(output=${output.size}, error=${error.size}, elapsed=$elapsed)"
     }
@@ -139,7 +139,7 @@ public sealed interface ProcessResult {
      *
      * @property limit the output limit of the command.
      * @property elapsed how long the process ran until it was ended.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public class OutputExceeded(public val limit: Int, override val elapsed: Duration) : ProcessResult {
         /**
@@ -147,7 +147,7 @@ public sealed interface ProcessResult {
          *
          * @param other the value to compare with.
          * @return whether [other] is an equal result.
-         * @since 3.1.0
+         * @since 4.0.0
          */
         override fun equals(other: Any?): Boolean =
             other is OutputExceeded && limit == other.limit && elapsed == other.elapsed
@@ -156,7 +156,7 @@ public sealed interface ProcessResult {
          * Returns the hash of the values [equals] compares.
          *
          * @return the hash code.
-         * @since 3.1.0
+         * @since 4.0.0
          */
         override fun hashCode(): Int = HASH_FACTOR * limit + elapsed.hashCode()
 
@@ -164,7 +164,7 @@ public sealed interface ProcessResult {
          * Returns the limit and the elapsed time.
          *
          * @return the result.
-         * @since 3.1.0
+         * @since 4.0.0
          */
         override fun toString(): String = "OutputExceeded(limit=$limit, elapsed=$elapsed)"
     }
@@ -173,7 +173,7 @@ public sealed interface ProcessResult {
      * The process never started.
      *
      * @property reason why it did not start.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public class NotStarted(public val reason: StartFailure) : ProcessResult {
         override val elapsed: Duration get() = Duration.ZERO
@@ -183,7 +183,7 @@ public sealed interface ProcessResult {
          *
          * @param other the value to compare with.
          * @return whether [other] is an equal result.
-         * @since 3.1.0
+         * @since 4.0.0
          */
         override fun equals(other: Any?): Boolean = other is NotStarted && reason == other.reason
 
@@ -191,7 +191,7 @@ public sealed interface ProcessResult {
          * Returns the hash of the reason.
          *
          * @return the hash code.
-         * @since 3.1.0
+         * @since 4.0.0
          */
         override fun hashCode(): Int = reason.hashCode()
 
@@ -199,7 +199,7 @@ public sealed interface ProcessResult {
          * Returns the reason.
          *
          * @return the result.
-         * @since 3.1.0
+         * @since 4.0.0
          */
         override fun toString(): String = "NotStarted($reason)"
     }
@@ -207,13 +207,13 @@ public sealed interface ProcessResult {
     /**
      * The constants of a result.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public companion object {
         /**
          * The exit code of a process that succeeded.
          *
-         * @since 3.1.0
+         * @since 4.0.0
          */
         public const val SUCCESS_EXIT_CODE: Int = 0
     }

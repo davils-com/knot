@@ -96,7 +96,7 @@ public class FailureHandlerBuilder internal constructor() : ValidatingBuilder<Fa
 
     /**
      * The shutdown that a fatal failure runs, with [ShutdownReason.FatalError], after its report was written; `null`
-     * for none. On the JVM, `exitThrough` of a process installation ends the process instead.
+     * for none. On the JVM and Kotlin/Native, `exitThrough` of a process installation ends the process instead.
      *
      * @since 1.0.0
      */

@@ -24,9 +24,9 @@ private const val TEXT_EXTENSION: String = "txt"
 /**
  * Turns a failure into the text of a crash report, for a [FailureSink][com.davils.knot.failure.sink.FailureSink].
  *
- * [text] writes the plain text report of kide; [json] writes one JSON object. Every text that may come from input,
- * such as messages, stack frames and names, is escaped, so a report is safe to show in a terminal, a log or a web
- * page. A renderer of the application must keep to the same rule.
+ * [text] writes a plain text report with one line per fact and the stack; [json] writes one JSON object. Every text
+ * that may come from input, such as messages, stack frames and names, is escaped, so a report is safe to show in a
+ * terminal, a log or a web page. A renderer of the application must keep to the same rule.
  *
  * @since 1.0.0
  */

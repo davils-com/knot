@@ -30,7 +30,7 @@ private const val SUBJECT: String = "command"
  *
  * A builder is not thread-safe; it is evaluated once.
  *
- * @since 3.1.0
+ * @since 4.0.0
  */
 @DavilsDsl
 public class CommandBuilder internal constructor(private val executable: String) : ValidatingBuilder<Command>() {
@@ -43,7 +43,7 @@ public class CommandBuilder internal constructor(private val executable: String)
      * The directory the process starts in, as an absolute path, or `null` for the working directory of the
      * application. It is not empty, holds no NUL character and is at most [ProcessLimits.MAX_PATH_LENGTH] long.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public var workingDirectory: String? = null
         set(value) {
@@ -57,7 +57,7 @@ public class CommandBuilder internal constructor(private val executable: String)
      * `environment(Environment.SYSTEM) { }`. It is read when the process starts and is bounded by
      * [ProcessLimits.MAX_VARIABLES] and [ProcessLimits.MAX_VARIABLE_LENGTH].
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public var environment: Environment = Environment.EMPTY
         set(value) {
@@ -69,7 +69,7 @@ public class CommandBuilder internal constructor(private val executable: String)
      * The bytes written to the standard input of the process before it is closed, or `null` to close it at once. At
      * most [ProcessLimits.MAX_INPUT_BYTES] long.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public var input: ByteString? = null
         set(value) {
@@ -81,7 +81,7 @@ public class CommandBuilder internal constructor(private val executable: String)
      * How long the process may run before it is ended, counted from its start; 1 minute by default, above zero and at
      * most [ProcessLimits.MAX_TIMEOUT].
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public var timeout: Duration = DEFAULT_TIMEOUT
         set(value) {
@@ -93,7 +93,7 @@ public class CommandBuilder internal constructor(private val executable: String)
      * The most bytes of the standard output and the standard error together that [ProcessLauncher.run] keeps before
      * it ends the process; 16 MiB by default, between 1 and [ProcessLimits.MAX_OUTPUT_LIMIT].
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public var outputLimit: Int = DEFAULT_OUTPUT_LIMIT
         set(value) {
@@ -107,7 +107,7 @@ public class CommandBuilder internal constructor(private val executable: String)
      *
      * @param value the argument, passed to the process as it is.
      * @throws IllegalStateException if the builder was evaluated already.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public fun argument(value: String) {
         checkOpen()
@@ -121,7 +121,7 @@ public class CommandBuilder internal constructor(private val executable: String)
      *
      * @param values the arguments.
      * @throws IllegalStateException if the builder was evaluated already.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public fun arguments(vararg values: String) {
         values.forEach(::argument)
@@ -132,7 +132,7 @@ public class CommandBuilder internal constructor(private val executable: String)
      *
      * @param values the arguments.
      * @throws IllegalStateException if the builder was evaluated already.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public fun arguments(values: Iterable<String>) {
         values.forEach(::argument)
@@ -143,20 +143,20 @@ public class CommandBuilder internal constructor(private val executable: String)
     /**
      * The defaults of a command.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public companion object {
         /**
          * The default [outputLimit]: 16 MiB.
          *
-         * @since 3.1.0
+         * @since 4.0.0
          */
         public const val DEFAULT_OUTPUT_LIMIT: Int = 16 * 1_024 * 1_024
 
         /**
          * The default [timeout].
          *
-         * @since 3.1.0
+         * @since 4.0.0
          */
         public val DEFAULT_TIMEOUT: Duration = 1.minutes
     }

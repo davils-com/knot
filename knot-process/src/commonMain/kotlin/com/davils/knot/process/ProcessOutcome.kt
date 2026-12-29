@@ -20,34 +20,34 @@ package com.davils.knot.process
  * How the process of a command ended, as [ProcessEvent.Ended] and the meters of a launcher tell it.
  *
  * @property label the stable name of the outcome in meters and spans.
- * @since 3.1.0
+ * @since 4.0.0
  */
 public enum class ProcessOutcome(public val label: String) {
     /**
      * The process exited with the exit code `0`.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     Succeeded("succeeded"),
 
     /**
      * The process exited with an exit code other than `0`, or was ended by [RunningProcess.terminate].
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     Failed("failed"),
 
     /**
      * The process ran longer than the timeout of its command and was ended.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     TimedOut("timed_out"),
 
     /**
      * The process wrote more than the output limit of its command and was ended.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     OutputExceeded("output_exceeded"),
 }

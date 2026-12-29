@@ -22,7 +22,8 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 
 /**
- * Creates the process launcher of the JVM: it starts processes with `ProcessBuilder`.
+ * Creates the process launcher of the platform: it starts processes with `ProcessBuilder` on the JVM and, on
+ * Kotlin/Native, with `posix_spawn` on Linux and macOS and `CreateProcessW` on Windows.
  *
  * ```kotlin
  * val launcher = processLauncher(applicationScope, Dispatchers.IO) { name = "git" }
@@ -42,7 +43,7 @@ import kotlinx.coroutines.CoroutineScope
  * @return the launcher.
  * @throws com.davils.kore.core.validation.report.ValidationException if the declaration breaks a rule; the report lists
  * every problem with the codes of [ProcessViolationCodes].
- * @since 3.1.0
+ * @since 4.0.0
  */
 public fun processLauncher(
     scope: CoroutineScope,

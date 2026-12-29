@@ -42,7 +42,7 @@ public class ShutdownBuilder internal constructor() : ShutdownPlanBuilder<Shutdo
     override val subject: String get() = SUBJECT
 
     /**
-     * The name of the shutdown, which events, meters and the JVM hook carry; `application` by default. It starts
+     * The name of the shutdown, which events, meters and the shutdown hook carry; `application` by default. It starts
      * with an ASCII letter or digit, holds letters, digits, `.`, `_`, `:` and `-` and is at most
      * [ShutdownLimits.MAX_NAME_LENGTH] long.
      *

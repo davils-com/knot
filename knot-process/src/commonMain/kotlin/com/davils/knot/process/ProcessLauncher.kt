@@ -22,7 +22,7 @@ package com.davils.knot.process
  * [processLauncher] creates the launcher of the platform; the `ScriptedLauncher` of `knot-testing` stands in for it in
  * tests. Implementations are thread-safe.
  *
- * @since 3.1.0
+ * @since 4.0.0
  */
 public interface ProcessLauncher {
     /**
@@ -34,7 +34,7 @@ public interface ProcessLauncher {
      *
      * @param command the command.
      * @return how the process ended, or why it did not start.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public suspend fun run(command: Command): ProcessResult
 
@@ -47,7 +47,7 @@ public interface ProcessLauncher {
      *
      * @param command the command.
      * @return the process.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public suspend fun start(command: Command): RunningProcess
 }

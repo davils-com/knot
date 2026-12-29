@@ -47,62 +47,62 @@ private const val INPUT_MESSAGE: String = "must not hold more than ${ProcessLimi
  * A command is immutable and can be run any number of times. Its [toString] shows the program and the number of
  * arguments, never the arguments themselves, which may hold secrets.
  *
- * @since 3.1.0
+ * @since 4.0.0
  */
 public class Command internal constructor(executable: String, builder: CommandBuilder) : Validatable {
     /**
      * The executable: a bare name or an absolute path.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val executable: String = executable
 
     /**
      * The file name of [executable], such as `git` for `/usr/bin/git`, which events carry.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val program: String = programOf(executable)
 
     /**
      * See [CommandBuilder.argument].
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val arguments: List<String> = builder.arguments.immutableList()
 
     /**
      * See [CommandBuilder.workingDirectory].
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val workingDirectory: String? = builder.workingDirectory
 
     /**
      * See [CommandBuilder.environment].
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val environment: Environment = builder.environment
 
     /**
      * See [CommandBuilder.input].
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val input: ByteString? = builder.input
 
     /**
      * See [CommandBuilder.timeout].
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val timeout: Duration = builder.timeout
 
     /**
      * See [CommandBuilder.outputLimit].
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val outputLimit: Int = builder.outputLimit
 
@@ -114,7 +114,7 @@ public class Command internal constructor(executable: String, builder: CommandBu
     /**
      * Checks the executable, the arguments, the working directory, the timeout, the output limit and the input.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     override fun ValidationScope.validate() {
         if (!isValidExecutable(executable)) {
@@ -140,7 +140,7 @@ public class Command internal constructor(executable: String, builder: CommandBu
      *
      * @param other the value to compare with.
      * @return whether [other] is an equal command.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     override fun equals(other: Any?): Boolean = other is Command && fields == other.fields
 
@@ -148,7 +148,7 @@ public class Command internal constructor(executable: String, builder: CommandBu
      * Returns the hash of the values [equals] compares.
      *
      * @return the hash code.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     override fun hashCode(): Int = fields.hashCode()
 
@@ -156,7 +156,7 @@ public class Command internal constructor(executable: String, builder: CommandBu
      * Returns the program, escaped, and the number of arguments, but never the arguments.
      *
      * @return the command.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     override fun toString(): String =
         "Command(program=${SafeText.quoted(program)}, arguments=${arguments.size}, timeout=$timeout)"

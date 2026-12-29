@@ -23,7 +23,7 @@ package com.davils.knot.process
  * val status = command("git") {
  *     arguments("status", "--porcelain=v2", "-z")
  *     workingDirectory = "/srv/repository"
- *     environment = environment(Environment.SYSTEM) { filter { only("PATH", "HOME") } }
+ *     environment = environment(Environment.SYSTEM) { filter { include("PATH", "HOME") } }
  *     timeout = 30.seconds
  * }
  * ```
@@ -37,7 +37,7 @@ package com.davils.knot.process
  * @return the command.
  * @throws com.davils.kore.core.validation.report.ValidationException if the declaration breaks a rule; the report lists
  * every problem with the codes of [ProcessViolationCodes].
- * @since 3.1.0
+ * @since 4.0.0
  */
 public fun command(executable: String, block: CommandBuilder.() -> Unit = {}): Command {
     val builder = CommandBuilder(executable)

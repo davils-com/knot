@@ -40,14 +40,15 @@ public class ShutdownLoggingBuilder internal constructor() : ValidatingBuilder<S
      * The logger the shutdown writes to, usually one the application takes from its kheck engine: [Logger.None] by
      * default.
      *
-     * The shutdown makes its child logger `shutdown` once, when it is created, and calls the logger on the threads
-     * and coroutines that run the shutdown, never under a lock of its own. A logger that throws, even a
-     * cancellation, is contained and counted in
-     * [ShutdownMetrics.loggingFailures][com.davils.knot.shutdown.ShutdownMetrics.loggingFailures]; it never changes
-     * the shutdown or its report. As everywhere Kore's `isolated` contains foreign code, a `VirtualMachineError` and an
-     * `InterruptedException` of the logger are not contained but passed on, the interrupt flag set again; and a
-     * logger that blocks blocks the thread that writes. The paths that end the process on the JVM never depend on the
-     * logger: a fatal error ends it whatever the handler before it throws, and the watchdog halts at the latest
+     * The shutdown makes its child logger `shutdown` once, when it is created, and calls the logger on the threads and
+     * coroutines that run the shutdown, never under a lock of its own. A logger that throws, even a cancellation, is
+     * contained and counted in
+     * [ShutdownMetrics.loggingFailures][com.davils.knot.shutdown.ShutdownMetrics.loggingFailures]; it never changes the
+     * shutdown or its report. As everywhere Kore's `isolated` contains foreign code, the fatal errors of the platform,
+     * a `VirtualMachineError` on the JVM and an `OutOfMemoryError` on Kotlin/Native, and on the JVM an
+     * `InterruptedException` of the logger are not contained but passed on, the interrupt flag set again; and a logger
+     * that blocks blocks the thread that writes. The paths that end the process never depend on the logger: a fatal
+     * error ends it whatever the handler before it throws, and the watchdog halts at the latest
      * [MAX_ESCALATION_RECORD_WAIT][com.davils.knot.shutdown.ShutdownLimits.MAX_ESCALATION_RECORD_WAIT] after it began
      * to write its escalation.
      *

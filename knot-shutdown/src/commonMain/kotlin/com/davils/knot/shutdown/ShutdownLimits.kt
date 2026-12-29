@@ -66,10 +66,10 @@ public object ShutdownLimits {
     public val MAX_GRACE_PERIOD: Duration = 1.hours
 
     /**
-     * On the JVM, the longest the watchdog of a process installation waits for the record, the counter, the meter and
-     * the event of its escalation before it halts the process. The watchdog halts at once after them and at the
-     * latest after this span from a second timer of the runtime, so a logger or an observer that blocks or throws an
-     * `Error` never keeps the process alive.
+     * On the JVM and Kotlin/Native, the longest the watchdog of a process installation waits for the record, the
+     * counter, the meter and the event of its escalation before it halts the process. The watchdog halts at once after
+     * them and at the latest after this span from a second timer of the runtime, so a logger or an observer that blocks
+     * or throws an `Error` never keeps the process alive.
      *
      * @since 2.1.0
      */

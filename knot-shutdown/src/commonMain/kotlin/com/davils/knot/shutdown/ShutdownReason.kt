@@ -70,8 +70,9 @@ public sealed interface ShutdownReason {
     }
 
     /**
-     * The process is ending, such as through `System.exit`, the end of `main` or a signal such as `SIGTERM`, and runs
-     * the shutdown from its shutdown hook. Only the JVM installation reports it.
+     * The process is ending and runs the shutdown from its shutdown hook. The process installation of the JVM and
+     * Kotlin/Native reports it: on the JVM on `System.exit`, the end of `main` and a signal such as `SIGTERM`, on
+     * Kotlin/Native on a termination signal or a console event, because a plain return from `main` runs no hook there.
      *
      * @since 1.0.0
      */

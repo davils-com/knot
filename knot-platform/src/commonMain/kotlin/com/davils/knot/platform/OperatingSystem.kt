@@ -83,12 +83,13 @@ public enum class OperatingSystem(public val identifier: String, public val isUn
      */
     public companion object {
         /**
-         * The operating system this program runs on directly, or `null` if the JVM reports a system without a build.
+         * The operating system this program runs on directly, or `null` if it has no build of its
+         * own.
          *
-         * On the JVM it is read from the system property `os.name`; on the `wasmJs` target it is always [Wasm], in a
-         * browser and under Node.js alike, because the program runs on WebAssembly. The system of the machine behind
-         * a WebAssembly runtime is [Host.system] of [Host.current]. It is read once, on first use, and then kept; it
-         * is safe to share between threads.
+         * On the JVM it is read from the system property `os.name`; on Kotlin/Native it is the system the binary was
+         * built for; on the `wasmJs` target it is always [Wasm], in a browser and under Node.js alike, because the
+         * program runs on WebAssembly. The system of the machine behind a WebAssembly runtime is [Host.system] of
+         * [Host.current]. It is read once, on first use, and then kept; it is safe to share between threads.
          *
          * @since 1.0.0
          */

@@ -42,10 +42,10 @@ import kotlinx.coroutines.flow.StateFlow
  * event bus, its meters, its spans and, since 2.1.0, the kheck logger of [ShutdownBuilder.logging]; without that block
  * it never logs.
  *
- * A shutdown created by [shutdown] touches nothing outside itself. On the JVM, `install` of the package `process` adds
- * the shutdown hook, the fatal error trigger and the watchdog that run and enforce it when the process ends; on the
- * `wasmJs` target, which has no such hooks, the application calls [initiate] itself, for instance when a browser page
- * is hidden or a Node.js process receives a signal.
+ * A shutdown created by [shutdown] touches nothing outside itself. On the JVM and Kotlin/Native, `install` of the
+ * package `process` adds the shutdown hook, the fatal error trigger and the watchdog that run and enforce it when the
+ * process ends; on the `wasmJs` target, which has no such hooks, the application calls [initiate] itself, for instance
+ * when a browser page is hidden or a Node.js process receives a signal.
  *
  * A shutdown is safe to use from every thread and coroutine. It is a [HealthIndicator]: up while it runs, down once it
  * started.

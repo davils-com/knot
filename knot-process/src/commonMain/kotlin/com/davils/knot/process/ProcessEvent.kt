@@ -32,20 +32,20 @@ import kotlin.time.Duration
  *
  * @property launcher the name of the launcher.
  * @property program the file name of the executable of the command.
- * @since 3.1.0
+ * @since 4.0.0
  */
 public sealed class ProcessEvent(public val launcher: String, public val program: String) : Event {
     /**
      * A process started.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public class Started internal constructor(launcher: String, program: String) : ProcessEvent(launcher, program) {
         /**
          * Returns the launcher and the program, escaped.
          *
          * @return the event.
-         * @since 3.1.0
+         * @since 4.0.0
          */
         override fun toString(): String = "Started($launcher, ${SafeText.quoted(program)})"
     }
@@ -55,7 +55,7 @@ public sealed class ProcessEvent(public val launcher: String, public val program
      *
      * @property outcome how it ended.
      * @property elapsed how long it ran.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public class Ended internal constructor(
         launcher: String,
@@ -67,7 +67,7 @@ public sealed class ProcessEvent(public val launcher: String, public val program
          * Returns the launcher, the program, escaped, the outcome and the elapsed time.
          *
          * @return the event.
-         * @since 3.1.0
+         * @since 4.0.0
          */
         override fun toString(): String = "Ended($launcher, ${SafeText.quoted(program)}, $outcome, elapsed=$elapsed)"
     }
@@ -76,7 +76,7 @@ public sealed class ProcessEvent(public val launcher: String, public val program
      * A process did not start.
      *
      * @property reason why it did not start.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public class NotStarted internal constructor(launcher: String, program: String, public val reason: StartFailure) :
         ProcessEvent(launcher, program) {
@@ -84,7 +84,7 @@ public sealed class ProcessEvent(public val launcher: String, public val program
          * Returns the launcher, the program, escaped, and the reason.
          *
          * @return the event.
-         * @since 3.1.0
+         * @since 4.0.0
          */
         override fun toString(): String = "NotStarted($launcher, ${SafeText.quoted(program)}, $reason)"
     }
@@ -92,13 +92,13 @@ public sealed class ProcessEvent(public val launcher: String, public val program
     /**
      * The topic of the events.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public companion object {
         /**
          * The topic `knot.process` that a launcher publishes its events to.
          *
-         * @since 3.1.0
+         * @since 4.0.0
          */
         public val TOPIC: TopicKey<ProcessEvent> = TopicKey("knot.process")
     }

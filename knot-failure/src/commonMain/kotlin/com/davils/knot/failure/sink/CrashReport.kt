@@ -54,7 +54,7 @@ public class CrashReport internal constructor(
     public val contentType: String get() = renderer.contentType
 
     /**
-     * A file name for the report, `crash-YYYYMMDD-HHMMSS-mmm-<id>.<extension>` in UTC, as kide named its crash files.
+     * A file name for the report, `crash-YYYYMMDD-HHMMSS-mmm-<id>.<extension>` with the time of the failure in UTC.
      * It holds only letters, digits, `-` and `.`, so it is safe as a file name on every system; Knot never writes it.
      *
      * @since 1.0.0

@@ -34,48 +34,48 @@ private const val GRACE_MESSAGE: String = "must be above zero and at most one mi
 /**
  * The declaration of a process launcher, as [processLauncher] built and checked it.
  *
- * @since 3.1.0
+ * @since 4.0.0
  */
 public class ProcessLauncherConfiguration internal constructor(builder: ProcessLauncherBuilder) : Validatable {
     /**
      * See [ProcessLauncherBuilder.name].
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val name: String = builder.name
 
     /**
      * See [ProcessLauncherBuilder.terminationGrace].
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val terminationGrace: Duration = builder.terminationGrace
 
     /**
      * See [ProcessLauncherBuilder.events].
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val events: EventBus? = builder.events
 
     /**
      * See [ProcessLauncherBuilder.meters].
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val meters: MeterRegistry? = builder.meters
 
     /**
      * See [ProcessLauncherBuilder.timeSource].
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val timeSource: TimeSource.WithComparableMarks = builder.timeSource
 
     /**
      * Checks the name and the termination grace.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     override fun ValidationScope.validate() {
         if (!isValidName(name)) fail(::name, NAME_MESSAGE, ProcessViolationCodes.INVALID_NAME)
@@ -87,7 +87,7 @@ public class ProcessLauncherConfiguration internal constructor(builder: ProcessL
      * Returns the name, escaped, and the termination grace.
      *
      * @return the configuration.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     override fun toString(): String =
         "ProcessLauncherConfiguration(name=${SafeText.quoted(name)}, terminationGrace=$terminationGrace)"

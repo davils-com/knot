@@ -19,21 +19,21 @@ package com.davils.knot.process
 /**
  * Why a launcher did not start the process of a command.
  *
- * @since 3.1.0
+ * @since 4.0.0
  */
 public enum class StartFailure {
     /**
      * The executable does not exist: an absolute path names no file, or no absolute directory on the `PATH` of the
      * environment of the command holds a file of that name.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     NotFound,
 
     /**
      * The executable exists but may not be run.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     NotExecutable,
 
@@ -42,14 +42,14 @@ public enum class StartFailure {
      * [ProcessLimits] or holds a name or a value it cannot pass, reading its environment failed, or, on Windows, the
      * executable is a batch file, whose arguments `cmd.exe` would interpret.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     Refused,
 
     /**
      * The operating system refused to start the process, such as for a working directory that does not exist.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     Failed,
 }

@@ -25,9 +25,10 @@ import kotlin.coroutines.cancellation.CancellationException
  * [FailureHandlerBuilder.classify][com.davils.knot.failure.FailureHandlerBuilder.classify].
  *
  * A failure is fatal when it, or a cause within [FailureLimits.MAX_CAUSE_DEPTH][com.davils.knot.failure.FailureLimits]
- * of it, matches a fatal rule; by default that is a `VirtualMachineError` on the JVM, such as an `OutOfMemoryError`.
- * A failure is ignored when it matches an ignore rule itself; by default that is a `CancellationException`. Fatal wins
- * over ignored. Declaring a rule adds it to the defaults.
+ * of it, matches a fatal rule; by default that is a `VirtualMachineError` on the JVM, such as an `OutOfMemoryError`,
+ * and an `OutOfMemoryError` on Kotlin/Native; the `wasmJs` target has no fatal rule by default. A failure is ignored
+ * when it matches an ignore rule itself; by default that is a `CancellationException`. Fatal wins over ignored.
+ * Declaring a rule adds it to the defaults.
  *
  * @since 1.0.0
  */

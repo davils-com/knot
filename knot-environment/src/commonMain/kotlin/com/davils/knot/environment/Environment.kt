@@ -51,8 +51,8 @@ public interface Environment {
      */
     public companion object {
         /**
-         * The live environment of the running process: `System.getenv` on the JVM and `process.env` under Node.js.
-         * In a browser it holds no variables.
+         * The live environment of the running process: `System.getenv` on the JVM, the environment of the process on
+         * Kotlin/Native and `process.env` under Node.js. In a browser it holds no variables.
          *
          * Every read asks the process again, so a variable that Node.js code sets later shows up.
          *

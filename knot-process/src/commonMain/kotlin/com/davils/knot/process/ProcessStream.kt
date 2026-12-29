@@ -19,20 +19,20 @@ package com.davils.knot.process
 /**
  * The stream of a process that a piece of [ProcessOutput] was read from.
  *
- * @since 3.1.0
+ * @since 4.0.0
  */
 public enum class ProcessStream {
     /**
      * The standard output.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     Output,
 
     /**
      * The standard error.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     Error,
 }

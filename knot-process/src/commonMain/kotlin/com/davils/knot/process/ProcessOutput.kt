@@ -25,7 +25,7 @@ import kotlinx.io.bytestring.ByteString
  *
  * @property stream the stream the bytes were read from.
  * @property bytes the bytes, as the process wrote them.
- * @since 3.1.0
+ * @since 4.0.0
  */
 public class ProcessOutput(public val stream: ProcessStream, public val bytes: ByteString) {
     /**
@@ -33,7 +33,7 @@ public class ProcessOutput(public val stream: ProcessStream, public val bytes: B
      *
      * @param other the value to compare with.
      * @return whether [other] is equal output.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     override fun equals(other: Any?): Boolean = other is ProcessOutput && stream == other.stream && bytes == other.bytes
 
@@ -41,7 +41,7 @@ public class ProcessOutput(public val stream: ProcessStream, public val bytes: B
      * Returns the hash of the stream and the bytes.
      *
      * @return the hash code.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     override fun hashCode(): Int = HASH_FACTOR * stream.hashCode() + bytes.hashCode()
 
@@ -49,7 +49,7 @@ public class ProcessOutput(public val stream: ProcessStream, public val bytes: B
      * Returns the stream and the number of bytes.
      *
      * @return the output.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     override fun toString(): String = "ProcessOutput($stream, bytes=${bytes.size})"
 

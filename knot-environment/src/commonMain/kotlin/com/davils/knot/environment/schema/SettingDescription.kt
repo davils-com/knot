@@ -95,7 +95,8 @@ public class SettingDescription internal constructor(setting: Setting<*>) {
     override fun hashCode(): Int = facts.hashCode()
 
     /**
-     * Returns the description in one line, such as `PORT (int, default 8080): the port to listen on`.
+     * Returns the description in one line, such as
+     * `PORT (int, optional, default 8080): the port to listen on`.
      *
      * @return the description.
      * @since 1.0.0

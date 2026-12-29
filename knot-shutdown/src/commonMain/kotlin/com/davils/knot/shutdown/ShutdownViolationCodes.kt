@@ -69,7 +69,8 @@ public object ShutdownViolationCodes {
     public val DEPENDENCY_CYCLE: ViolationCode = ViolationCode("knot.shutdown.dependency-cycle")
 
     /**
-     * A task is declared or registered under a name another task has.
+     * A task is registered with a declared shutdown under a name another task has. A name that is declared twice in one
+     * `shutdown { }` block is reported as [ViolationCode.DUPLICATE].
      *
      * @since 1.0.0
      */

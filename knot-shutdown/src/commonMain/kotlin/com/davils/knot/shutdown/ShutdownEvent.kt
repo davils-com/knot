@@ -130,7 +130,8 @@ public sealed class ShutdownEvent(public val shutdown: String) : Event {
     }
 
     /**
-     * The shutdown overran its budget and the watchdog of a JVM installation halts the process.
+     * The shutdown overran its budget and the watchdog of a process installation, on the JVM or Kotlin/Native,
+     * halts the process.
      *
      * @property exitCode the exit code of the halt.
      * @property after how long after the start of the shutdown the watchdog fired.

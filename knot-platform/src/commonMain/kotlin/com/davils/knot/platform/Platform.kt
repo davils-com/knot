@@ -136,11 +136,11 @@ public class Platform private constructor(
          * The native platform of the machine this program runs on, [Host.platform] of [Host.current], or `null` if
          * the machine has no native build or its runtime does not tell its system and architecture authoritatively.
          *
-         * On the JVM it comes from the system properties `os.name` and `os.arch`. On the `wasmJs` target it comes from
-         * `process` under Node.js and Bun and from `Deno.build` under Deno, so a program on WebAssembly finds the
-         * native platform of its machine there; in a browser and in a web worker there is none, because they report
-         * their machine only as a hint. It is read once, on first use, and then kept; it is safe to share between
-         * threads.
+         * On the JVM it comes from the system properties `os.name` and `os.arch`, on Kotlin/Native from the platform
+         * the binary was built for. On the `wasmJs` target it comes from `process` under Node.js and Bun and from
+         * `Deno.build` under Deno, so a program on WebAssembly finds the native platform of its machine there; in a
+         * browser and in a web worker there is none, because they report their machine only as a hint. It is read
+         * once, on first use, and then kept; it is safe to share between threads.
          *
          * @since 1.0.0
          */

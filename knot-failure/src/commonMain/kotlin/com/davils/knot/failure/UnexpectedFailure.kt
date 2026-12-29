@@ -31,7 +31,7 @@ import kotlin.time.Instant
  * @property severity how bad it is.
  * @property fingerprint what makes it the same as other failures.
  * @property at when it was taken in.
- * @property thread the name of the thread it was taken in on the JVM, `null` on the `wasmJs` target.
+ * @property thread the name of the thread it was taken in on the JVM, `null` on Kotlin/Native and the `wasmJs` target.
  * @property suppressed how many failures of the same fingerprint the storm guard suppressed before this one.
  * @since 1.0.0
  */

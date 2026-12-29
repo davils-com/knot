@@ -23,13 +23,13 @@ import kotlinx.coroutines.flow.Flow
  *
  * Implementations are thread-safe.
  *
- * @since 3.1.0
+ * @since 4.0.0
  */
 public interface RunningProcess {
     /**
      * The command the process runs.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val command: Command
 
@@ -41,7 +41,7 @@ public interface RunningProcess {
      * collected stops once the pipes of the operating system are full and ends at its timeout. A collection that
      * stops early drops the rest of the output.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val output: Flow<ProcessOutput>
 
@@ -51,7 +51,7 @@ public interface RunningProcess {
      * @return how the process ended, or why it did not start.
      * @throws kotlinx.coroutines.CancellationException if the scope of the launcher was cancelled before the process
      * ended; the process was ended then, too.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public suspend fun await(): ProcessResult
 
@@ -59,7 +59,7 @@ public interface RunningProcess {
      * Ends the process and its descendants: it asks them to end, and kills what is still running after the
      * termination grace of the launcher. Does nothing for a process that ended or never started.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public suspend fun terminate()
 }

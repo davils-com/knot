@@ -52,8 +52,8 @@ private const val FATAL: String = "knot-failure-fatal"
  * [FailureHandlerBuilder.logging], and runs a shutdown on a fatal one.
  *
  * Failures arrive through [report], which waits for the sinks, through [submit] and [coroutineHandler], which return at
- * once and write in the background, and, on the JVM, through the handler of uncaught exceptions that
- * `installUncaughtHandler` installs. Knot never writes a file: a crash report reaches the disk only through a
+ * once and write in the background, and, on the JVM and Kotlin/Native, through the handler of uncaught exceptions
+ * that `installUncaughtHandler` installs. Knot never writes a file: a crash report reaches the disk only through a
  * [FailureSink][com.davils.knot.failure.sink.FailureSink] of the application.
  *
  * Nothing a sink, a rule, a renderer or an observer throws ever reaches the handler as another failure: it is

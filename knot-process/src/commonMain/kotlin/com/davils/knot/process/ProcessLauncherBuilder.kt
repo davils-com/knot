@@ -29,7 +29,7 @@ private const val SUBJECT: String = "process launcher"
 /**
  * Declares a process launcher, for [processLauncher]: its name, how it ends processes and its telemetry.
  *
- * @since 3.1.0
+ * @since 4.0.0
  */
 @DavilsDsl
 public class ProcessLauncherBuilder internal constructor() : ValidatingBuilder<ProcessLauncherConfiguration>() {
@@ -39,7 +39,7 @@ public class ProcessLauncherBuilder internal constructor() : ValidatingBuilder<P
      * The name of the launcher, which events and meters carry; `processes` by default. It starts with an ASCII letter
      * or digit, holds letters, digits, `.`, `_`, `:` and `-` and is at most [ProcessLimits.MAX_NAME_LENGTH] long.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public var name: String = DEFAULT_NAME
         set(value) {
@@ -52,7 +52,7 @@ public class ProcessLauncherBuilder internal constructor() : ValidatingBuilder<P
      * default, above zero and at most [ProcessLimits.MAX_TERMINATION_GRACE]. It also bounds how long the launcher
      * waits for the output of a process that exited while a descendant still holds its streams open.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public var terminationGrace: Duration = DEFAULT_TERMINATION_GRACE
         set(value) {
@@ -63,7 +63,7 @@ public class ProcessLauncherBuilder internal constructor() : ValidatingBuilder<P
     /**
      * The event bus whose topic [ProcessEvent.TOPIC] receives the events, or `null` for none.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public var events: EventBus? = null
         set(value) {
@@ -74,7 +74,7 @@ public class ProcessLauncherBuilder internal constructor() : ValidatingBuilder<P
     /**
      * The registry that receives the meters of the launcher, or `null` for none.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public var meters: MeterRegistry? = null
         set(value) {
@@ -85,7 +85,7 @@ public class ProcessLauncherBuilder internal constructor() : ValidatingBuilder<P
     /**
      * The source of the time that the elapsed time of a process is measured with.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public var timeSource: TimeSource.WithComparableMarks = TimeSource.Monotonic
         set(value) {
@@ -98,20 +98,20 @@ public class ProcessLauncherBuilder internal constructor() : ValidatingBuilder<P
     /**
      * The defaults of a launcher.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public companion object {
         /**
          * The default [name].
          *
-         * @since 3.1.0
+         * @since 4.0.0
          */
         public const val DEFAULT_NAME: String = "processes"
 
         /**
          * The default [terminationGrace].
          *
-         * @since 3.1.0
+         * @since 4.0.0
          */
         public val DEFAULT_TERMINATION_GRACE: Duration = 2.seconds
     }

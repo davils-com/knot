@@ -54,8 +54,9 @@ public value class FailureFingerprint(public val value: String) {
         /**
          * Takes the fingerprint of [cause].
          *
-         * On the JVM the frames are the class and method names of the stack trace; on the `wasmJs` target they are
-         * the first frames of the text of the stack trace, whatever the runtime puts there.
+         * On the JVM the frames are the class and method names of the stack trace; on Kotlin/Native they are the
+         * `kfun:` symbols of its functions; on the `wasmJs` target they are the first frames of the text of the stack
+         * trace, whatever the runtime puts there.
          *
          * @param cause the failure.
          * @return its fingerprint.

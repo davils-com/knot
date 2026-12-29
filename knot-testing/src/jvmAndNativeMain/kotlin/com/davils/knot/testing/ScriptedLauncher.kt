@@ -32,7 +32,7 @@ import kotlinx.coroutines.flow.update
  * answered with [fallback]. It is safe to use from every thread and coroutine.
  *
  * @param fallback the result of a command that matches no script; [TestProcessResults.notStarted] by default.
- * @since 3.1.0
+ * @since 4.0.0
  */
 public class ScriptedLauncher(
     private val fallback: ProcessResult = TestProcessResults.notStarted(),
@@ -43,7 +43,7 @@ public class ScriptedLauncher(
     /**
      * The commands run or started so far, in the order they arrived.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val commands: List<Command> get() = recorded.value
 
@@ -53,7 +53,7 @@ public class ScriptedLauncher(
      * @param program the file name of the executable, such as `git`.
      * @param arguments the first arguments a command must pass, in their order.
      * @param result the result; its output is what [RunningProcess.output] delivers after [start].
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public fun on(program: String, vararg arguments: String, result: ProcessResult) {
         val script = Script(program = program, arguments = arguments.toList(), result = result)
@@ -65,7 +65,7 @@ public class ScriptedLauncher(
      *
      * @param command the command.
      * @return the scripted result, or the fallback.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     override suspend fun run(command: Command): ProcessResult = answer(command)
 
@@ -74,14 +74,14 @@ public class ScriptedLauncher(
      *
      * @param command the command.
      * @return the process.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     override suspend fun start(command: Command): RunningProcess = ScriptedProcess(command, answer(command))
 
     /**
      * Forgets every recorded command, but keeps the scripts.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public fun clear() {
         recorded.value = emptyList()
@@ -91,7 +91,7 @@ public class ScriptedLauncher(
      * Returns the number of scripts and recorded commands.
      *
      * @return the launcher, such as `ScriptedLauncher(2 scripts, 1 commands)`.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     override fun toString(): String = "ScriptedLauncher(${scripts.value.size} scripts, ${commands.size} commands)"
 

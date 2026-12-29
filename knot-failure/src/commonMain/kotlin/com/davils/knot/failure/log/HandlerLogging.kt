@@ -26,10 +26,10 @@ import com.davils.kore.kheck.Logger
  * The logging of a failure handler, as [HandlerLoggingBuilder] declares it.
  *
  * A handler writes what happens in it to the child `failure` of [logger]: reported and ignored failures, the writes of
- * its sinks, the failures of its classification rules, its fatal action and, on the JVM, its handler of uncaught
- * exceptions, and its closing. A reported failure writes one record that carries the number of failures the storm
- * guard suppressed since the last one; a suppressed failure writes none. Messages are constant sentences; the names of
- * sinks and origins appear only as values of fields. The message of a failure reaches the log only with
+ * its sinks, the failures of its classification rules, its fatal action and, on the JVM and Kotlin/Native, its handler
+ * of uncaught exceptions, and its closing. A reported failure writes one record that carries the number of failures the
+ * storm guard suppressed since the last one; a suppressed failure writes none. Messages are constant sentences; the
+ * names of sinks and origins appear only as values of fields. The message of a failure reaches the log only with
  * [areMessagesLogged] or [FailureLogging.Full].
  *
  * @property logger the logger of the handler; [Logger.None] writes nothing.

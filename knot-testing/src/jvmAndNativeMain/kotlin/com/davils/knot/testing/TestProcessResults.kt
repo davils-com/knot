@@ -24,7 +24,7 @@ import kotlin.time.Duration
 /**
  * Ready results of processes, for a [ScriptedLauncher] and for tests of code that reads them.
  *
- * @since 3.1.0
+ * @since 4.0.0
  */
 public object TestProcessResults {
     /**
@@ -35,7 +35,7 @@ public object TestProcessResults {
      * @param error what the process wrote to its standard error, encoded as UTF-8.
      * @param elapsed how long it ran; zero by default.
      * @return the result.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public fun exited(
         exitCode: Int = ProcessResult.SUCCESS_EXIT_CODE,
@@ -56,7 +56,7 @@ public object TestProcessResults {
      * @param error what the process wrote to its standard error before, encoded as UTF-8.
      * @param elapsed how long it ran; zero by default.
      * @return the result.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public fun timedOut(
         output: String = "",
@@ -73,7 +73,7 @@ public object TestProcessResults {
      *
      * @param reason why; [StartFailure.NotFound] by default.
      * @return the result.
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public fun notStarted(reason: StartFailure = StartFailure.NotFound): ProcessResult.NotStarted =
         ProcessResult.NotStarted(reason)

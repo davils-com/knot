@@ -25,10 +25,10 @@ import com.davils.kore.kheck.Logger
  * The logging of a shutdown, as [ShutdownLoggingBuilder] declares it.
  *
  * A shutdown writes what happens in it to the child `shutdown` of [logger]: refused registrations, its start, its
- * phases, every task, its end, the escalation of the watchdog and, on the JVM, the shutdown hook, the fatal error
- * trigger and the uninstallation of a process installation. Messages are constant sentences; the names of tasks and of
- * the shutdown and the sources of a request appear only as values of fields. The message of a failure reaches the log
- * only with [FailureLogging.Full].
+ * phases, every task, its end and, on the JVM and Kotlin/Native, the escalation of the watchdog, the shutdown hook, the
+ * fatal error trigger and the uninstallation of a process installation. Messages are constant sentences; the names of
+ * tasks and of the shutdown and the sources of a request appear only as values of fields. The message of a failure
+ * reaches the log only with [FailureLogging.Full].
  *
  * @property logger the logger of the shutdown; [Logger.None] writes nothing.
  * @property failures how much of failures the log shows.

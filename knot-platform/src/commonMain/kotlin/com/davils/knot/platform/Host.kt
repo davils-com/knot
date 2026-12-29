@@ -27,10 +27,10 @@ private const val UNKNOWN: String = "unknown"
  * The machine and the runtime a program runs on: the [runtime], the [system] and the [architecture] behind it, and
  * where each fact comes from.
  *
- * On the JVM the facts come from the system properties. On the `wasmJs` target the same klib detects whether it runs
- * in a browser window, a web worker, Node.js, Deno or Bun, and reads the system and the architecture of the machine
- * behind it: authoritatively from `process` or `Deno.build`, and as a hint from the client hints and the user agent of
- * a browser. No native build target is needed for any of it.
+ * On the JVM the facts come from the system properties and on Kotlin/Native from the platform the binary was built
+ * for. On the `wasmJs` target the same klib detects whether it runs in a browser window, a web worker, Node.js, Deno or
+ * Bun, and reads the system and the architecture of the machine behind it: authoritatively from `process` or
+ * `Deno.build`, and as a hint from the client hints and the user agent of a browser.
  *
  * A host is immutable and safe to share between threads. Two hosts are equal when every fact and its source are equal.
  *
@@ -157,8 +157,8 @@ public class Host private constructor(
          * `architecture` and `bitness` as well.
          *
          * Browsers that offer `navigator.userAgentData.getHighEntropyValues`, the Chromium family today, answer
-         * asynchronously; elsewhere, on the JVM and outside a browser, the result equals [current]. The answer is a
-         * hint, see [DetectionSource.ClientHints].
+         * asynchronously; everywhere else, on the JVM, on Kotlin/Native and in every other runtime, the result equals
+         * [current]. The answer is a hint, see [DetectionSource.ClientHints].
          *
          * @return the host with the architecture of the client hints where a browser offers them.
          * @since 1.0.0
@@ -168,9 +168,11 @@ public class Host private constructor(
         /**
          * Derives a host from the facts of [probe].
          *
-         * The runtime is the first that the facts show, in the order JVM, Deno, Bun, Node.js, service worker, shared
-         * worker, dedicated worker and browser window. The system and the architecture come from the first source
-         * that names a known one, in the order of [DetectionSource]. A text longer than its bound of
+         * The runtime is the first that the facts show, in the order JVM, Kotlin/Native, Deno, Bun, Node.js, service
+         * worker, shared worker, dedicated worker and browser window. The system and the architecture come from the
+         * first source that names a known one, in the order [DetectionSource.SystemProperty],
+         * [DetectionSource.NativePlatform], [DetectionSource.DenoBuild], [DetectionSource.Process],
+         * [DetectionSource.ClientHints] and [DetectionSource.UserAgent]. A text longer than its bound of
          * [PlatformLimits] or [Limits.MAX_NAME_LENGTH][com.davils.kore.core.Limits.MAX_NAME_LENGTH], or with a
          * character outside printable ASCII, is ignored before it is compared.
          *

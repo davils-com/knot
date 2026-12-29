@@ -28,62 +28,62 @@ import kotlin.time.Duration.Companion.minutes
  * can exhaust the memory of the application or keep a child process alive forever. Raising a limit is a compatible
  * change, lowering one a breaking change.
  *
- * @since 3.1.0
+ * @since 4.0.0
  */
 public object ProcessLimits {
     /**
      * The longest name of a launcher: an ASCII letter or digit first, then letters, digits, `.`, `_`, `:` and `-`.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public const val MAX_NAME_LENGTH: Int = 128
 
     /**
      * The longest path of an executable or a working directory, in characters.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public const val MAX_PATH_LENGTH: Int = 4_096
 
     /**
      * The most arguments one command passes.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public const val MAX_ARGUMENTS: Int = Limits.MAX_ARGUMENTS
 
     /**
      * The longest single argument, in characters.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public const val MAX_ARGUMENT_LENGTH: Int = Limits.MAX_ARGUMENT_LENGTH
 
     /**
      * The most characters all arguments of one command hold together.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public const val MAX_COMMAND_LENGTH: Int = 1_048_576
 
     /**
      * The most environment variables a child process receives.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public const val MAX_VARIABLES: Int = 4_096
 
     /**
      * The most characters the name and the value of one environment variable hold together.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public const val MAX_VARIABLE_LENGTH: Int = 131_072
 
     /**
      * The most bytes a command writes to the standard input of its process.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public const val MAX_INPUT_BYTES: Int = 64 * 1_024 * 1_024
 
@@ -91,21 +91,21 @@ public object ProcessLimits {
      * The highest output limit of a command: the most bytes [ProcessLauncher.run] keeps of the standard output and
      * the standard error of a process together.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public const val MAX_OUTPUT_LIMIT: Int = 256 * 1_024 * 1_024
 
     /**
      * The longest timeout of a command.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val MAX_TIMEOUT: Duration = 24.hours
 
     /**
      * The longest a launcher waits for a process to end after it asked it to before it kills it.
      *
-     * @since 3.1.0
+     * @since 4.0.0
      */
     public val MAX_TERMINATION_GRACE: Duration = 1.minutes
 }
