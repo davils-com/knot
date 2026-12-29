@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 4.0.1 - 2026-12-29
+
+### Changed
+
+- **Knot builds on Kore 3.5.0, konfetti 2.1.2, kollect 3.1.0, Kreate 5.12.2 and the pipeline of kotlin-workflow
+  2.2.0.** The JVM variants of every module now declare `org.gradle.jvm.version` 25, so Gradle refuses Knot on an older
+  JDK when it resolves the dependencies and not at run time. A constraint raises atomicfu to 0.33.0, so every target
+  resolves the same version.
+- Linux and macOS start processes and listen to termination signals through the same code. What `knot-process` and
+  `knot-shutdown` do is unchanged ([#3](https://github.com/davils-com/knot/issues/3)).
+
+### Fixed
+
+- **`knot-bom` manages the `-jvm` artifact of every module**, such as `com.davils:knot-shutdown-jvm`, so a Maven build
+  that imports it needs no version of its own for them ([#1](https://github.com/davils-com/knot/issues/1)).
+- **The documentation says what Knot does.** The example of `command` in the README and the KDoc compiles, the
+  declarations of `knot-process`, `ScriptedLauncher` and `TestProcessResults` name 4.0.0 as their first version, and
+  the KDoc of the host, the environment, the shutdown and the failure handler covers Kotlin/Native. The KDoc of
+  `Host.detect` names the order of the sources, that of `SettingDescription.toString` the text it returns and that of
+  `ShutdownViolationCodes.DUPLICATE_TASK` when it is reported
+  ([#2](https://github.com/davils-com/knot/issues/2)).
+
 ## 4.0.0 - 2026-12-11
 
 ### Added
