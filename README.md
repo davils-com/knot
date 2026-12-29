@@ -61,7 +61,36 @@ dependencies {
 ```
 
 In a multiplatform project, declare it in `commonMain`; Gradle picks the artifact of each target. A Maven build names
-the JVM artifacts directly, such as `com.davils:knot-shutdown-jvm`.
+the JVM artifacts directly, such as `com.davils:knot-shutdown-jvm`; the BOM manages their versions as well:
+
+```xml
+<!-- pom.xml -->
+<repositories>
+    <repository>
+        <id>davils</id>
+        <url>https://repo.davils.com/releases</url>
+    </repository>
+</repositories>
+
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>com.davils</groupId>
+            <artifactId>knot-bom</artifactId>
+            <version>4.0.1</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+
+<dependencies>
+    <dependency>
+        <groupId>com.davils</groupId>
+        <artifactId>knot-shutdown-jvm</artifactId>
+    </dependency>
+</dependencies>
+```
 
 ## Platform
 
