@@ -108,11 +108,11 @@ The following are **not** vulnerabilities in Knot:
   leaves the group, such as one that calls `setsid`, or that breaks away from the job survives. On Windows a graceful
   end is a forcible one, as on the JVM.
 - On Linux and macOS the first launcher sets `SIGPIPE` of the process to ignored if it was at its default, as the JVM
-  does, so that a child that closes its input fails a write instead of ending the application. `posix_spawn` is
-  resolved through `dlsym` because Kotlin/Native does not bind it; a C library without it fails every start closed. On
-  Linux a descriptor that another thread of the same process opens without `O_CLOEXEC` while a child starts may reach
-  the child where the C library cannot close every inherited descriptor; macOS closes every descriptor the child is
-  not handed.
+  does, so that a child that closes its input fails a write instead of ending the application. `posix_spawn` is resolved
+  through `dlsym` because Kotlin/Native does not bind all of it on either system; a C library without it fails every
+  start closed. On Linux a descriptor that another thread of the same process opens without `O_CLOEXEC` while a child
+  starts may reach the child where the C library cannot close every inherited descriptor; macOS closes every descriptor
+  the child is not handed.
 - The storm guard forgets the oldest windows once it tracks `FailureLimits.MAX_TRACKED_FINGERPRINTS` fingerprints, so
   a flood of distinct failures can be reported more often than `maxReports` per fingerprint.
 - `@DavilsInternal` is a compile-time opt-in, not an access boundary. Kotlin `internal` is public in JVM bytecode:

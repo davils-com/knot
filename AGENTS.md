@@ -58,10 +58,12 @@ and under Bun as well.
   adds: the `process` package of `knot-shutdown`, `installUncaughtHandler` and `exitThrough` of `knot-failure` and the
   recording runtime and the scripted process launcher of `knot-testing`. The `wasmJs` target has no shutdown hook, no handler of uncaught exceptions and
   no way to end its process; an application there calls `Shutdown.initiate` itself.
-- What only Kotlin/Native offers lives in `src/nativeMain/kotlin`, what needs the full `platform.posix` of Linux and
-  macOS in `src/linuxMain/kotlin` and `src/macosMain/kotlin`, and what needs `platform.windows` in
-  `src/mingwMain/kotlin`. Linux and macOS share no source set yet, so their adapters, such as `LinuxCalls` and
-  `MacosCalls`, are kept identical by hand behind one internal interface.
+- What only Kotlin/Native offers lives in `src/nativeMain/kotlin`, what Linux and macOS share in
+  `src/posixMain/kotlin`, the source set Kreate's `sharedSourceSets { posix }` adds, and what needs `platform.windows`
+  in `src/mingwMain/kotlin`. `posixMain` sees no declaration whose integer types differ in width between Linux and
+  macOS, such as `mode_t`, `nfds_t` or `sigset_t`; only `assemble` shows it. Such a call goes behind an
+  `internal expect fun` with its `actual` in `src/linuxMain/kotlin` and `src/macosMain/kotlin`, as `PlatformTypes` of
+  `knot-process` does, and nothing else goes there.
 - A platform difference hides behind an `internal expect fun` in `<Role>.kt` with its `actual` in `<Role>.jvm.kt`,
   `<Role>.native.kt` or the files of the leaves, and `<Role>.wasmJs.kt`, such as `HostFacts` of `knot-platform`,
   `ResourceClosing` and `platformShutdownRuntime` of `knot-shutdown`, `FailureFrames` of `knot-failure` and
@@ -71,9 +73,11 @@ and under Bun as well.
 - JavaScript interop is written with `js("...")` or `@JsFun` in `src/wasmJsMain/kotlin` only, behind a file-level
   `@file:OptIn(ExperimentalWasmJsInterop::class)`. Every access to `process`, `Deno`, `Bun`, `window`, `navigator` and
   the worker scopes is guarded, so that it gives nothing instead of failing in a runtime that lacks it.
-- C interop uses only the platform libraries Kotlin/Native ships. A C function they don't bind, such as `posix_spawn`,
-  is resolved once through `dlsym` and refused when it is missing, never declared with a library of Knot's own.
-  Experimental native API is used through a local or file-level `@OptIn` and never appears in a public signature.
+- C interop uses only the platform libraries Kotlin/Native ships. `posix_spawn` and its helpers are resolved once
+  through `dlsym` and refused when they are missing: `platform.linux` lacks `posix_spawn_file_actions_addclosefrom_np`
+  and `posix_spawn_file_actions_addchdir_np`, macOS binds none of them, and a cinterop for macOS could be compiled on a
+  macOS host only, while the release is published from Linux. Experimental native API is used through a local or
+  file-level `@OptIn` and never appears in a public signature.
 - A signal handler or a console control handler does nothing but hand the event to a thread: the POSIX handler writes
   one byte to a self-pipe, and Kotlin code runs only on the watcher thread.
 
@@ -238,7 +242,7 @@ failures and messages that reach a failure handler. Knot is built so that a mist
 - One `context` per behaviour or function; test names read as sentences.
 - Tests live in `src/commonUnitTest/kotlin`, which runs on every target, in the package of the code they test. A test
   that needs a process lives in `src/jvmAndNativeUnitTest/kotlin`, one that needs the JVM in `src/jvmUnitTest/kotlin`
-  and one that needs Kotlin/Native in `src/nativeTest/kotlin`, `src/linuxTest/kotlin` or `src/mingwTest/kotlin`; a
+  and one that needs Kotlin/Native in `src/nativeTest/kotlin`, `src/posixTest/kotlin` or `src/mingwTest/kotlin`; a
   test of common code stays common wherever it can.
   `src/test` is rejected by the build. A `fixture` folder holds at least two files.
 - Time is virtual: shutdowns and failure handlers take the clock and the time source of the test scheduler of Kotest
@@ -246,7 +250,7 @@ failures and messages that reach a failure handler. Knot is built so that a mist
 - What ends a process is tested in a child JVM: the process tests of `knot-shutdown` start `ShutdownProbe` with a
   scenario and check its exit code and output, and those of `knot-process` start `ProcessProbe` to echo, exit, flood,
   sleep and spawn a grandchild that must end with its parent. On Kotlin/Native the launcher runs real system programs
-  in `nativeTest`, and `linuxTest` checks that a whole process tree ends and that a signal raised at the process
+  in `nativeTest`, and `posixTest` checks that a whole process tree ends and that a signal raised at the process
   runs its shutdown hooks. The launcher itself is tested in common code against a fake of its internal `Spawner`
   seam, on virtual time.
 - Property tests with adversarial generators for every parser and every security invariant.

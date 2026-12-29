@@ -14,19 +14,9 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalForeignApi::class)
-
 package com.davils.knot.process.internal
 
-import kotlinx.cinterop.ByteVar
-import kotlinx.cinterop.CPointer
-import kotlinx.cinterop.ExperimentalForeignApi
-import kotlinx.cinterop.convert
-import platform.posix.read
-import platform.posix.write
-
-internal actual fun readDescriptor(descriptor: Int, buffer: CPointer<ByteVar>, count: Int): Int =
-    read(descriptor, buffer, count.convert()).convert()
-
-internal actual fun writeDescriptor(descriptor: Int, bytes: CPointer<ByteVar>, count: Int): Int =
-    write(descriptor, bytes, count.convert()).convert()
+internal actual fun platformSpawner(): Spawner = PosixSpawner(
+    calls = CLibrary,
+    lookup = ExecutableLookup(isWindows = false, pathSeparator = ':', files = PosixFiles(CLibrary)),
+)

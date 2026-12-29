@@ -23,26 +23,19 @@ import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.IntVar
 import kotlinx.cinterop.alloc
 import kotlinx.cinterop.allocArray
-import kotlinx.cinterop.convert
 import kotlinx.cinterop.get
 import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.ptr
-import kotlinx.cinterop.reinterpret
-import kotlinx.cinterop.sizeOf
 import kotlinx.cinterop.value
 import platform.posix.EINTR
 import platform.posix.FD_CLOEXEC
 import platform.posix.F_SETFD
-import platform.posix.POLLIN
 import platform.posix.RTLD_NOW
 import platform.posix.SIGKILL
 import platform.posix.SIGPIPE
-import platform.posix.SIGSTOP
 import platform.posix.SIGTERM
 import platform.posix.SIG_DFL
 import platform.posix.SIG_IGN
-import platform.posix.S_IFMT
-import platform.posix.S_IFREG
 import platform.posix.WNOHANG
 import platform.posix.X_OK
 import platform.posix.access
@@ -52,34 +45,24 @@ import platform.posix.errno
 import platform.posix.fcntl
 import platform.posix.kill
 import platform.posix.pipe
-import platform.posix.poll
-import platform.posix.pollfd
-import platform.posix.sigdelset
-import platform.posix.sigemptyset
-import platform.posix.sigfillset
 import platform.posix.signal
-import platform.posix.sigset_t
-import platform.posix.stat
 import platform.posix.waitpid
 
 private const val PIPE_ENDS: Int = 2
 private const val WORD_BYTES: Int = 8
 private const val FAILED: Int = -1
 
-internal object LinuxCalls : PosixCalls, FileModes {
+internal object CLibrary : PosixCalls, FileModes {
     private val program: COpaquePointer? by lazy { dlopen(null, RTLD_NOW) }
 
-    override val spawnFlags: Int = 0
+    override val spawnFlags: Int = platformSpawnFlags()
 
-    override val signalSetWords: Int = (sizeOf<sigset_t>().toInt() + WORD_BYTES - 1) / WORD_BYTES
+    override val signalSetWords: Int = (signalSetBytes() + WORD_BYTES - 1) / WORD_BYTES
 
     override fun symbol(name: String): COpaquePointer? = program?.let { handle -> dlsym(handle, name) }
 
     override fun prepareSignals(blocked: COpaquePointer, defaults: COpaquePointer) {
-        val _ = sigemptyset(blocked.reinterpret())
-        val _ = sigfillset(defaults.reinterpret())
-        val _ = sigdelset(defaults.reinterpret(), SIGKILL)
-        val _ = sigdelset(defaults.reinterpret(), SIGSTOP)
+        fillSignalSets(blocked = blocked, defaults = defaults)
     }
 
     override fun openPipe(): Pair<Int, Int>? = memScoped {
@@ -90,13 +73,10 @@ internal object LinuxCalls : PosixCalls, FileModes {
         pair
     }
 
-    override fun waitReadable(descriptor: Int, timeoutMillis: Int): Boolean = memScoped {
-        val watched = alloc<pollfd>()
-        watched.fd = descriptor
-        watched.events = POLLIN.convert()
-        val ready = poll(watched.ptr, 1.convert(), timeoutMillis)
+    override fun waitReadable(descriptor: Int, timeoutMillis: Int): Boolean {
+        val ready = pollInput(descriptor, timeoutMillis)
         val isFailed = ready < 0 && errno != EINTR
-        ready > 0 || isFailed
+        return ready > 0 || isFailed
     }
 
     override fun reap(pid: Int): Int = memScoped {
@@ -112,12 +92,7 @@ internal object LinuxCalls : PosixCalls, FileModes {
         val _ = kill(target, number)
     }
 
-    override fun isFile(path: String): Boolean = memScoped {
-        val info = alloc<stat>()
-        val isKnown = stat(path, info.ptr) == 0
-        val mode = info.st_mode.convert<Int>() and S_IFMT
-        isKnown && mode == S_IFREG
-    }
+    override fun isFile(path: String): Boolean = isRegularFile(path)
 
     override fun isExecutable(path: String): Boolean = access(path, X_OK) == 0
 

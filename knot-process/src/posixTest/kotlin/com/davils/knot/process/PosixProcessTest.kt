@@ -18,7 +18,7 @@
 
 package com.davils.knot.process
 
-import com.davils.knot.process.internal.LinuxCalls
+import com.davils.knot.process.internal.CLibrary
 import com.davils.knot.process.internal.SpawnFunctions
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.nulls.shouldNotBeNull
@@ -89,7 +89,7 @@ class PosixProcessTest : FunSpec({
     }
 
     test("the C library offers every function the spawner needs") {
-        val functions = SpawnFunctions.resolve(LinuxCalls).shouldNotBeNull()
+        val functions = SpawnFunctions.resolve(CLibrary).shouldNotBeNull()
 
         functions.addDirectory.shouldNotBeNull()
     }

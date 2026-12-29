@@ -18,15 +18,15 @@
 
 package com.davils.knot.process.internal
 
-import kotlinx.cinterop.ByteVar
-import kotlinx.cinterop.CPointer
+import kotlinx.cinterop.COpaquePointer
 import kotlinx.cinterop.ExperimentalForeignApi
-import kotlinx.cinterop.convert
-import platform.posix.read
-import platform.posix.write
 
-internal actual fun readDescriptor(descriptor: Int, buffer: CPointer<ByteVar>, count: Int): Int =
-    read(descriptor, buffer, count.convert()).convert()
+internal expect fun platformSpawnFlags(): Int
 
-internal actual fun writeDescriptor(descriptor: Int, bytes: CPointer<ByteVar>, count: Int): Int =
-    write(descriptor, bytes, count.convert()).convert()
+internal expect fun signalSetBytes(): Int
+
+internal expect fun fillSignalSets(blocked: COpaquePointer, defaults: COpaquePointer)
+
+internal expect fun pollInput(descriptor: Int, timeoutMillis: Int): Int
+
+internal expect fun isRegularFile(path: String): Boolean
