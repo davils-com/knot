@@ -93,8 +93,7 @@ public class Platform private constructor(
      * @return `true` if [other] is an equal platform.
      * @since 1.0.0
      */
-    override fun equals(other: Any?): Boolean =
-        other is Platform && operatingSystem == other.operatingSystem && architecture == other.architecture
+    override fun equals(other: Any?): Boolean = other is Platform && identifier == other.identifier
 
     /**
      * Returns a hash code derived from the [identifier], consistent with [equals].

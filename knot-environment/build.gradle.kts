@@ -26,4 +26,8 @@ kreate {
 
 dependencies {
     commonMainApi(libs.kore.core)
+
+    constraints {
+        commonMainApi(libs.kotlinx.atomicfu)
+    }
 }

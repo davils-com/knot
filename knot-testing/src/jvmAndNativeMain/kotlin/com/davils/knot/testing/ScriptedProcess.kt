@@ -31,18 +31,26 @@ internal class ScriptedProcess(override val command: Command, private val result
     override val output: Flow<ProcessOutput> = chunksOf(result).asFlow()
 
     override suspend fun await(): ProcessResult = when (result) {
-        is ProcessResult.Exited -> ProcessResult.Exited(
-            exitCode = result.exitCode,
-            output = NOTHING,
-            error = NOTHING,
-            elapsed = result.elapsed,
-        )
+        is ProcessResult.Exited -> {
+            ProcessResult.Exited(
+                exitCode = result.exitCode,
+                output = NOTHING,
+                error = NOTHING,
+                elapsed = result.elapsed,
+            )
+        }
 
-        is ProcessResult.TimedOut -> ProcessResult.TimedOut(output = NOTHING, error = NOTHING, elapsed = result.elapsed)
+        is ProcessResult.TimedOut -> {
+            ProcessResult.TimedOut(output = NOTHING, error = NOTHING, elapsed = result.elapsed)
+        }
 
-        is ProcessResult.OutputExceeded -> result
+        is ProcessResult.OutputExceeded -> {
+            result
+        }
 
-        is ProcessResult.NotStarted -> result
+        is ProcessResult.NotStarted -> {
+            result
+        }
     }
 
     override suspend fun terminate(): Unit = Unit

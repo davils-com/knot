@@ -1,19 +1,24 @@
 [versions]
 kotlin = "2.5.0"
-kreate = "5.10.0"
-kore = "3.4.1"
-konfetti = "2.1.1"
-kollect = "3.0.0"
+kreate = "5.12.2"
+kore = "3.5.0"
+konfetti = "2.1.2"
+kollect = "3.1.0"
+atomicfu = "0.33.0"
 coroutines = "1.11.0"
 kotlinx-io = "0.9.3"
 
 # classpath patches to fix vulnerabilities
 #noinspection UnusedVersionCatalogEntry
-tooling-jackson = "2.23.0"
+tooling-jackson = "2.23.1"
 #noinspection UnusedVersionCatalogEntry
 tooling-bouncycastle = "1.87"
 #noinspection UnusedVersionCatalogEntry
-tooling-opentelemetry = "1.67.0"
+tooling-opentelemetry = "1.69.1"
+#noinspection UnusedVersionCatalogEntry
+tooling-guava = "33.8.0-jre"
+#noinspection UnusedVersionCatalogEntry
+tooling-lz4 = "1.17.1"
 
 [libraries]
 # kore
@@ -33,6 +38,8 @@ kollect-otlp = { module = "com.davils:kollect-otlp", version.ref = "kollect" }
 # coroutines
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-io-bytestring = { module = "org.jetbrains.kotlinx:kotlinx-io-bytestring", version.ref = "kotlinx-io" }
+# atomicfu: lifted by a constraint, so Kore, the coroutines and kotlinx-io share one version on every target
+kotlinx-atomicfu = { module = "org.jetbrains.kotlinx:atomicfu", version.ref = "atomicfu" }
 
 # actual plugins, but needed as dependencies in build-logic
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }

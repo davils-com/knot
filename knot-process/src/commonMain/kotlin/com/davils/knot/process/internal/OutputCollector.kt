@@ -37,20 +37,26 @@ internal class OutputCollector(private val limit: Int) {
     }
 
     fun into(result: ProcessResult): ProcessResult = when (result) {
-        is ProcessResult.Exited -> ProcessResult.Exited(
-            exitCode = result.exitCode,
-            output = output.toByteString(),
-            error = error.toByteString(),
-            elapsed = result.elapsed,
-        )
+        is ProcessResult.Exited -> {
+            ProcessResult.Exited(
+                exitCode = result.exitCode,
+                output = output.toByteString(),
+                error = error.toByteString(),
+                elapsed = result.elapsed,
+            )
+        }
 
-        is ProcessResult.TimedOut -> ProcessResult.TimedOut(
-            output = output.toByteString(),
-            error = error.toByteString(),
-            elapsed = result.elapsed,
-        )
+        is ProcessResult.TimedOut -> {
+            ProcessResult.TimedOut(
+                output = output.toByteString(),
+                error = error.toByteString(),
+                elapsed = result.elapsed,
+            )
+        }
 
-        is ProcessResult.OutputExceeded, is ProcessResult.NotStarted -> result
+        is ProcessResult.OutputExceeded, is ProcessResult.NotStarted -> {
+            result
+        }
     }
 
     private fun builderOf(stream: ProcessStream): ByteStringBuilder = when (stream) {

@@ -27,4 +27,8 @@ kreate {
 dependencies {
     commonMainApi(libs.kore.core)
     wasmJsMainImplementation(libs.kotlinx.coroutines.core)
+
+    constraints {
+        commonMainApi(libs.kotlinx.atomicfu)
+    }
 }
