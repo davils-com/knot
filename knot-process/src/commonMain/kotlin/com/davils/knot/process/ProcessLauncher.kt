@@ -16,6 +16,8 @@
 
 package com.davils.knot.process
 
+import kotlin.time.Duration
+
 /**
  * Starts the processes of commands.
  *
@@ -50,4 +52,26 @@ public interface ProcessLauncher {
      * @since 4.0.0
      */
     public suspend fun start(command: Command): RunningProcess
+
+    /**
+     * Starts [command] and keeps its standard input open, so that the caller can talk with the process while it runs.
+     *
+     * The input of the command, if it has one, is written first. The process runs in the scope of the launcher until
+     * it ends, its [lifetime] passes or [RunningProcess.terminate] ends it. The timeout of the command does not apply:
+     * it bounds a command that does one thing, while a process that is talked with lives as long as the conversation.
+     * As with [start], the output limit does not apply either, what is not read holds the process back, and a process
+     * that cannot start is returned as well.
+     *
+     * An implementation outside of Knot that does not support it throws an [UnsupportedOperationException].
+     *
+     * @param command the command.
+     * @param lifetime how long the process may run before it is ended, counted from its start; without a bound by
+     * default.
+     * @return the process.
+     * @throws IllegalArgumentException if [lifetime] is not above zero.
+     * @throws UnsupportedOperationException if the launcher does not support it.
+     * @since 4.1.0
+     */
+    public suspend fun open(command: Command, lifetime: Duration = Duration.INFINITE): InteractiveProcess =
+        throw UnsupportedOperationException("This launcher does not keep the input of a process open")
 }

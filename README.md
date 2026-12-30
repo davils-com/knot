@@ -50,7 +50,7 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation(platform("com.davils:knot-bom:4.0.1"))
+    implementation(platform("com.davils:knot-bom:4.1.0"))
     implementation("com.davils:knot-platform")
     implementation("com.davils:knot-environment")
     implementation("com.davils:knot-shutdown")
@@ -77,7 +77,7 @@ the JVM artifacts directly, such as `com.davils:knot-shutdown-jvm`; the BOM mana
         <dependency>
             <groupId>com.davils</groupId>
             <artifactId>knot-bom</artifactId>
-            <version>4.0.1</version>
+            <version>4.1.0</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -257,6 +257,11 @@ when (val result = launcher.run(status)) {
 val clone = launcher.start(command("git") { arguments("clone", "--progress", "--", url, target) })
 clone.output.collect { chunk -> progress(chunk) }        // read while the process runs
 clone.await()
+
+val server = launcher.open(command("language-server") { argument("--stdio") })   // keeps its input open
+server.write(request)                                     // false once the process no longer takes input
+server.closeInput()
+server.await()
 ```
 
 A command never runs through a shell: every argument reaches the process as it is. The process receives only the
@@ -265,7 +270,9 @@ files are refused on Windows. A timeout, cancelling the caller or `terminate()` 
 to end and kills what still runs after the termination grace. The JVM starts processes with `ProcessBuilder`; Linux and
 macOS use `posix_spawn` and give every child its own process group, and Windows uses `CreateProcessW`, hands the child
 only its pipes and puts it into a Job Object, so that ending it ends its tree. `run` keeps the output up to the output limit of the
-command and ends a process that writes more. Events on the topic `knot.process` and the meters carry the program name
+command and ends a process that writes more. `open` is for a process the application talks with: it runs without a time
+limit unless `lifetime` sets one, every `write` reaches it as a whole and in order, and a process that does not read
+holds the writer back. Events on the topic `knot.process` and the meters carry the program name
 only, never arguments, variables or output.
 
 ## Logging
@@ -339,6 +346,7 @@ val runtime = RecordingShutdownRuntime()                    // JVM and native: r
 shutdown.install(runtime).exit()                            // throws ProcessExit instead of ending the process
 val launcher = ScriptedLauncher()
 launcher.on("git", "status", result = TestProcessResults.exited(output = "clean"))
+launcher.onOpen("server") { input.collect { line -> write(answerTo(line)) }; 0 }
 launcher.commands                                           // every command it was asked to run
 ```
 

@@ -27,6 +27,7 @@ private const val NONE: String = "none"
 
 private val modes: Map<String, (List<String>) -> Unit> = mapOf(
     "echo" to { _ -> echo() },
+    "answer" to { _ -> answer() },
     "exit" to { arguments -> exit(arguments.first().toInt()) },
     "variable" to { arguments -> print(System.getenv(arguments.first()) ?: NONE) },
     "flood" to { _ -> flood() },
@@ -42,6 +43,14 @@ fun main(arguments: Array<String>) {
 private fun echo() {
     System.`in`.copyTo(System.out)
     System.out.flush()
+}
+
+private fun answer() {
+    val lines = generateSequence(::readlnOrNull)
+    lines.forEach { line ->
+        System.out.write("answer $line\n".encodeToByteArray())
+        System.out.flush()
+    }
 }
 
 private fun exit(code: Int) {

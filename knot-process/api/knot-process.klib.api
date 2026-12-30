@@ -45,9 +45,15 @@ final enum class com.davils.knot.process/StartFailure : kotlin/Enum<com.davils.k
     final fun values(): kotlin/Array<com.davils.knot.process/StartFailure> // com.davils.knot.process/StartFailure.values|values#static(){}[0]
 }
 
+abstract interface com.davils.knot.process/InteractiveProcess : com.davils.knot.process/RunningProcess { // com.davils.knot.process/InteractiveProcess|null[0]
+    abstract fun closeInput() // com.davils.knot.process/InteractiveProcess.closeInput|closeInput(){}[0]
+    abstract suspend fun write(kotlinx.io.bytestring/ByteString): kotlin/Boolean // com.davils.knot.process/InteractiveProcess.write|write(kotlinx.io.bytestring.ByteString){}[0]
+}
+
 abstract interface com.davils.knot.process/ProcessLauncher { // com.davils.knot.process/ProcessLauncher|null[0]
     abstract suspend fun run(com.davils.knot.process/Command): com.davils.knot.process/ProcessResult // com.davils.knot.process/ProcessLauncher.run|run(com.davils.knot.process.Command){}[0]
     abstract suspend fun start(com.davils.knot.process/Command): com.davils.knot.process/RunningProcess // com.davils.knot.process/ProcessLauncher.start|start(com.davils.knot.process.Command){}[0]
+    open suspend fun open(com.davils.knot.process/Command, kotlin.time/Duration = ...): com.davils.knot.process/InteractiveProcess // com.davils.knot.process/ProcessLauncher.open|open(com.davils.knot.process.Command;kotlin.time.Duration){}[0]
 }
 
 abstract interface com.davils.knot.process/RunningProcess { // com.davils.knot.process/RunningProcess|null[0]

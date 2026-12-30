@@ -22,6 +22,7 @@ import com.davils.knot.process.ProcessResult
 import com.davils.knot.process.StartFailure
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.io.bytestring.ByteString
 
 internal class UnstartedProcess(override val command: Command, reason: StartFailure) : Supervised {
     private val result: ProcessResult = ProcessResult.NotStarted(reason)
@@ -33,6 +34,10 @@ internal class UnstartedProcess(override val command: Command, reason: StartFail
     override suspend fun terminate(): Unit = Unit
 
     override fun markExceeded(): Unit = Unit
+
+    override suspend fun write(bytes: ByteString): Boolean = false
+
+    override fun closeInput(): Unit = Unit
 
     override fun toString(): String = "RunningProcess($command, $result)"
 }

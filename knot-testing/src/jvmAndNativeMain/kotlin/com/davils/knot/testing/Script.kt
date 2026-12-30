@@ -16,12 +16,6 @@
 
 package com.davils.knot.testing
 
-import com.davils.knot.process.Command
 import com.davils.knot.process.ProcessResult
 
-internal class Script(private val program: String, private val arguments: List<String>, val result: ProcessResult) {
-    fun matches(command: Command): Boolean {
-        val leading = command.arguments.take(arguments.size)
-        return command.program == program && leading == arguments
-    }
-}
+internal class Script(val matcher: CommandMatcher, val result: ProcessResult)

@@ -21,7 +21,11 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.comparables.shouldBeLessThan
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.launch
+import kotlinx.io.bytestring.ByteString
 import kotlinx.io.bytestring.decodeToString
 import kotlinx.io.bytestring.encodeToByteString
 import kotlin.time.Duration.Companion.seconds
@@ -43,6 +47,33 @@ class ProcessLauncherNativeTest : FunSpec({
 
         outputOf(result) shouldBe "hello"
         result.isSuccess shouldBe true
+    }
+
+    test("talks with a process until its input is closed").config(enabled = !isWindows) {
+        val process = launcher.open(command("/bin/cat"))
+        val answers = Channel<String>(Channel.UNLIMITED)
+        val reading = launch { process.output.collect { chunk -> answers.send(chunk.bytes.decodeToString()) } }
+
+        process.write("one".encodeToByteString()) shouldBe true
+        val first = answers.receive()
+        process.write("two".encodeToByteString()) shouldBe true
+        val second = answers.receive()
+        process.closeInput()
+
+        process.await().isSuccess shouldBe true
+        reading.join()
+        listOf(first, second) shouldBe listOf("one", "two")
+        process.write("three".encodeToByteString()) shouldBe false
+    }
+
+    test("a writer that is not read is released when the process ends").config(enabled = !isWindows) {
+        val process = launcher.open(command("/bin/sleep") { argument("600") })
+        val writing = async { process.write(ByteString(ByteArray(FLOOD_LIMIT))) }
+
+        process.terminate()
+
+        process.await().shouldBeInstanceOf<ProcessResult.Exited>().isSuccess shouldBe false
+        writing.await() shouldBe false
     }
 
     test("reports the exit code and the error") {

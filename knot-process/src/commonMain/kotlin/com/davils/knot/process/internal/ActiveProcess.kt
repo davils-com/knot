@@ -24,7 +24,6 @@ import com.davils.knot.process.ProcessOutput
 import com.davils.knot.process.ProcessResult
 import com.davils.knot.process.ProcessStream
 import com.davils.kore.core.failure.attempted
-import com.davils.kore.core.failure.isolated
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
@@ -49,19 +48,22 @@ private val NOTHING: ByteString = ByteString()
 internal class ActiveProcess(
     override val command: Command,
     private val process: SpawnedProcess,
+    private val lifetime: Duration,
     private val context: ProcessContext,
 ) : Supervised {
     private val channel: Channel<ProcessOutput> = Channel(OUTPUT_CAPACITY)
     private val result: CompletableDeferred<ProcessResult> = CompletableDeferred()
     private val exceeded: AtomicBoolean = AtomicBoolean(false)
     private val started: TimeMark = context.timeSource.markNow()
+    private val input: ProcessInput = ProcessInput(process = process, first = command.input)
 
     override val output: Flow<ProcessOutput> = channel.consumeAsFlow()
 
     fun begin() {
         val scope = context.scope
         val readers = ProcessStream.entries.map { stream -> scope.launch(context.dispatcher) { pump(stream) } }
-        scope.launch(context.dispatcher) { feed() }
+        val writer = scope.launch(context.dispatcher) { input.serve() }
+        writer.invokeOnCompletion { input.abandon() }
         val supervision = scope.launch { supervise(readers) }
         supervision.invokeOnCompletion { cause -> abandon(cause) }
     }
@@ -77,11 +79,17 @@ internal class ActiveProcess(
         exceeded.store(true)
     }
 
+    override suspend fun write(bytes: ByteString): Boolean = input.write(bytes)
+
+    override fun closeInput() {
+        input.close()
+    }
+
     override fun toString(): String = "RunningProcess($command)"
 
     private suspend fun supervise(readers: List<Job>) {
         try {
-            val exitCode = withTimeoutOrNull(command.timeout) { process.awaitExit() }
+            val exitCode = withTimeoutOrNull(lifetime) { process.awaitExit() }
             result.complete(ended(exitCode, readers))
         } finally {
             withContext(NonCancellable) { settle() }
@@ -99,6 +107,7 @@ internal class ActiveProcess(
 
     private suspend fun settle() {
         channel.close()
+        input.abandon()
         if (result.isCompleted) return
         stop()
         context.telemetry.ended(program = command.program, outcome = ProcessOutcome.Failed, elapsed = elapsedNow())
@@ -108,6 +117,7 @@ internal class ActiveProcess(
         val failure = cause ?: return
         process.destroy(isForcible = true)
         channel.close()
+        input.abandon()
         result.completeExceptionally(failure)
     }
 
@@ -141,12 +151,6 @@ internal class ActiveProcess(
     private fun chunkOf(stream: ProcessStream, buffer: ByteArray, count: Int): ProcessOutput {
         val bytes = ByteString(data = buffer, startIndex = 0, endIndex = count)
         return ProcessOutput(stream = stream, bytes = bytes)
-    }
-
-    private fun feed() {
-        val input = command.input
-        if (input != null) isolated { process.writeInput(input.toByteArray()) }
-        isolated { process.closeInput() }
     }
 
     private fun resultOf(exitCode: Int?, elapsed: Duration): ProcessResult {

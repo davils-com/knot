@@ -91,6 +91,14 @@ final object com.davils.knot.testing/TestShutdownReports { // com.davils.knot.te
 }
 
 // Targets: [native]
+abstract interface com.davils.knot.testing/ScriptedConversation { // com.davils.knot.testing/ScriptedConversation|null[0]
+    abstract val input // com.davils.knot.testing/ScriptedConversation.input|{}input[0]
+        abstract fun <get-input>(): kotlinx.coroutines.flow/Flow<kotlinx.io.bytestring/ByteString> // com.davils.knot.testing/ScriptedConversation.input.<get-input>|<get-input>(){}[0]
+
+    abstract suspend fun write(kotlinx.io.bytestring/ByteString, com.davils.knot.process/ProcessStream = ...) // com.davils.knot.testing/ScriptedConversation.write|write(kotlinx.io.bytestring.ByteString;com.davils.knot.process.ProcessStream){}[0]
+}
+
+// Targets: [native]
 final class com.davils.knot.testing/ProcessExit : kotlin/RuntimeException { // com.davils.knot.testing/ProcessExit|null[0]
     final val code // com.davils.knot.testing/ProcessExit.code|{}code[0]
         final fun <get-code>(): com.davils.knot.shutdown.exit/ExitCode // com.davils.knot.testing/ProcessExit.code.<get-code>|<get-code>(){}[0]
@@ -139,7 +147,9 @@ final class com.davils.knot.testing/ScriptedLauncher : com.davils.knot.process/P
 
     final fun clear() // com.davils.knot.testing/ScriptedLauncher.clear|clear(){}[0]
     final fun on(kotlin/String, kotlin/Array<out kotlin/String>..., com.davils.knot.process/ProcessResult) // com.davils.knot.testing/ScriptedLauncher.on|on(kotlin.String;kotlin.Array<out|kotlin.String>...;com.davils.knot.process.ProcessResult){}[0]
+    final fun onOpen(kotlin/String, kotlin/Array<out kotlin/String>..., kotlin.coroutines/SuspendFunction1<com.davils.knot.testing/ScriptedConversation, kotlin/Int>) // com.davils.knot.testing/ScriptedLauncher.onOpen|onOpen(kotlin.String;kotlin.Array<out|kotlin.String>...;kotlin.coroutines.SuspendFunction1<com.davils.knot.testing.ScriptedConversation,kotlin.Int>){}[0]
     final fun toString(): kotlin/String // com.davils.knot.testing/ScriptedLauncher.toString|toString(){}[0]
+    final suspend fun open(com.davils.knot.process/Command, kotlin.time/Duration): com.davils.knot.process/InteractiveProcess // com.davils.knot.testing/ScriptedLauncher.open|open(com.davils.knot.process.Command;kotlin.time.Duration){}[0]
     final suspend fun run(com.davils.knot.process/Command): com.davils.knot.process/ProcessResult // com.davils.knot.testing/ScriptedLauncher.run|run(com.davils.knot.process.Command){}[0]
     final suspend fun start(com.davils.knot.process/Command): com.davils.knot.process/RunningProcess // com.davils.knot.testing/ScriptedLauncher.start|start(com.davils.knot.process.Command){}[0]
 }

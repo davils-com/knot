@@ -41,6 +41,11 @@ public final class com/davils/knot/process/CommandsKt {
 	public static synthetic fun command$default (Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/knot/process/Command;
 }
 
+public abstract interface class com/davils/knot/process/InteractiveProcess : com/davils/knot/process/RunningProcess {
+	public abstract fun closeInput ()V
+	public abstract fun write (Lkotlinx/io/bytestring/ByteString;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
 public abstract class com/davils/knot/process/ProcessEvent : com/davils/konfetti/core/Event {
 	public static final field Companion Lcom/davils/knot/process/ProcessEvent$Companion;
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -68,6 +73,8 @@ public final class com/davils/knot/process/ProcessEvent$Started : com/davils/kno
 }
 
 public abstract interface class com/davils/knot/process/ProcessLauncher {
+	public fun open-8Mi8wO0 (Lcom/davils/knot/process/Command;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun open-8Mi8wO0$default (Lcom/davils/knot/process/ProcessLauncher;Lcom/davils/knot/process/Command;JLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun run (Lcom/davils/knot/process/Command;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun start (Lcom/davils/knot/process/Command;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }

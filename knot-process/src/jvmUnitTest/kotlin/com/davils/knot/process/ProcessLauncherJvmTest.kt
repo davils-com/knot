@@ -26,6 +26,9 @@ import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.launch
+import kotlinx.io.bytestring.ByteString
 import kotlinx.io.bytestring.decodeToString
 import kotlinx.io.bytestring.encodeToByteString
 import java.io.File
@@ -77,6 +80,34 @@ class ProcessLauncherJvmTest : FunSpec({
         val result = launcher.run(Probes.probe("sleep", "600000") { timeout = 1.seconds })
 
         result.shouldBeInstanceOf<ProcessResult.TimedOut>().elapsed shouldBeLessThan 30.seconds
+    }
+
+    test("talks with a process until its input is closed") {
+        val process = launcher.open(Probes.probe("answer"))
+        val answers = Channel<String>(Channel.UNLIMITED)
+        val reading = launch { process.output.collect { chunk -> answers.send(chunk.bytes.decodeToString()) } }
+
+        process.write("one\n".encodeToByteString()) shouldBe true
+        val first = answers.receive()
+        process.write("two\n".encodeToByteString()) shouldBe true
+        val second = answers.receive()
+        process.closeInput()
+
+        process.await().isSuccess shouldBe true
+        reading.join()
+        listOf(first, second) shouldBe listOf("answer one\n", "answer two\n")
+        process.write("three\n".encodeToByteString()) shouldBe false
+    }
+
+    test("a writer that is not read is released when the process ends") {
+        val process = launcher.open(Probes.probe("sleep", "600000"))
+        val flood = ByteString(ByteArray(FLOOD_LIMIT))
+        val writing = async { process.write(flood) }
+
+        process.terminate()
+
+        process.await().shouldBeInstanceOf<ProcessResult.Exited>().isSuccess shouldBe false
+        writing.await() shouldBe false
     }
 
     test("terminate ends the process and its descendants") {

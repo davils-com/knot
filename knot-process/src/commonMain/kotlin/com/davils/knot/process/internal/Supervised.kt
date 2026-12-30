@@ -17,7 +17,12 @@
 package com.davils.knot.process.internal
 
 import com.davils.knot.process.RunningProcess
+import kotlinx.io.bytestring.ByteString
 
 internal interface Supervised : RunningProcess {
     fun markExceeded()
+
+    suspend fun write(bytes: ByteString): Boolean
+
+    fun closeInput()
 }

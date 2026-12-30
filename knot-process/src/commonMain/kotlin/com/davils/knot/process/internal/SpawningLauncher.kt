@@ -17,6 +17,7 @@
 package com.davils.knot.process.internal
 
 import com.davils.knot.process.Command
+import com.davils.knot.process.InteractiveProcess
 import com.davils.knot.process.ProcessLauncher
 import com.davils.knot.process.ProcessLauncherConfiguration
 import com.davils.knot.process.ProcessResult
@@ -28,6 +29,9 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.withContext
+import kotlin.time.Duration
+
+private const val LIFETIME_MESSAGE: String = "The lifetime of a process must be above zero"
 
 internal class SpawningLauncher(
     private val configuration: ProcessLauncherConfiguration,
@@ -45,7 +49,7 @@ internal class SpawningLauncher(
     )
 
     override suspend fun run(command: Command): ProcessResult {
-        val process = launch(command)
+        val process = closed(command)
         try {
             return collected(process)
         } finally {
@@ -53,7 +57,12 @@ internal class SpawningLauncher(
         }
     }
 
-    override suspend fun start(command: Command): RunningProcess = launch(command)
+    override suspend fun start(command: Command): RunningProcess = closed(command)
+
+    override suspend fun open(command: Command, lifetime: Duration): InteractiveProcess {
+        require(lifetime.isPositive()) { LIFETIME_MESSAGE }
+        return AttachedProcess(launch(command, lifetime))
+    }
 
     override fun toString(): String = "ProcessLauncher($configuration)"
 
@@ -71,9 +80,15 @@ internal class SpawningLauncher(
         return ProcessResult.OutputExceeded(process.command.outputLimit, ended.elapsed)
     }
 
-    private suspend fun launch(command: Command): Supervised = when (val spawn = spawnOf(command)) {
+    private suspend fun closed(command: Command): Supervised {
+        val process = launch(command, command.timeout)
+        process.closeInput()
+        return process
+    }
+
+    private suspend fun launch(command: Command, lifetime: Duration): Supervised = when (val spawn = spawnOf(command)) {
         is Spawn.Failed -> unstarted(command, spawn.reason)
-        is Spawn.Spawned -> started(command, spawn.process)
+        is Spawn.Spawned -> started(command, spawn.process, lifetime)
     }
 
     private suspend fun spawnOf(command: Command): Spawn {
@@ -92,9 +107,9 @@ internal class SpawningLauncher(
         return UnstartedProcess(command, reason)
     }
 
-    private fun started(command: Command, process: SpawnedProcess): Supervised {
+    private fun started(command: Command, process: SpawnedProcess, lifetime: Duration): Supervised {
         telemetry.started(command.program)
-        val active = ActiveProcess(command = command, process = process, context = context)
+        val active = ActiveProcess(command = command, process = process, lifetime = lifetime, context = context)
         active.begin()
         return active
     }

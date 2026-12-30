@@ -17,17 +17,18 @@
 package com.davils.knot.testing
 
 import com.davils.knot.process.Command
+import com.davils.knot.process.InteractiveProcess
 import com.davils.knot.process.ProcessOutput
 import com.davils.knot.process.ProcessResult
 import com.davils.knot.process.ProcessStream
-import com.davils.knot.process.RunningProcess
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.io.bytestring.ByteString
 
 private val NOTHING: ByteString = ByteString()
 
-internal class ScriptedProcess(override val command: Command, private val result: ProcessResult) : RunningProcess {
+internal class ScriptedProcess(override val command: Command, private val result: ProcessResult) :
+    InteractiveProcess {
     override val output: Flow<ProcessOutput> = chunksOf(result).asFlow()
 
     override suspend fun await(): ProcessResult = when (result) {
@@ -54,6 +55,10 @@ internal class ScriptedProcess(override val command: Command, private val result
     }
 
     override suspend fun terminate(): Unit = Unit
+
+    override suspend fun write(bytes: ByteString): Boolean = false
+
+    override fun closeInput(): Unit = Unit
 
     override fun toString(): String = "ScriptedProcess($command)"
 

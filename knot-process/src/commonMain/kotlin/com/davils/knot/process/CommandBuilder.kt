@@ -67,7 +67,7 @@ public class CommandBuilder internal constructor(private val executable: String)
 
     /**
      * The bytes written to the standard input of the process before it is closed, or `null` to close it at once. At
-     * most [ProcessLimits.MAX_INPUT_BYTES] long.
+     * most [ProcessLimits.MAX_INPUT_BYTES] long. [ProcessLauncher.open] keeps the input open after them.
      *
      * @since 4.0.0
      */
@@ -79,7 +79,7 @@ public class CommandBuilder internal constructor(private val executable: String)
 
     /**
      * How long the process may run before it is ended, counted from its start; 1 minute by default, above zero and at
-     * most [ProcessLimits.MAX_TIMEOUT].
+     * most [ProcessLimits.MAX_TIMEOUT]. It does not apply to [ProcessLauncher.open], which takes a lifetime of its own.
      *
      * @since 4.0.0
      */

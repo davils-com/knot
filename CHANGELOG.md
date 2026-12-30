@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+
+- **Processes an application talks with.** `ProcessLauncher.open` starts a command and returns an
+  `InteractiveProcess`, a `RunningProcess` whose standard input stays open: `write` sends bytes as a whole, in order
+  and with back pressure and tells whether the operating system took them, and `closeInput` ends the input after what
+  was written before. The process runs without a time limit unless `lifetime` sets one; the timeout of the command
+  does not apply. An implementation of `ProcessLauncher` outside of Knot keeps compiling and refuses `open` until it
+  supports it.
+- **`ScriptedLauncher.onOpen` of `knot-testing`** lets a test play the other side of an opened process: the behaviour
+  reads what the code under test writes, answers on either stream through its `ScriptedConversation` and returns the
+  exit code.
+
 ## 4.0.1 - 2026-12-29
 
 ### Changed

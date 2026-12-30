@@ -63,6 +63,12 @@ public final class com/davils/knot/testing/RecordingShutdownRuntime : com/davils
 	public fun uncaughtHandler ()Lcom/davils/knot/shutdown/process/UncaughtHandler;
 }
 
+public abstract interface class com/davils/knot/testing/ScriptedConversation {
+	public abstract fun getInput ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun write (Lkotlinx/io/bytestring/ByteString;Lcom/davils/knot/process/ProcessStream;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun write$default (Lcom/davils/knot/testing/ScriptedConversation;Lkotlinx/io/bytestring/ByteString;Lcom/davils/knot/process/ProcessStream;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
 public final class com/davils/knot/testing/ScriptedLauncher : com/davils/knot/process/ProcessLauncher {
 	public fun <init> ()V
 	public fun <init> (Lcom/davils/knot/process/ProcessResult;)V
@@ -70,6 +76,8 @@ public final class com/davils/knot/testing/ScriptedLauncher : com/davils/knot/pr
 	public final fun clear ()V
 	public final fun getCommands ()Ljava/util/List;
 	public final fun on (Ljava/lang/String;[Ljava/lang/String;Lcom/davils/knot/process/ProcessResult;)V
+	public final fun onOpen (Ljava/lang/String;[Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
+	public fun open-8Mi8wO0 (Lcom/davils/knot/process/Command;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun run (Lcom/davils/knot/process/Command;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun start (Lcom/davils/knot/process/Command;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun toString ()Ljava/lang/String;
