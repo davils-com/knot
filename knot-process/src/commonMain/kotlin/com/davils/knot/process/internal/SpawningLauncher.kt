@@ -26,8 +26,11 @@ import com.davils.knot.process.StartFailure
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.takeWhile
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import kotlin.time.Duration
 
@@ -86,10 +89,21 @@ internal class SpawningLauncher(
         return process
     }
 
-    private suspend fun launch(command: Command, lifetime: Duration): Supervised = when (val spawn = spawnOf(command)) {
-        is Spawn.Failed -> unstarted(command, spawn.reason)
-        is Spawn.Spawned -> started(command, spawn.process, lifetime)
+    private suspend fun launch(command: Command, lifetime: Duration): Supervised {
+        val caller = currentCoroutineContext()
+        caller.ensureActive()
+        return withContext(NonCancellable) {
+            val process = supervised(command, lifetime)
+            if (!caller.isActive) process.terminate()
+            process
+        }.also { caller.ensureActive() }
     }
+
+    private suspend fun supervised(command: Command, lifetime: Duration): Supervised =
+        when (val spawn = spawnOf(command)) {
+            is Spawn.Failed -> unstarted(command, spawn.reason)
+            is Spawn.Spawned -> started(command, spawn.process, lifetime)
+        }
 
     private suspend fun spawnOf(command: Command): Spawn {
         val variables = variablesOf(command.environment) ?: return Spawn.Failed(StartFailure.Refused)

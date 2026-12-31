@@ -24,6 +24,9 @@ import kotlin.time.Duration
  * [processLauncher] creates the launcher of the platform; the `ScriptedLauncher` of `knot-testing` stands in for it in
  * tests. Implementations are thread-safe.
  *
+ * A call that is cancelled while its process starts ends the process before the cancellation is passed on, so no
+ * process is left without somebody who holds it.
+ *
  * @since 4.0.0
  */
 public interface ProcessLauncher {

@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reads what the code under test writes, answers on either stream through its `ScriptedConversation` and returns the
   exit code.
 
+### Fixed
+
+- **A cancelled call leaves no process behind.** A caller of `ProcessLauncher` that was cancelled in the moment its
+  process started lost the process, which then ran without a timeout, without its output being read and without a
+  scope that ended it. Such a process is ended now before the cancellation is passed on.
+
 ## 4.0.1 - 2026-12-29
 
 ### Changed
